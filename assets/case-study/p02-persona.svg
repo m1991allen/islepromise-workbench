@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="880" viewBox="0 0 1600 880">
+<title>兩位假設型 Persona</title>
+<!-- 由 assets/09-CaseStudy/generate.py 產生，顏色取自正式 tokens（淺色）。不要手改。 -->
+<rect width="1600" height="880" fill="#FFFFFF"/>
+<text x="60" y="70" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="34" font-weight="700" fill="#16161D" text-anchor="start">兩位假設型 Persona</text>
+<text x="60" y="108" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="start">依桌面研究推論出來的人物，不是訪談結果</text>
+<rect x="60" y="150" width="720" height="640" rx="16" fill="#FFFFFF" stroke="#DBDBE6" stroke-width="2"/>
+<circle cx="132" cy="226" r="36" fill="#F6F6FE" stroke="#5345A9" stroke-width="2"/>
+<text x="132" y="237" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="30" font-weight="700" fill="#5345A9" text-anchor="middle">林</text>
+<text x="188" y="220" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="32" font-weight="700" fill="#16161D" text-anchor="start">林怡君</text>
+<text x="188" y="254" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="start">理專・32 歲・第 5 年・客戶約 150 位</text>
+<rect x="100" y="310" width="4" height="110.0" rx="2" fill="#5345A9"/>
+<text x="124" y="344.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="28" font-weight="700" fill="#16161D" text-anchor="start">「我最怕的不是客戶拒絕，是系統在客戶面前卡</text>
+<text x="124" y="386.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="28" font-weight="700" fill="#16161D" text-anchor="start">住。」</text>
+<text x="100" y="468.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="700" fill="#54545D" text-anchor="start">目標</text>
+<text x="100" y="504.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="21" font-weight="400" fill="#16161D" text-anchor="start">・一場 40 分鐘的會談完成 KYC 和申購</text>
+<text x="100" y="540.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="21" font-weight="400" fill="#16161D" text-anchor="start">・不要因為合規出錯被稽核點名</text>
+<text x="100" y="596.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="700" fill="#54545D" text-anchor="start">挫折</text>
+<rect x="100" y="612.0" width="52" height="32" rx="6" fill="#F4F4FF" stroke="#DBDBE6" stroke-width="1"/>
+<text x="126" y="635.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="700" fill="#54545D" text-anchor="middle">P1</text>
+<text x="168" y="636.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="21" font-weight="400" fill="#16161D" text-anchor="start">客戶看不懂題目一直問，她又不能代答</text>
+<rect x="100" y="652.0" width="52" height="32" rx="6" fill="#F4F4FF" stroke="#DBDBE6" stroke-width="1"/>
+<text x="126" y="675.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="700" fill="#54545D" text-anchor="middle">P2</text>
+<text x="168" y="676.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="21" font-weight="400" fill="#16161D" text-anchor="start">商品被擋下，不知道怎麼開口解釋</text>
+<rect x="100" y="692.0" width="52" height="32" rx="6" fill="#F4F4FF" stroke="#DBDBE6" stroke-width="1"/>
+<text x="126" y="715.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="700" fill="#54545D" text-anchor="middle">P3</text>
+<text x="168" y="716.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="21" font-weight="400" fill="#16161D" text-anchor="start">見面才發現客戶 KYC 過期</text>
+<rect x="100" y="732.0" width="52" height="32" rx="6" fill="#F4F4FF" stroke="#DBDBE6" stroke-width="1"/>
+<text x="126" y="755.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="700" fill="#54545D" text-anchor="middle">P4</text>
+<text x="168" y="756.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="21" font-weight="400" fill="#16161D" text-anchor="start">錄音錄影要自己判斷什麼時候該錄</text>
+<rect x="820" y="150" width="720" height="640" rx="16" fill="#FFFFFF" stroke="#DBDBE6" stroke-width="2"/>
+<circle cx="892" cy="226" r="36" fill="#F6F6FE" stroke="#5345A9" stroke-width="2"/>
+<text x="892" y="237" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="30" font-weight="700" fill="#5345A9" text-anchor="middle">陳</text>
+<text x="948" y="220" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="32" font-weight="700" fill="#16161D" text-anchor="start">陳國華</text>
+<text x="948" y="254" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="start">客戶・68 歲・退休公務員・定存為主</text>
+<rect x="860" y="310" width="4" height="68.0" rx="2" fill="#5345A9"/>
+<text x="884" y="344.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="28" font-weight="700" fill="#16161D" text-anchor="start">「你直接告訴我，最壞會虧多少？」</text>
+<text x="860" y="426.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="700" fill="#54545D" text-anchor="start">目標</text>
+<text x="860" y="462.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="21" font-weight="400" fill="#16161D" text-anchor="start">・讓退休金穩定增加，但不能虧太多</text>
+<text x="860" y="498.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="21" font-weight="400" fill="#16161D" text-anchor="start">・聽懂自己買的是什麼</text>
+<text x="860" y="554.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="700" fill="#54545D" text-anchor="start">挫折</text>
+<rect x="860" y="570.0" width="52" height="32" rx="6" fill="#F4F4FF" stroke="#DBDBE6" stroke-width="1"/>
+<text x="886" y="593.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="700" fill="#54545D" text-anchor="middle">P5</text>
+<text x="928" y="594.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="21" font-weight="400" fill="#16161D" text-anchor="start">螢幕上的字太小，風險說明都是法律用語</text>
+<rect x="860" y="610.0" width="52" height="32" rx="6" fill="#F4F4FF" stroke="#DBDBE6" stroke-width="1"/>
+<text x="886" y="633.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="700" fill="#54545D" text-anchor="middle">P2</text>
+<text x="928" y="634.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="21" font-weight="400" fill="#16161D" text-anchor="start">想買朋友推薦的商品被拒絕，覺得銀行不信任他</text>
+<text x="60" y="840" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="start">括號裡的 P1～P5 是桌面研究推論出的痛點。兩個人物都是虛構的，描述全部待易用性測試驗證。</text>
+</svg>

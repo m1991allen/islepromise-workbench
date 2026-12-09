@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-base="/islepromise-workbench">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>設計系統｜嶼諾信託 理專工作台</title>
+<meta name="description" content="虛構銀行的理專平板工作台：從 KYC、商品適合度到申購錄影。">
+<link rel="icon" href="/islepromise-workbench/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/islepromise-workbench/assets/tokens.css">
+<link rel="stylesheet" href="/islepromise-workbench/assets/site.css">
+<script src="/islepromise-workbench/assets/site.js"></script>
+<style>
+.source { color: var(--color-text-secondary); }
+.swatch { display: inline-flex; align-items: center; justify-content: center; min-width: 56px; height: 36px; padding: 0 var(--space-4); border-radius: var(--radius-tag); border: 1px solid var(--color-border-divider); font: var(--type-body-sm-strong); }
+.ramp { list-style: none; margin: 0 0 var(--space-16); padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-16) var(--space-8); }
+.ramp li { display: grid; gap: var(--space-4); align-content: start; min-width: 0; }
+.ramp .swatch { width: 100%; height: 48px; }
+.ramp .used { font: var(--type-caption); color: var(--color-text-secondary); overflow-wrap: anywhere; }
+h4 { font: var(--type-label); margin: var(--space-16) 0 var(--space-8); }
+.cell-color { display: flex; gap: var(--space-8); align-items: center; }
+.cell-color .swatch { min-width: 40px; }
+tr.group th { background: var(--color-bg-subtle); color: var(--color-text-primary); font-weight: 700; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pair { display: inline-flex; width: 44px; height: 32px; align-items: center; justify-content: center; border-radius: var(--radius-tag); font: var(--type-label); border: 1px solid var(--color-border-divider); }
+.mode-switch { display: inline-flex; border: 1px solid var(--color-border-strong); border-radius: var(--radius-pill); overflow: hidden; }
+.mode-switch button { font: var(--type-label); min-height: 44px; padding: 0 var(--space-24); border: 0; background: var(--color-bg-surface); color: var(--color-text-primary); cursor: pointer; }
+.mode-switch button[aria-pressed="true"] { background: var(--color-bg-selected); color: var(--color-text-selected); box-shadow: inset 0 -3px 0 var(--color-border-selected); }
+.scoped { background: var(--color-bg-page); color: var(--color-text-primary); padding: var(--space-16); border-radius: var(--radius-card); border: 1px solid var(--color-border-divider); }
+.type-sample { white-space: nowrap; }
+.bar { display: inline-block; height: 12px; background: var(--color-action-primary-default); border-radius: 2px; vertical-align: middle; }
+.shapes { display: flex; flex-wrap: wrap; gap: var(--space-24); }
+.shape { margin: 0; display: grid; gap: var(--space-8); }
+.shape div { width: 96px; height: 64px; background: var(--color-bg-selected); border: 2px solid var(--color-border-selected); }
+.shape.shadow div { width: 160px; height: 96px; background: var(--color-bg-surface); border: 0; border-radius: var(--radius-card); }
+.logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-16); }
+.logo { margin: 0; padding: var(--space-24); border: 1px solid var(--color-border-divider); border-radius: var(--radius-card); background: var(--color-bg-page); display: grid; gap: var(--space-12); }
+.logo.on-surface { background: var(--color-brand-surface); }
+.logo img { height: 96px; width: 100%; object-fit: contain; }
+.logo figcaption { font: var(--type-caption); color: var(--color-text-secondary); }
+.logo.on-surface figcaption { color: var(--color-brand-on-surface); }
+.demo { display: flex; align-items: center; gap: var(--space-8); min-width: 140px; min-height: 56px; padding: var(--space-8); border-radius: var(--radius-control); border: 1px solid var(--color-border-divider); background: var(--color-bg-surface); }
+.demo-surface { background: var(--color-brand-surface); color: var(--color-brand-on-surface); flex-direction: column; align-items: flex-start; border: 0; }
+.demo-square { width: 56px; min-width: 56px; align-items: center; justify-content: center; }
+.demo-wm { font: var(--type-label); }
+.demo-wm::after { content: ''; display: block; width: 1em; height: 3px; margin-top: 3px; border-radius: 2px; background: var(--color-brand-signature-on-surface); }
+.demo-wm.brand { color: var(--color-text-brand); }
+.demo-wm.brand::after { background: var(--color-brand-signature); }
+.demo-pill { font: var(--type-body-sm-strong); padding: var(--space-4) var(--space-12); border-radius: var(--radius-pill); background: var(--color-brand-signature-subtle); color: var(--color-text-signature); border: 1px solid var(--color-brand-signature-on-surface); }
+.demo-appbar { background: var(--color-bg-page); }
+.demo-tabbar { gap: var(--space-16); }
+.demo-tabbar span { padding-top: var(--space-4); border-top: 3px solid transparent; font: var(--type-body-sm-strong); color: var(--color-text-secondary); }
+.demo-tabbar .on { border-top-color: var(--color-brand-signature); color: var(--color-text-selected); }
+.demo-button { font: var(--type-label); padding: var(--space-8) var(--space-16); border-radius: var(--radius-control); background: var(--color-action-primary-default); color: var(--color-text-on-primary); }
+.demo-client { background: var(--color-bg-page-client); }
+.component-list { columns: 2; padding-left: var(--space-24); }
+.component-list li { break-inside: avoid; margin-bottom: var(--space-4); }
+.gallery-wrap iframe { display: block; width: 100%; height: 900px; border: 1px solid var(--color-border-divider); border-radius: var(--radius-card); background: var(--color-bg-subtle); }
+.gallery-fallback { padding: var(--space-24); border: 1px solid var(--color-status-info-border); background: var(--color-status-info-bg); color: var(--color-status-info-text); border-radius: var(--radius-card); }
+@media (max-width: 599px) { .component-list { columns: 1; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="wordmark" href="/islepromise-workbench/"><span>嶼諾信託</span><span class="sr-only">，回到首頁</span></a>
+    <nav aria-label="主要導覽"><a href="/islepromise-workbench/design-system/" aria-current="page">設計系統</a><a href="/islepromise-workbench/screens/">畫面總覽</a><a href="/islepromise-workbench/case-study/">Case Study</a><a href="/islepromise-workbench/app/" target="_blank" rel="noopener">App<span class="sr-only">（新分頁）</span></a></nav>
+    <div class="theme">
+      <button type="button" class="icon-button" aria-expanded="false" aria-controls="theme-menu" data-theme-button>
+        <svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v2"/><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/><path d="M16 12a4 4 0 0 0-4-4"/><path d="m19 5-1.256 1.256"/><path d="M20 12h2"/></svg><span class="sr-only" data-theme-label>外觀</span>
+      </button>
+      <div class="theme-menu" id="theme-menu" hidden>
+        <fieldset>
+          <legend>外觀</legend>
+          <label><input type="radio" name="theme" value="system"> 跟隨系統</label>
+          <label><input type="radio" name="theme" value="light"> 淺色</label>
+          <label><input type="radio" name="theme" value="dark"> 深色</label>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1" class="">
+<h1>設計系統</h1>
+<p class="lead">顏色、字、間距、元件，全部從同一份 Design Token 產生。改 token 重新建置，這一頁跟著變。</p>
+<div class="with-toc">
+  <nav class="toc" aria-label="本頁目錄"><ol><li><a href="#brand">品牌</a></li><li><a href="#color">色彩</a></li><li><a href="#type">字級</a></li><li><a href="#spacing">間距</a></li><li><a href="#radius-shadow">圓角與陰影</a></li><li><a href="#components">元件與狀態</a></li><li><a href="#a11y">無障礙</a></li></ol></nav>
+  <div>
+    <details class="toc-mobile"><summary>本頁目錄（7 節）<svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li><a href="#brand">品牌</a></li><li><a href="#color">色彩</a></li><li><a href="#type">字級</a></li><li><a href="#spacing">間距</a></li><li><a href="#radius-shadow">圓角與陰影</a></li><li><a href="#components">元件與狀態</a></li><li><a href="#a11y">無障礙</a></li></ol></details>
+    <section id="brand" aria-labelledby="brand-title"><h2 id="brand-title">品牌</h2>
+<p class="source">以下內容取自 <a href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/03-CIS/CIS.md">CIS</a> 第 1、3、4 節，圖檔在 <code>assets/03-CIS/</code>。</p>
+<h3>文字標誌</h3>
+<div class="logos">
+  <figure class="logo " data-theme="light"><img src="/islepromise-workbench/assets/brand/wordmark-horizontal-dark.svg" alt="嶼諾信託 橫式文字標誌（淺底用）" loading="lazy"><figcaption><code>assets/03-CIS/wordmark-horizontal-dark.svg</code></figcaption></figure>
+  <figure class="logo on-surface"><img src="/islepromise-workbench/assets/brand/wordmark-horizontal-reverse.svg" alt="嶼諾信託 橫式文字標誌（品牌面用）" loading="lazy"><figcaption><code>assets/03-CIS/wordmark-horizontal-reverse.svg</code></figcaption></figure>
+  <figure class="logo " data-theme="light"><img src="/islepromise-workbench/assets/brand/wordmark-stacked-dark.svg" alt="嶼諾信託 直式文字標誌（淺底用）" loading="lazy"><figcaption><code>assets/03-CIS/wordmark-stacked-dark.svg</code></figcaption></figure>
+  <figure class="logo on-surface"><img src="/islepromise-workbench/assets/brand/wordmark-stacked-reverse.svg" alt="嶼諾信託 直式文字標誌（品牌面用）" loading="lazy"><figcaption><code>assets/03-CIS/wordmark-stacked-reverse.svg</code></figcaption></figure>
+  <figure class="logo " data-theme="light"><img src="/islepromise-workbench/assets/brand/ipb-mark.svg" alt="IPB 標誌（淺底用）" loading="lazy"><figcaption><code>assets/03-CIS/ipb-mark.svg</code></figcaption></figure>
+  <figure class="logo on-surface"><img src="/islepromise-workbench/assets/brand/ipb-mark-light.svg" alt="IPB 標誌（品牌面用）" loading="lazy"><figcaption><code>assets/03-CIS/ipb-mark-light.svg</code></figcaption></figure>
+</div>
+<h3>名稱故事</h3>
+<ul><li><strong>嶼</strong>：島嶼，指台灣。不是大海港、大集團的意象，是一座踏實、有人情味的小島：分行裡的理專認得每一位客戶，照客戶的節奏慢慢談</li><li><strong>諾</strong>：承諾。畫面上說的就是會發生的事：按鈕寫的金額就是實際扣款（含手續費），說要錄影就錄到確認為止，說「不適合」就真的不賣</li><li><strong>信託</strong>：台灣的銀行多半以「特定金錢信託」的方式替客戶申購基金，客戶的錢是交付信託、由銀行依指示投資。「信託」兩個字直接說出這個工作台處理的業務</li></ul><p>合起來是一句話：<strong>在這座島上，說好的事就做到。</strong></p><ul></ul>
+<h3>品牌色出現在哪裡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>示意</th><th>位置</th><th>做法</th><th>淺色</th><th>深色</th></tr></thead>
+<tbody><tr><td><div class="demo demo-surface"><span class="demo-wm">嶼諾信託</span><b>早安，林怡君</b></div></td><td>首頁問候區（S01 頁首）</td><td>整塊品牌面：文字標誌＋標誌色短線＋問候語＋提醒膠囊。S01 的 AppBar 跟問候區合成一塊，不另外畫白色 AppBar</td><td>底 <code>brand.surface</code> #3E3383；文字 <code>brand.on-surface</code> #FFFFFF <strong>10.47:1</strong>；短線 <code>brand.signature-on-surface</code> #F1A3DF <strong>5.51:1</strong></td><td>底 #2B225D；文字 #F6F6FE <strong>13.11:1</strong>；短線 #F1A3DF <strong>7.41:1</strong></td></tr>
+<tr><td><div class="demo demo-surface"><span class="demo-pill">KYC 要處理 15 位</span></div></td><td>首頁提醒膠囊（「KYC 要處理 15 位（已過期 6）」，算法見 S01 規格）</td><td>圓角膠囊，底 <code>brand.signature-subtle</code>、字 <code>text.signature</code>、1px 邊框 <code>brand.signature-on-surface</code>。可以點，點了捲到首頁的 KYC 卡片（最小高 44）。右邊放 <code>chevron-down</code> 16 圖示，看起來才像可以點；按下時邊框加粗成 2px。膠囊是品牌面上的捷徑，不是狀態標示：「要處理」的狀態由下方 KycCard 的 warning Tag 表達，所以這裡用標誌色、不用警告琥珀</td><td>字 #691F5D／底 #FFF3FB <strong>9.96:1</strong>；邊框對品牌面 <strong>5.51:1</strong></td><td>字 #F1A3DF／底 #30092A <strong>9.22:1</strong>；邊框對品牌面 <strong>7.41:1</strong>（深色時膠囊底跟品牌面只差 1.24:1，所以一定要有邊框）</td></tr>
+<tr><td><div class="demo demo-appbar"><b>確認申購內容</b></div></td><td>其他理專頁的 AppBar</td><td>維持中性底 <code>bg.page</code>，標題 <code>text.primary</code>。不整條上色：每頁都是紫色太重，而且 AppBar 的 Actions（取消申購、交易編號）放在品牌面上要另一套顏色</td><td>—</td><td>—</td></tr>
+<tr><td><div class="demo demo-tabbar"><span class="on">首頁</span><span>客戶</span><span>商品</span></div></td><td>TabBar 選中</td><td>分頁上緣 3px 的標誌色指示線，圖示和文字用 <code>text.selected</code></td><td>指示線 #C356AF 對 <code>bg.surface</code> <strong>3.98:1</strong>；文字 #3E3383 <strong>10.47:1</strong></td><td>指示線 #DE7ACA <strong>5.97:1</strong>；文字 #D6D6FF <strong>11.50:1</strong></td></tr>
+<tr><td><div class="demo"><span class="demo-button">看適合的商品</span></div></td><td>主要按鈕</td><td><code>action.primary.default</code>，字 <code>text.on-primary</code>。品牌面上不放（見下方「不能用的地方」）</td><td>#5345A9＋白字 <strong>7.52:1</strong></td><td>#BAB8FF＋深字 #0F0F15 <strong>10.36:1</strong></td></tr>
+<tr><td><div class="demo"><span class="demo-wm brand">嶼諾信託</span></div></td><td>文字標誌（App 內）</td><td><code>text.brand</code>，下方標誌色短線（寬 1 個中文字、高 0.12H、離字 0.35H，靠左）</td><td>字 #5345A9 對白 <strong>7.52:1</strong>；短線 #C356AF <strong>3.98:1</strong></td><td>字 #BAB8FF <strong>10.36:1</strong>；短線 #DE7ACA <strong>7.04:1</strong></td></tr>
+<tr><td><div class="demo demo-client"><span class="demo-wm brand">嶼諾信託</span></div></td><td>客戶模式頁首</td><td><strong>整頁暖砂，不用品牌面</strong>。左邊文字標誌＋短線，其他都是中性。理專模式是「白底＋紫色品牌面」，客戶模式是「整頁暖砂」，兩種模式一眼分得出來；客戶畫面也不該像廣告</td><td>底 <code>bg.page-client</code> #F9F6F3；字標 <strong>6.99:1</strong>；短線 <strong>3.70:1</strong></td><td>底 #211A11；字標 <strong>9.33:1</strong>；短線 <strong>6.34:1</strong></td></tr>
+<tr><td><div class="demo demo-surface demo-square"><span class="demo-wm">IPB</span></div></td><td>啟動畫面</td><td>品牌面滿版＋白色直式文字標誌＋標誌色短線</td><td>底 #3E3383，字 <strong>10.47:1</strong>，短線 <strong>5.51:1</strong></td><td>底 #2B225D，字 <strong>14.10:1</strong>，短線 <strong>7.41:1</strong></td></tr>
+<tr><td><div class="demo demo-surface demo-square"><span class="demo-wm">IPB</span></div></td><td>App icon</td><td>品牌面 #3E3383 滿版＋白色 IPB＋標誌色短線（<code>sheen.300</code>）</td><td>白字 <strong>10.47:1</strong>；短線 <strong>5.51:1</strong></td><td>同淺色（系統圖示不跟著 App 的深淺色切換）</td></tr></tbody>
+</table></div>
+<h3>不能用的地方</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>顏色</th><th>不能用在</th><th>為什麼</th></tr></thead>
+<tbody><tr><td>標誌色 <code>brand.signature</code></td><td>文字（要放字用 <code>text.signature</code>）、按鈕底、被擋下、錯誤、警告、成功、資訊、風險等級</td><td>標誌色只代表品牌，不代表任何狀態。淺色時它對白只有 3.98:1，不夠放文字</td></tr>
+<tr><td><code>text.signature</code></td><td>直接放在品牌面上</td><td>淺色時 #691F5D 對 #3E3383 只有 1.03:1，一定要放在 <code>brand.signature-subtle</code> 的膠囊裡</td></tr>
+<tr><td>品牌面 <code>brand.surface</code></td><td>填色或有邊框的按鈕、Banner、被擋下區塊、客戶模式</td><td>淺色時主要按鈕 #5345A9 放在品牌面上只有 1.39:1，看不到按鈕邊界。品牌面上只放文字、文字標誌、短線、提醒膠囊，以及圖示按鈕（圖示用 <code>brand.on-surface</code>，10.47:1／13.11:1）；其他按鈕放在品牌面下方的一般底上</td></tr>
+<tr><td>焦點外框 <code>border.focus</code></td><td>品牌面上</td><td>淺色 #7E71E9 對 #3E3383 只有 2.70:1。品牌面上的焦點外框改用 <code>border.focus-on-brand</code>（淺色白 10.47:1、深色 crow.50 13.11:1）</td></tr>
+<tr><td>標誌色 <code>brand.signature</code></td><td><code>bg.warm-strong</code>（暖砂 200）</td><td>淺色只有 2.85:1，不到 3:1</td></tr>
+<tr><td>主色 <code>crow</code></td><td>風險等級、被擋下</td><td>主色代表「可以點」；等級用海灣青，被擋下用石板灰</td></tr>
+<tr><td>任何品牌色</td><td>改變文字標誌的顏色規則、加漸層</td><td>見第 3 節「不可以」</td></tr></tbody>
+</table></div></section>
+<section id="color" aria-labelledby="color-title"><h2 id="color-title">色彩</h2>
+<p class="source">以下數值由 <code>tokens/primitive.json</code>、<code>semantic.light.json</code>、<code>semantic.dark.json</code> 產生。</p>
+<div class="mode-switch" role="group" aria-label="這一節的示意用">
+  <button type="button" data-scope-theme="light" aria-pressed="false">淺色</button>
+  <button type="button" data-scope-theme="dark" aria-pressed="false">深色</button>
+</div>
+<p class="small muted">只換這一節的示意，不改整站外觀。</p>
+<div class="scoped" data-scope>
+<h3 id="ramps">色階</h3>
+<h4>crow</h4><ol class="ramp"><li><span class="swatch" style="background:#F6F6FE;color:#000000">50</span><code>#F6F6FE</code><span class="used">bg.selected（淺）<br>border.focus-on-brand（深）<br>action.secondary.pressed（淺）<br>brand.on-surface（深）</span></li><li><span class="swatch" style="background:#EAEBFF;color:#000000">100</span><code>#EAEBFF</code><span class="used">bg.selected-strong（淺）</span></li><li><span class="swatch" style="background:#D6D6FF;color:#000000">200</span><code>#D6D6FF</code><span class="used">text.link-pressed（深）<br>text.selected（深）<br>action.primary.pressed（深）</span></li><li><span class="swatch" style="background:#BAB8FF;color:#000000">300</span><code>#BAB8FF</code><span class="used">text.brand（深）<br>border.selected（深）<br>action.primary.default（深）<br>action.secondary.border（深）</span></li><li><span class="swatch" style="background:#9A93FE;color:#000000">400</span><code>#9A93FE</code><span class="used">border.focus（深）</span></li><li><span class="swatch" style="background:#7E71E9;color:#000000">500</span><code>#7E71E9</code><span class="used">border.focus（淺）</span></li><li><span class="swatch" style="background:#685ACB;color:#FFFFFF">600</span><code>#685ACB</code></li><li><span class="swatch" style="background:#5345A9;color:#FFFFFF">700</span><code>#5345A9</code><span class="used">text.brand（淺）<br>border.selected（淺）<br>action.primary.default（淺）<br>action.secondary.border（淺）</span></li><li><span class="swatch" style="background:#3E3383;color:#FFFFFF">800</span><code>#3E3383</code><span class="used">text.selected（淺）<br>action.primary.pressed（淺）<br>brand.surface（淺）</span></li><li><span class="swatch" style="background:#2B225D;color:#FFFFFF">900</span><code>#2B225D</code><span class="used">text.link-pressed（淺）<br>bg.selected-strong（深）<br>brand.surface（深）</span></li><li><span class="swatch" style="background:#1A133E;color:#FFFFFF">950</span><code>#1A133E</code><span class="used">bg.selected（深）<br>action.secondary.pressed（深）</span></li></ol>
+<h4>sheen</h4><ol class="ramp"><li><span class="swatch" style="background:#FFF3FB;color:#000000">50</span><code>#FFF3FB</code><span class="used">brand.signature-subtle（淺）</span></li><li><span class="swatch" style="background:#FEE4F7;color:#000000">100</span><code>#FEE4F7</code></li><li><span class="swatch" style="background:#FAC9EE;color:#000000">200</span><code>#FAC9EE</code></li><li><span class="swatch" style="background:#F1A3DF;color:#000000">300</span><code>#F1A3DF</code><span class="used">text.signature（深）<br>brand.signature-on-surface（淺）<br>brand.signature-on-surface（深）</span></li><li><span class="swatch" style="background:#DE7ACA;color:#000000">400</span><code>#DE7ACA</code><span class="used">brand.signature（深）</span></li><li><span class="swatch" style="background:#C356AF;color:#000000">500</span><code>#C356AF</code><span class="used">brand.signature（淺）</span></li><li><span class="swatch" style="background:#A73F95;color:#FFFFFF">600</span><code>#A73F95</code></li><li><span class="swatch" style="background:#882D79;color:#FFFFFF">700</span><code>#882D79</code></li><li><span class="swatch" style="background:#691F5D;color:#FFFFFF">800</span><code>#691F5D</code><span class="used">text.signature（淺）</span></li><li><span class="swatch" style="background:#4A1441;color:#FFFFFF">900</span><code>#4A1441</code></li><li><span class="swatch" style="background:#30092A;color:#FFFFFF">950</span><code>#30092A</code><span class="used">brand.signature-subtle（深）</span></li></ol>
+<h4>sand</h4><ol class="ramp"><li><span class="swatch" style="background:#F9F6F3;color:#000000">50</span><code>#F9F6F3</code><span class="used">bg.page-client（淺）</span></li><li><span class="swatch" style="background:#F1ECE6;color:#000000">100</span><code>#F1ECE6</code><span class="used">bg.surface-client（淺）<br>bg.warm（淺）</span></li><li><span class="swatch" style="background:#E2D9CD;color:#000000">200</span><code>#E2D9CD</code><span class="used">bg.warm-strong（淺）<br>border.divider-client（淺）</span></li><li><span class="swatch" style="background:#CDBFAC;color:#000000">300</span><code>#CDBFAC</code></li><li><span class="swatch" style="background:#B2A087;color:#000000">400</span><code>#B2A087</code></li><li><span class="swatch" style="background:#968368;color:#000000">500</span><code>#968368</code></li><li><span class="swatch" style="background:#7E6B52;color:#FFFFFF">600</span><code>#7E6B52</code></li><li><span class="swatch" style="background:#65553F;color:#FFFFFF">700</span><code>#65553F</code></li><li><span class="swatch" style="background:#4D402E;color:#FFFFFF">800</span><code>#4D402E</code><span class="used">bg.warm-strong（深）<br>border.divider-client（深）</span></li><li><span class="swatch" style="background:#362C1F;color:#FFFFFF">900</span><code>#362C1F</code><span class="used">bg.surface-client（深）<br>bg.warm（深）</span></li><li><span class="swatch" style="background:#211A11;color:#FFFFFF">950</span><code>#211A11</code><span class="used">bg.page-client（深）</span></li></ol>
+<h4>bay</h4><ol class="ramp"><li><span class="swatch" style="background:#EEF9FB;color:#000000">50</span><code>#EEF9FB</code><span class="used">risk.badge.bg（淺）</span></li><li><span class="swatch" style="background:#DDF1F4;color:#000000">100</span><code>#DDF1F4</code></li><li><span class="swatch" style="background:#BBE3E8;color:#000000">200</span><code>#BBE3E8</code><span class="used">risk.badge.text（深）</span></li><li><span class="swatch" style="background:#8CCED6;color:#000000">300</span><code>#8CCED6</code><span class="used">risk.scale.current-bg（深）</span></li><li><span class="swatch" style="background:#55B3BE;color:#000000">400</span><code>#55B3BE</code><span class="used">risk.meter.filled（深）</span></li><li><span class="swatch" style="background:#1D97A3;color:#000000">500</span><code>#1D97A3</code><span class="used">risk.meter.filled（淺）</span></li><li><span class="swatch" style="background:#067D88;color:#FFFFFF">600</span><code>#067D88</code></li><li><span class="swatch" style="background:#02646D;color:#FFFFFF">700</span><code>#02646D</code><span class="used">risk.scale.current-bg（淺）</span></li><li><span class="swatch" style="background:#024C52;color:#FFFFFF">800</span><code>#024C52</code><span class="used">risk.badge.text（淺）</span></li><li><span class="swatch" style="background:#02353A;color:#FFFFFF">900</span><code>#02353A</code></li><li><span class="swatch" style="background:#012124;color:#FFFFFF">950</span><code>#012124</code><span class="used">risk.badge.bg（深）</span></li></ol>
+<h4>neutral</h4><ol class="ramp"><li><span class="swatch" style="background:#FFFFFF;color:#000000">0</span><code>#FFFFFF</code><span class="used">text.on-primary（淺）<br>text.inverse（淺）<br>bg.page（淺）<br>bg.surface（淺）<br>border.focus-on-brand（淺）<br>action.secondary.default（淺）<br>risk.scale.current-text（淺）<br>recording.text（淺）<br>recording.text（深）<br>brand.on-surface（淺）</span></li><li><span class="swatch" style="background:#F9FAFE;color:#000000">25</span><code>#F9FAFE</code></li><li><span class="swatch" style="background:#F4F4FF;color:#000000">50</span><code>#F4F4FF</code><span class="used">text.primary（深）<br>bg.subtle（淺）<br>bg.inverse（深）</span></li><li><span class="swatch" style="background:#EBECF6;color:#000000">100</span><code>#EBECF6</code><span class="used">bg.disabled（淺）<br>action.primary.disabled（淺）</span></li><li><span class="swatch" style="background:#DBDBE6;color:#000000">200</span><code>#DBDBE6</code><span class="used">border.divider（淺）<br>recording.text-secondary（深）</span></li><li><span class="swatch" style="background:#C3C3CD;color:#000000">300</span><code>#C3C3CD</code><span class="used">text.secondary（深）<br>border.disabled（淺）<br>recording.text-secondary（淺）</span></li><li><span class="swatch" style="background:#A3A4AD;color:#000000">400</span><code>#A3A4AD</code><span class="used">text.disabled（淺）</span></li><li><span class="swatch" style="background:#85858F;color:#000000">500</span><code>#85858F</code><span class="used">border.strong（淺）<br>border.strong（深）</span></li><li><span class="swatch" style="background:#6D6E77;color:#FFFFFF">600</span><code>#6D6E77</code><span class="used">text.disabled（深）</span></li><li><span class="swatch" style="background:#54545D;color:#FFFFFF">700</span><code>#54545D</code><span class="used">text.secondary（淺）</span></li><li><span class="swatch" style="background:#3F3F47;color:#FFFFFF">800</span><code>#3F3F47</code><span class="used">border.divider（深）<br>border.disabled（深）<br>recording.bg（深）</span></li><li><span class="swatch" style="background:#292931;color:#FFFFFF">900</span><code>#292931</code><span class="used">bg.disabled（深）<br>action.primary.disabled（深）</span></li><li><span class="swatch" style="background:#202027;color:#FFFFFF">925</span><code>#202027</code><span class="used">bg.surface（深）<br>action.secondary.default（深）</span></li><li><span class="swatch" style="background:#16161D;color:#FFFFFF">950</span><code>#16161D</code><span class="used">text.primary（淺）<br>bg.subtle（深）<br>bg.inverse（淺）<br>recording.bg（淺）</span></li><li><span class="swatch" style="background:#0F0F15;color:#FFFFFF">975</span><code>#0F0F15</code><span class="used">text.on-primary（深）<br>text.inverse（深）<br>bg.page（深）<br>risk.scale.current-text（深）<br>brand.on-signature（淺）<br>brand.on-signature（深）</span></li></ol>
+<h4>green</h4><ol class="ramp"><li><span class="swatch" style="background:#EFFAF1;color:#000000">50</span><code>#EFFAF1</code><span class="used">status.success.bg（淺）</span></li><li><span class="swatch" style="background:#DEF3E3;color:#000000">100</span><code>#DEF3E3</code></li><li><span class="swatch" style="background:#BFE7C8;color:#000000">200</span><code>#BFE7C8</code><span class="used">status.success.text（深）</span></li><li><span class="swatch" style="background:#92D3A3;color:#000000">300</span><code>#92D3A3</code></li><li><span class="swatch" style="background:#60B97B;color:#000000">400</span><code>#60B97B</code><span class="used">status.success.border（深）<br>status.success.icon（深）</span></li><li><span class="swatch" style="background:#329D5A;color:#000000">500</span><code>#329D5A</code><span class="used">status.success.border（淺）<br>status.success.icon（淺）</span></li><li><span class="swatch" style="background:#138445;color:#FFFFFF">600</span><code>#138445</code></li><li><span class="swatch" style="background:#056A34;color:#FFFFFF">700</span><code>#056A34</code><span class="used">status.success.text（淺）</span></li><li><span class="swatch" style="background:#015126;color:#FFFFFF">800</span><code>#015126</code></li><li><span class="swatch" style="background:#003918;color:#FFFFFF">900</span><code>#003918</code></li><li><span class="swatch" style="background:#00230D;color:#FFFFFF">950</span><code>#00230D</code><span class="used">status.success.bg（深）</span></li></ol>
+<h4>amber</h4><ol class="ramp"><li><span class="swatch" style="background:#FEF5EC;color:#000000">50</span><code>#FEF5EC</code><span class="used">status.warning.bg（淺）</span></li><li><span class="swatch" style="background:#FCE9D6;color:#000000">100</span><code>#FCE9D6</code></li><li><span class="swatch" style="background:#F7D4AF;color:#000000">200</span><code>#F7D4AF</code><span class="used">status.warning.text（深）</span></li><li><span class="swatch" style="background:#EDB577;color:#000000">300</span><code>#EDB577</code></li><li><span class="swatch" style="background:#DA9136;color:#000000">400</span><code>#DA9136</code><span class="used">status.warning.border（深）<br>status.warning.icon（深）</span></li><li><span class="swatch" style="background:#BB7400;color:#000000">500</span><code>#BB7400</code><span class="used">status.warning.border（淺）<br>status.warning.icon（淺）</span></li><li><span class="swatch" style="background:#9B5F03;color:#FFFFFF">600</span><code>#9B5F03</code></li><li><span class="swatch" style="background:#7C4B02;color:#FFFFFF">700</span><code>#7C4B02</code><span class="used">status.warning.text（淺）</span></li><li><span class="swatch" style="background:#5F3801;color:#FFFFFF">800</span><code>#5F3801</code></li><li><span class="swatch" style="background:#432601;color:#FFFFFF">900</span><code>#432601</code></li><li><span class="swatch" style="background:#2B1600;color:#FFFFFF">950</span><code>#2B1600</code><span class="used">status.warning.bg（深）</span></li></ol>
+<h4>red</h4><ol class="ramp"><li><span class="swatch" style="background:#FEF4F3;color:#000000">50</span><code>#FEF4F3</code><span class="used">status.error.bg（淺）</span></li><li><span class="swatch" style="background:#FEE7E4;color:#000000">100</span><code>#FEE7E4</code></li><li><span class="swatch" style="background:#FECDC7;color:#000000">200</span><code>#FECDC7</code><span class="used">status.error.text（深）</span></li><li><span class="swatch" style="background:#FFA69B;color:#000000">300</span><code>#FFA69B</code><span class="used">recording.indicator（淺）<br>recording.indicator（深）</span></li><li><span class="swatch" style="background:#FC7266;color:#000000">400</span><code>#FC7266</code><span class="used">status.error.border（深）<br>status.error.icon（深）</span></li><li><span class="swatch" style="background:#E24942;color:#000000">500</span><code>#E24942</code><span class="used">status.error.border（淺）<br>status.error.icon（淺）</span></li><li><span class="swatch" style="background:#C3302C;color:#FFFFFF">600</span><code>#C3302C</code></li><li><span class="swatch" style="background:#A11D1D;color:#FFFFFF">700</span><code>#A11D1D</code><span class="used">status.error.text（淺）</span></li><li><span class="swatch" style="background:#7C1212;color:#FFFFFF">800</span><code>#7C1212</code></li><li><span class="swatch" style="background:#590A0A;color:#FFFFFF">900</span><code>#590A0A</code></li><li><span class="swatch" style="background:#3B0304;color:#FFFFFF">950</span><code>#3B0304</code><span class="used">status.error.bg（深）</span></li></ol>
+<h4>blue</h4><ol class="ramp"><li><span class="swatch" style="background:#F1F8FE;color:#000000">50</span><code>#F1F8FE</code><span class="used">status.info.bg（淺）</span></li><li><span class="swatch" style="background:#E0EFFF;color:#000000">100</span><code>#E0EFFF</code></li><li><span class="swatch" style="background:#C0DEFE;color:#000000">200</span><code>#C0DEFE</code><span class="used">status.info.text（深）</span></li><li><span class="swatch" style="background:#91C6FD;color:#000000">300</span><code>#91C6FD</code></li><li><span class="swatch" style="background:#61A8EF;color:#000000">400</span><code>#61A8EF</code><span class="used">status.info.border（深）<br>status.info.icon（深）</span></li><li><span class="swatch" style="background:#398AD6;color:#000000">500</span><code>#398AD6</code><span class="used">status.info.border（淺）<br>status.info.icon（淺）</span></li><li><span class="swatch" style="background:#2072BA;color:#FFFFFF">600</span><code>#2072BA</code></li><li><span class="swatch" style="background:#0E5A99;color:#FFFFFF">700</span><code>#0E5A99</code><span class="used">status.info.text（淺）</span></li><li><span class="swatch" style="background:#054477;color:#FFFFFF">800</span><code>#054477</code></li><li><span class="swatch" style="background:#032F54;color:#FFFFFF">900</span><code>#032F54</code></li><li><span class="swatch" style="background:#001C38;color:#FFFFFF">950</span><code>#001C38</code><span class="used">status.info.bg（深）</span></li></ol>
+<h4>slate</h4><ol class="ramp"><li><span class="swatch" style="background:#F5F7FA;color:#000000">50</span><code>#F5F7FA</code><span class="used">status.blocked.bg（淺）</span></li><li><span class="swatch" style="background:#E9EDF2;color:#000000">100</span><code>#E9EDF2</code></li><li><span class="swatch" style="background:#D4DBE5;color:#000000">200</span><code>#D4DBE5</code><span class="used">status.blocked.text（深）</span></li><li><span class="swatch" style="background:#B7C2D0;color:#000000">300</span><code>#B7C2D0</code></li><li><span class="swatch" style="background:#96A4B7;color:#000000">400</span><code>#96A4B7</code><span class="used">status.blocked.border（深）<br>status.blocked.icon（深）</span></li><li><span class="swatch" style="background:#78889B;color:#000000">500</span><code>#78889B</code><span class="used">status.blocked.border（淺）<br>status.blocked.icon（淺）</span></li><li><span class="swatch" style="background:#627083;color:#FFFFFF">600</span><code>#627083</code></li><li><span class="swatch" style="background:#4D5969;color:#FFFFFF">700</span><code>#4D5969</code></li><li><span class="swatch" style="background:#394350;color:#FFFFFF">800</span><code>#394350</code><span class="used">status.blocked.text（淺）</span></li><li><span class="swatch" style="background:#272E38;color:#FFFFFF">900</span><code>#272E38</code></li><li><span class="swatch" style="background:#171C23;color:#FFFFFF">950</span><code>#171C23</code><span class="used">status.blocked.bg（深）</span></li></ol>
+<h4>scrim</h4><ol class="ramp"><li><span class="swatch" style="background:rgba(15, 15, 21, 0.4);color:#000000">40</span><code>rgba(15, 15, 21, 0.4)</code><span class="used">overlay（淺）</span></li><li><span class="swatch" style="background:rgba(0, 0, 0, 0.64);color:#000000">64</span><code>rgba(0, 0, 0, 0.64)</code><span class="used">overlay（深）</span></li></ol>
+<h3 id="semantic-colors">Semantic 顏色（69 個）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Token</th><th>說明</th><th>淺色</th><th>深色</th></tr></thead>
+<tbody><tr class="group"><th colspan="4" scope="colgroup">text</th></tr><tr><td><code>text.primary</code></td><td>主要文字</td>
+<td class="cell-color"><span class="swatch" style="background:#16161D;color:#FFFFFF"></span><span><code>neutral.950</code><br><code>#16161D</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#F4F4FF;color:#000000"></span><span><code>neutral.50</code><br><code>#F4F4FF</code></span></td></tr>
+<tr><td><code>text.secondary</code></td><td>次要文字、說明</td>
+<td class="cell-color"><span class="swatch" style="background:#54545D;color:#FFFFFF"></span><span><code>neutral.700</code><br><code>#54545D</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#C3C3CD;color:#000000"></span><span><code>neutral.300</code><br><code>#C3C3CD</code></span></td></tr>
+<tr><td><code>text.brand</code></td><td>品牌文字、連結</td>
+<td class="cell-color"><span class="swatch" style="background:#5345A9;color:#FFFFFF"></span><span><code>crow.700</code><br><code>#5345A9</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#BAB8FF;color:#000000"></span><span><code>crow.300</code><br><code>#BAB8FF</code></span></td></tr>
+<tr><td><code>text.link-pressed</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#2B225D;color:#FFFFFF"></span><span><code>crow.900</code><br><code>#2B225D</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#D6D6FF;color:#000000"></span><span><code>crow.200</code><br><code>#D6D6FF</code></span></td></tr>
+<tr><td><code>text.on-primary</code></td><td>放在主要按鈕上的文字</td>
+<td class="cell-color"><span class="swatch" style="background:#FFFFFF;color:#000000"></span><span><code>neutral.0</code><br><code>#FFFFFF</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#0F0F15;color:#FFFFFF"></span><span><code>neutral.975</code><br><code>#0F0F15</code></span></td></tr>
+<tr><td><code>text.inverse</code></td><td>深色底上的文字</td>
+<td class="cell-color"><span class="swatch" style="background:#FFFFFF;color:#000000"></span><span><code>neutral.0</code><br><code>#FFFFFF</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#0F0F15;color:#FFFFFF"></span><span><code>neutral.975</code><br><code>#0F0F15</code></span></td></tr>
+<tr><td><code>text.selected</code></td><td>選中的選項文字</td>
+<td class="cell-color"><span class="swatch" style="background:#3E3383;color:#FFFFFF"></span><span><code>crow.800</code><br><code>#3E3383</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#D6D6FF;color:#000000"></span><span><code>crow.200</code><br><code>#D6D6FF</code></span></td></tr>
+<tr><td><code>text.disabled</code></td><td>停用文字。對比低於 4.5:1（WCAG 對停用元件免除），旁邊要有說明為什麼不能按。實際值見 CIS 對比表</td>
+<td class="cell-color"><span class="swatch" style="background:#A3A4AD;color:#000000"></span><span><code>neutral.400</code><br><code>#A3A4AD</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#6D6E77;color:#FFFFFF"></span><span><code>neutral.600</code><br><code>#6D6E77</code></span></td></tr>
+<tr><td><code>text.signature</code></td><td>標誌色系的文字（放在 signature-subtle 或一般底上）</td>
+<td class="cell-color"><span class="swatch" style="background:#691F5D;color:#FFFFFF"></span><span><code>sheen.800</code><br><code>#691F5D</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#F1A3DF;color:#000000"></span><span><code>sheen.300</code><br><code>#F1A3DF</code></span></td></tr>
+<tr class="group"><th colspan="4" scope="colgroup">bg</th></tr><tr><td><code>bg.page</code></td><td>理專模式頁面底色</td>
+<td class="cell-color"><span class="swatch" style="background:#FFFFFF;color:#000000"></span><span><code>neutral.0</code><br><code>#FFFFFF</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#0F0F15;color:#FFFFFF"></span><span><code>neutral.975</code><br><code>#0F0F15</code></span></td></tr>
+<tr><td><code>bg.page-client</code></td><td>客戶模式頁面底色</td>
+<td class="cell-color"><span class="swatch" style="background:#F9F6F3;color:#000000"></span><span><code>sand.50</code><br><code>#F9F6F3</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#211A11;color:#FFFFFF"></span><span><code>sand.950</code><br><code>#211A11</code></span></td></tr>
+<tr><td><code>bg.subtle</code></td><td>理專模式區塊底色</td>
+<td class="cell-color"><span class="swatch" style="background:#F4F4FF;color:#000000"></span><span><code>neutral.50</code><br><code>#F4F4FF</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#16161D;color:#FFFFFF"></span><span><code>neutral.950</code><br><code>#16161D</code></span></td></tr>
+<tr><td><code>bg.surface</code></td><td>卡片</td>
+<td class="cell-color"><span class="swatch" style="background:#FFFFFF;color:#000000"></span><span><code>neutral.0</code><br><code>#FFFFFF</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#202027;color:#FFFFFF"></span><span><code>neutral.925</code><br><code>#202027</code></span></td></tr>
+<tr><td><code>bg.surface-client</code></td><td>客戶模式卡片、區塊</td>
+<td class="cell-color"><span class="swatch" style="background:#F1ECE6;color:#000000"></span><span><code>sand.100</code><br><code>#F1ECE6</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#362C1F;color:#FFFFFF"></span><span><code>sand.900</code><br><code>#362C1F</code></span></td></tr>
+<tr><td><code>bg.warm</code></td><td>理專模式的暖色區：ClientBar。可以放主要、次要、品牌文字（實際值見 CIS 對比表）</td>
+<td class="cell-color"><span class="swatch" style="background:#F1ECE6;color:#000000"></span><span><code>sand.100</code><br><code>#F1ECE6</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#362C1F;color:#FFFFFF"></span><span><code>sand.900</code><br><code>#362C1F</code></span></td></tr>
+<tr><td><code>bg.warm-strong</code></td><td>暖砂深一階的大色塊（IPB 淺色版圖示的底）。可以放主要、次要、品牌文字；不放標誌色（淺色不到 3:1）。啟動畫面、封面用 brand.surface，不用這個</td>
+<td class="cell-color"><span class="swatch" style="background:#E2D9CD;color:#000000"></span><span><code>sand.200</code><br><code>#E2D9CD</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#4D402E;color:#FFFFFF"></span><span><code>sand.800</code><br><code>#4D402E</code></span></td></tr>
+<tr><td><code>bg.selected</code></td><td>選中的選項卡片</td>
+<td class="cell-color"><span class="swatch" style="background:#F6F6FE;color:#000000"></span><span><code>crow.50</code><br><code>#F6F6FE</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#1A133E;color:#FFFFFF"></span><span><code>crow.950</code><br><code>#1A133E</code></span></td></tr>
+<tr><td><code>bg.selected-strong</code></td><td>選中＋按下</td>
+<td class="cell-color"><span class="swatch" style="background:#EAEBFF;color:#000000"></span><span><code>crow.100</code><br><code>#EAEBFF</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#2B225D;color:#FFFFFF"></span><span><code>crow.900</code><br><code>#2B225D</code></span></td></tr>
+<tr><td><code>bg.disabled</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#EBECF6;color:#000000"></span><span><code>neutral.100</code><br><code>#EBECF6</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#292931;color:#FFFFFF"></span><span><code>neutral.900</code><br><code>#292931</code></span></td></tr>
+<tr><td><code>bg.inverse</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#16161D;color:#FFFFFF"></span><span><code>neutral.950</code><br><code>#16161D</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#F4F4FF;color:#000000"></span><span><code>neutral.50</code><br><code>#F4F4FF</code></span></td></tr>
+<tr class="group"><th colspan="4" scope="colgroup">border</th></tr><tr><td><code>border.divider</code></td><td>分隔線，純裝飾</td>
+<td class="cell-color"><span class="swatch" style="background:#DBDBE6;color:#000000"></span><span><code>neutral.200</code><br><code>#DBDBE6</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#3F3F47;color:#FFFFFF"></span><span><code>neutral.800</code><br><code>#3F3F47</code></span></td></tr>
+<tr><td><code>border.divider-client</code></td><td>客戶模式分隔線，純裝飾</td>
+<td class="cell-color"><span class="swatch" style="background:#E2D9CD;color:#000000"></span><span><code>sand.200</code><br><code>#E2D9CD</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#4D402E;color:#FFFFFF"></span><span><code>sand.800</code><br><code>#4D402E</code></span></td></tr>
+<tr><td><code>border.strong</code></td><td>輸入框、未選中的選項卡片，≥3:1</td>
+<td class="cell-color"><span class="swatch" style="background:#85858F;color:#000000"></span><span><code>neutral.500</code><br><code>#85858F</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#85858F;color:#000000"></span><span><code>neutral.500</code><br><code>#85858F</code></span></td></tr>
+<tr><td><code>border.selected</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#5345A9;color:#FFFFFF"></span><span><code>crow.700</code><br><code>#5345A9</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#BAB8FF;color:#000000"></span><span><code>crow.300</code><br><code>#BAB8FF</code></span></td></tr>
+<tr><td><code>border.focus</code></td><td>焦點外框，寬 3px。品牌面上改用 border.focus-on-brand</td>
+<td class="cell-color"><span class="swatch" style="background:#7E71E9;color:#000000"></span><span><code>crow.500</code><br><code>#7E71E9</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#9A93FE;color:#000000"></span><span><code>crow.400</code><br><code>#9A93FE</code></span></td></tr>
+<tr><td><code>border.focus-on-brand</code></td><td>品牌面上的焦點外框，寬 3px（border.focus 在淺色品牌面上不到 3:1）</td>
+<td class="cell-color"><span class="swatch" style="background:#FFFFFF;color:#000000"></span><span><code>neutral.0</code><br><code>#FFFFFF</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#F6F6FE;color:#000000"></span><span><code>crow.50</code><br><code>#F6F6FE</code></span></td></tr>
+<tr><td><code>border.disabled</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#C3C3CD;color:#000000"></span><span><code>neutral.300</code><br><code>#C3C3CD</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#3F3F47;color:#FFFFFF"></span><span><code>neutral.800</code><br><code>#3F3F47</code></span></td></tr>
+<tr class="group"><th colspan="4" scope="colgroup">action</th></tr><tr><td><code>action.primary.default</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#5345A9;color:#FFFFFF"></span><span><code>crow.700</code><br><code>#5345A9</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#BAB8FF;color:#000000"></span><span><code>crow.300</code><br><code>#BAB8FF</code></span></td></tr>
+<tr><td><code>action.primary.pressed</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#3E3383;color:#FFFFFF"></span><span><code>crow.800</code><br><code>#3E3383</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#D6D6FF;color:#000000"></span><span><code>crow.200</code><br><code>#D6D6FF</code></span></td></tr>
+<tr><td><code>action.primary.disabled</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#EBECF6;color:#000000"></span><span><code>neutral.100</code><br><code>#EBECF6</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#292931;color:#FFFFFF"></span><span><code>neutral.900</code><br><code>#292931</code></span></td></tr>
+<tr><td><code>action.secondary.default</code></td><td>次要按鈕底色，搭 action.secondary.border 與 text.brand</td>
+<td class="cell-color"><span class="swatch" style="background:#FFFFFF;color:#000000"></span><span><code>neutral.0</code><br><code>#FFFFFF</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#202027;color:#FFFFFF"></span><span><code>neutral.925</code><br><code>#202027</code></span></td></tr>
+<tr><td><code>action.secondary.pressed</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#F6F6FE;color:#000000"></span><span><code>crow.50</code><br><code>#F6F6FE</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#1A133E;color:#FFFFFF"></span><span><code>crow.950</code><br><code>#1A133E</code></span></td></tr>
+<tr><td><code>action.secondary.border</code></td><td>次要按鈕的邊框。客戶模式的暖砂底上，次要按鈕的底色跟頁面幾乎一樣，要靠這條邊框看出按鈕範圍</td>
+<td class="cell-color"><span class="swatch" style="background:#5345A9;color:#FFFFFF"></span><span><code>crow.700</code><br><code>#5345A9</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#BAB8FF;color:#000000"></span><span><code>crow.300</code><br><code>#BAB8FF</code></span></td></tr>
+<tr class="group"><th colspan="4" scope="colgroup">status</th></tr><tr><td><code>status.success.bg</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#EFFAF1;color:#000000"></span><span><code>green.50</code><br><code>#EFFAF1</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#00230D;color:#FFFFFF"></span><span><code>green.950</code><br><code>#00230D</code></span></td></tr>
+<tr><td><code>status.success.border</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#329D5A;color:#000000"></span><span><code>green.500</code><br><code>#329D5A</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#60B97B;color:#000000"></span><span><code>green.400</code><br><code>#60B97B</code></span></td></tr>
+<tr><td><code>status.success.icon</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#329D5A;color:#000000"></span><span><code>green.500</code><br><code>#329D5A</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#60B97B;color:#000000"></span><span><code>green.400</code><br><code>#60B97B</code></span></td></tr>
+<tr><td><code>status.success.text</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#056A34;color:#FFFFFF"></span><span><code>green.700</code><br><code>#056A34</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#BFE7C8;color:#000000"></span><span><code>green.200</code><br><code>#BFE7C8</code></span></td></tr>
+<tr><td><code>status.warning.bg</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#FEF5EC;color:#000000"></span><span><code>amber.50</code><br><code>#FEF5EC</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#2B1600;color:#FFFFFF"></span><span><code>amber.950</code><br><code>#2B1600</code></span></td></tr>
+<tr><td><code>status.warning.border</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#BB7400;color:#000000"></span><span><code>amber.500</code><br><code>#BB7400</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#DA9136;color:#000000"></span><span><code>amber.400</code><br><code>#DA9136</code></span></td></tr>
+<tr><td><code>status.warning.icon</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#BB7400;color:#000000"></span><span><code>amber.500</code><br><code>#BB7400</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#DA9136;color:#000000"></span><span><code>amber.400</code><br><code>#DA9136</code></span></td></tr>
+<tr><td><code>status.warning.text</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#7C4B02;color:#FFFFFF"></span><span><code>amber.700</code><br><code>#7C4B02</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#F7D4AF;color:#000000"></span><span><code>amber.200</code><br><code>#F7D4AF</code></span></td></tr>
+<tr><td><code>status.error.bg</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#FEF4F3;color:#000000"></span><span><code>red.50</code><br><code>#FEF4F3</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#3B0304;color:#FFFFFF"></span><span><code>red.950</code><br><code>#3B0304</code></span></td></tr>
+<tr><td><code>status.error.border</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#E24942;color:#000000"></span><span><code>red.500</code><br><code>#E24942</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#FC7266;color:#000000"></span><span><code>red.400</code><br><code>#FC7266</code></span></td></tr>
+<tr><td><code>status.error.icon</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#E24942;color:#000000"></span><span><code>red.500</code><br><code>#E24942</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#FC7266;color:#000000"></span><span><code>red.400</code><br><code>#FC7266</code></span></td></tr>
+<tr><td><code>status.error.text</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#A11D1D;color:#FFFFFF"></span><span><code>red.700</code><br><code>#A11D1D</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#FECDC7;color:#000000"></span><span><code>red.200</code><br><code>#FECDC7</code></span></td></tr>
+<tr><td><code>status.info.bg</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#F1F8FE;color:#000000"></span><span><code>blue.50</code><br><code>#F1F8FE</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#001C38;color:#FFFFFF"></span><span><code>blue.950</code><br><code>#001C38</code></span></td></tr>
+<tr><td><code>status.info.border</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#398AD6;color:#000000"></span><span><code>blue.500</code><br><code>#398AD6</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#61A8EF;color:#000000"></span><span><code>blue.400</code><br><code>#61A8EF</code></span></td></tr>
+<tr><td><code>status.info.icon</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#398AD6;color:#000000"></span><span><code>blue.500</code><br><code>#398AD6</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#61A8EF;color:#000000"></span><span><code>blue.400</code><br><code>#61A8EF</code></span></td></tr>
+<tr><td><code>status.info.text</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#0E5A99;color:#FFFFFF"></span><span><code>blue.700</code><br><code>#0E5A99</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#C0DEFE;color:#000000"></span><span><code>blue.200</code><br><code>#C0DEFE</code></span></td></tr>
+<tr><td><code>status.blocked.bg</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#F5F7FA;color:#000000"></span><span><code>slate.50</code><br><code>#F5F7FA</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#171C23;color:#FFFFFF"></span><span><code>slate.950</code><br><code>#171C23</code></span></td></tr>
+<tr><td><code>status.blocked.border</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#78889B;color:#000000"></span><span><code>slate.500</code><br><code>#78889B</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#96A4B7;color:#000000"></span><span><code>slate.400</code><br><code>#96A4B7</code></span></td></tr>
+<tr><td><code>status.blocked.icon</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#78889B;color:#000000"></span><span><code>slate.500</code><br><code>#78889B</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#96A4B7;color:#000000"></span><span><code>slate.400</code><br><code>#96A4B7</code></span></td></tr>
+<tr><td><code>status.blocked.text</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#394350;color:#FFFFFF"></span><span><code>slate.800</code><br><code>#394350</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#D4DBE5;color:#000000"></span><span><code>slate.200</code><br><code>#D4DBE5</code></span></td></tr>
+<tr class="group"><th colspan="4" scope="colgroup">risk</th></tr><tr><td><code>risk.badge.bg</code></td><td>等級徽章底色</td>
+<td class="cell-color"><span class="swatch" style="background:#EEF9FB;color:#000000"></span><span><code>bay.50</code><br><code>#EEF9FB</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#012124;color:#FFFFFF"></span><span><code>bay.950</code><br><code>#012124</code></span></td></tr>
+<tr><td><code>risk.badge.text</code></td><td>等級徽章文字</td>
+<td class="cell-color"><span class="swatch" style="background:#024C52;color:#FFFFFF"></span><span><code>bay.800</code><br><code>#024C52</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#BBE3E8;color:#000000"></span><span><code>bay.200</code><br><code>#BBE3E8</code></span></td></tr>
+<tr><td><code>risk.meter.filled</code></td><td>等級格：已達到的格填滿；未達到的格只畫 1px 這個顏色的邊框、不填色</td>
+<td class="cell-color"><span class="swatch" style="background:#1D97A3;color:#000000"></span><span><code>bay.500</code><br><code>#1D97A3</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#55B3BE;color:#000000"></span><span><code>bay.400</code><br><code>#55B3BE</code></span></td></tr>
+<tr><td><code>risk.scale.current-bg</code></td><td>評估結果量尺：目前等級</td>
+<td class="cell-color"><span class="swatch" style="background:#02646D;color:#FFFFFF"></span><span><code>bay.700</code><br><code>#02646D</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#8CCED6;color:#000000"></span><span><code>bay.300</code><br><code>#8CCED6</code></span></td></tr>
+<tr><td><code>risk.scale.current-text</code></td><td>評估結果量尺「目前等級」那格的文字</td>
+<td class="cell-color"><span class="swatch" style="background:#FFFFFF;color:#000000"></span><span><code>neutral.0</code><br><code>#FFFFFF</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#0F0F15;color:#FFFFFF"></span><span><code>neutral.975</code><br><code>#0F0F15</code></span></td></tr>
+<tr class="group"><th colspan="4" scope="colgroup">recording</th></tr><tr><td><code>recording.bg</code></td><td>錄製中狀態列</td>
+<td class="cell-color"><span class="swatch" style="background:#16161D;color:#FFFFFF"></span><span><code>neutral.950</code><br><code>#16161D</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#3F3F47;color:#FFFFFF"></span><span><code>neutral.800</code><br><code>#3F3F47</code></span></td></tr>
+<tr><td><code>recording.text</code></td><td></td>
+<td class="cell-color"><span class="swatch" style="background:#FFFFFF;color:#000000"></span><span><code>neutral.0</code><br><code>#FFFFFF</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#FFFFFF;color:#000000"></span><span><code>neutral.0</code><br><code>#FFFFFF</code></span></td></tr>
+<tr><td><code>recording.text-secondary</code></td><td>錄製中狀態列的說明文字</td>
+<td class="cell-color"><span class="swatch" style="background:#C3C3CD;color:#000000"></span><span><code>neutral.300</code><br><code>#C3C3CD</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#DBDBE6;color:#000000"></span><span><code>neutral.200</code><br><code>#DBDBE6</code></span></td></tr>
+<tr><td><code>recording.indicator</code></td><td>錄製中紅點（不閃爍）</td>
+<td class="cell-color"><span class="swatch" style="background:#FFA69B;color:#000000"></span><span><code>red.300</code><br><code>#FFA69B</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#FFA69B;color:#000000"></span><span><code>red.300</code><br><code>#FFA69B</code></span></td></tr>
+<tr class="group"><th colspan="4" scope="colgroup">overlay</th></tr><tr><td><code>overlay</code></td><td>底部面板後面的遮罩</td>
+<td class="cell-color"><span class="swatch" style="background:rgba(15, 15, 21, 0.4);color:#000000"></span><span><code>scrim.40</code><br><code>rgba(15, 15, 21, 0.4)</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:rgba(0, 0, 0, 0.64);color:#000000"></span><span><code>scrim.64</code><br><code>rgba(0, 0, 0, 0.64)</code></span></td></tr>
+<tr class="group"><th colspan="4" scope="colgroup">brand</th></tr><tr><td><code>brand.surface</code></td><td>品牌面：大面積的品牌色底（首頁頁首與問候區、啟動畫面、作品集封面）。上面不放填色或有邊框的按鈕</td>
+<td class="cell-color"><span class="swatch" style="background:#3E3383;color:#FFFFFF"></span><span><code>crow.800</code><br><code>#3E3383</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#2B225D;color:#FFFFFF"></span><span><code>crow.900</code><br><code>#2B225D</code></span></td></tr>
+<tr><td><code>brand.on-surface</code></td><td>品牌面上的文字與圖示（含圖示按鈕）</td>
+<td class="cell-color"><span class="swatch" style="background:#FFFFFF;color:#000000"></span><span><code>neutral.0</code><br><code>#FFFFFF</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#F6F6FE;color:#000000"></span><span><code>crow.50</code><br><code>#F6F6FE</code></span></td></tr>
+<tr><td><code>brand.signature</code></td><td>標誌色：文字標誌下的短線、TabBar 選中指示線。不放文字、不表達狀態</td>
+<td class="cell-color"><span class="swatch" style="background:#C356AF;color:#000000"></span><span><code>sheen.500</code><br><code>#C356AF</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#DE7ACA;color:#000000"></span><span><code>sheen.400</code><br><code>#DE7ACA</code></span></td></tr>
+<tr><td><code>brand.signature-subtle</code></td><td>標誌色的淺底：首頁提醒膠囊</td>
+<td class="cell-color"><span class="swatch" style="background:#FFF3FB;color:#000000"></span><span><code>sheen.50</code><br><code>#FFF3FB</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#30092A;color:#FFFFFF"></span><span><code>sheen.950</code><br><code>#30092A</code></span></td></tr>
+<tr><td><code>brand.on-signature</code></td><td>標誌色實心底上的文字</td>
+<td class="cell-color"><span class="swatch" style="background:#0F0F15;color:#FFFFFF"></span><span><code>neutral.975</code><br><code>#0F0F15</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#0F0F15;color:#FFFFFF"></span><span><code>neutral.975</code><br><code>#0F0F15</code></span></td></tr>
+<tr><td><code>brand.signature-on-surface</code></td><td>品牌面上的標誌色（短線、圖示）</td>
+<td class="cell-color"><span class="swatch" style="background:#F1A3DF;color:#000000"></span><span><code>sheen.300</code><br><code>#F1A3DF</code></span></td>
+<td class="cell-color"><span class="swatch" style="background:#F1A3DF;color:#000000"></span><span><code>sheen.300</code><br><code>#F1A3DF</code></span></td></tr></tbody></table></div>
+</div>
+<h3 id="contrast">對比（132 組）</h3>
+<p>組合取自 <a href="#brand">CIS 第 4 節</a>「對比表」，對比值在建置時用 WCAG 2.x 公式從 tokens 重新算；任何一組低於門檻，建置失敗。門檻：文字 4.5:1、UI 元件 3:1。</p>
+<div class="table-wrap"><table class="contrast">
+<thead><tr><th>用途</th><th>前景</th><th>背景</th><th>淺色</th><th>對比</th><th>深色</th><th>對比</th><th>門檻</th><th>結果</th></tr></thead>
+<tbody><tr><td>主要文字</td><td><code>text.primary</code></td><td><code>bg.page</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#16161D">Aa</span></td><td class="num">18.00:1</td><td><span class="pair" style="background:#0F0F15;color:#F4F4FF">Aa</span></td><td class="num">17.49:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>主要文字</td><td><code>text.primary</code></td><td><code>bg.surface</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#16161D">Aa</span></td><td class="num">18.00:1</td><td><span class="pair" style="background:#202027;color:#F4F4FF">Aa</span></td><td class="num">14.82:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>主要文字</td><td><code>text.primary</code></td><td><code>bg.subtle</code></td>
+<td><span class="pair" style="background:#F4F4FF;color:#16161D">Aa</span></td><td class="num">16.48:1</td><td><span class="pair" style="background:#16161D;color:#F4F4FF">Aa</span></td><td class="num">16.48:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>主要文字</td><td><code>text.primary</code></td><td><code>bg.page-client</code></td>
+<td><span class="pair" style="background:#F9F6F3;color:#16161D">Aa</span></td><td class="num">16.72:1</td><td><span class="pair" style="background:#211A11;color:#F4F4FF">Aa</span></td><td class="num">15.76:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>主要文字</td><td><code>text.primary</code></td><td><code>bg.surface-client</code></td>
+<td><span class="pair" style="background:#F1ECE6;color:#16161D">Aa</span></td><td class="num">15.33:1</td><td><span class="pair" style="background:#362C1F;color:#F4F4FF">Aa</span></td><td class="num">12.51:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>主要文字</td><td><code>text.primary</code></td><td><code>bg.warm-strong</code></td>
+<td><span class="pair" style="background:#E2D9CD;color:#16161D">Aa</span></td><td class="num">12.89:1</td><td><span class="pair" style="background:#4D402E;color:#F4F4FF">Aa</span></td><td class="num">9.21:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>次要文字</td><td><code>text.secondary</code></td><td><code>bg.page</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#54545D">Aa</span></td><td class="num">7.49:1</td><td><span class="pair" style="background:#0F0F15;color:#C3C3CD">Aa</span></td><td class="num">10.92:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>次要文字</td><td><code>text.secondary</code></td><td><code>bg.surface</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#54545D">Aa</span></td><td class="num">7.49:1</td><td><span class="pair" style="background:#202027;color:#C3C3CD">Aa</span></td><td class="num">9.26:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>次要文字</td><td><code>text.secondary</code></td><td><code>bg.subtle</code></td>
+<td><span class="pair" style="background:#F4F4FF;color:#54545D">Aa</span></td><td class="num">6.86:1</td><td><span class="pair" style="background:#16161D;color:#C3C3CD">Aa</span></td><td class="num">10.29:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>次要文字</td><td><code>text.secondary</code></td><td><code>bg.surface-client</code></td>
+<td><span class="pair" style="background:#F1ECE6;color:#54545D">Aa</span></td><td class="num">6.38:1</td><td><span class="pair" style="background:#362C1F;color:#C3C3CD">Aa</span></td><td class="num">7.81:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>次要文字</td><td><code>text.secondary</code></td><td><code>bg.warm-strong</code></td>
+<td><span class="pair" style="background:#E2D9CD;color:#54545D">Aa</span></td><td class="num">5.37:1</td><td><span class="pair" style="background:#4D402E;color:#C3C3CD">Aa</span></td><td class="num">5.75:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>品牌文字／連結</td><td><code>text.brand</code></td><td><code>bg.page</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#5345A9">Aa</span></td><td class="num">7.52:1</td><td><span class="pair" style="background:#0F0F15;color:#BAB8FF">Aa</span></td><td class="num">10.36:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>品牌文字／連結</td><td><code>text.brand</code></td><td><code>bg.surface</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#5345A9">Aa</span></td><td class="num">7.52:1</td><td><span class="pair" style="background:#202027;color:#BAB8FF">Aa</span></td><td class="num">8.78:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>品牌文字／連結</td><td><code>text.brand</code></td><td><code>bg.surface-client</code></td>
+<td><span class="pair" style="background:#F1ECE6;color:#5345A9">Aa</span></td><td class="num">6.40:1</td><td><span class="pair" style="background:#362C1F;color:#BAB8FF">Aa</span></td><td class="num">7.41:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>品牌文字／連結</td><td><code>text.brand</code></td><td><code>bg.warm-strong</code></td>
+<td><span class="pair" style="background:#E2D9CD;color:#5345A9">Aa</span></td><td class="num">5.39:1</td><td><span class="pair" style="background:#4D402E;color:#BAB8FF">Aa</span></td><td class="num">5.45:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>選中文字</td><td><code>text.selected</code></td><td><code>bg.selected</code></td>
+<td><span class="pair" style="background:#F6F6FE;color:#3E3383">Aa</span></td><td class="num">9.74:1</td><td><span class="pair" style="background:#1A133E;color:#D6D6FF">Aa</span></td><td class="num">12.37:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>選中文字</td><td><code>text.selected</code></td><td><code>bg.selected-strong</code></td>
+<td><span class="pair" style="background:#EAEBFF;color:#3E3383">Aa</span></td><td class="num">8.89:1</td><td><span class="pair" style="background:#2B225D;color:#D6D6FF">Aa</span></td><td class="num">10.02:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>標誌色文字</td><td><code>text.signature</code></td><td><code>bg.page</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#691F5D">Aa</span></td><td class="num">10.74:1</td><td><span class="pair" style="background:#0F0F15;color:#F1A3DF">Aa</span></td><td class="num">10.05:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>標誌色文字</td><td><code>text.signature</code></td><td><code>bg.surface-client</code></td>
+<td><span class="pair" style="background:#F1ECE6;color:#691F5D">Aa</span></td><td class="num">9.15:1</td><td><span class="pair" style="background:#362C1F;color:#F1A3DF">Aa</span></td><td class="num">7.19:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>主要按鈕文字</td><td><code>text.on-primary</code></td><td><code>action.primary.default</code></td>
+<td><span class="pair" style="background:#5345A9;color:#FFFFFF">Aa</span></td><td class="num">7.52:1</td><td><span class="pair" style="background:#BAB8FF;color:#0F0F15">Aa</span></td><td class="num">10.36:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>主要按鈕文字</td><td><code>text.on-primary</code></td><td><code>action.primary.pressed</code></td>
+<td><span class="pair" style="background:#3E3383;color:#FFFFFF">Aa</span></td><td class="num">10.47:1</td><td><span class="pair" style="background:#D6D6FF;color:#0F0F15">Aa</span></td><td class="num">13.57:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>品牌文字／連結</td><td><code>text.brand</code></td><td><code>action.secondary.default</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#5345A9">Aa</span></td><td class="num">7.52:1</td><td><span class="pair" style="background:#202027;color:#BAB8FF">Aa</span></td><td class="num">8.78:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>品牌文字／連結</td><td><code>text.brand</code></td><td><code>action.secondary.pressed</code></td>
+<td><span class="pair" style="background:#F6F6FE;color:#5345A9">Aa</span></td><td class="num">7.00:1</td><td><span class="pair" style="background:#1A133E;color:#BAB8FF">Aa</span></td><td class="num">9.44:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>次要按鈕邊框</td><td><code>action.secondary.border</code></td><td><code>bg.page</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#5345A9">Aa</span></td><td class="num">7.52:1</td><td><span class="pair" style="background:#0F0F15;color:#BAB8FF">Aa</span></td><td class="num">10.36:1</td><td class="num">3:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>主要按鈕底</td><td><code>action.primary.default</code></td><td><code>bg.page</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#5345A9">Aa</span></td><td class="num">7.52:1</td><td><span class="pair" style="background:#0F0F15;color:#BAB8FF">Aa</span></td><td class="num">10.36:1</td><td class="num">3:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>主要按鈕底</td><td><code>action.primary.default</code></td><td><code>bg.surface-client</code></td>
+<td><span class="pair" style="background:#F1ECE6;color:#5345A9">Aa</span></td><td class="num">6.40:1</td><td><span class="pair" style="background:#362C1F;color:#BAB8FF">Aa</span></td><td class="num">7.41:1</td><td class="num">3:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>反白文字</td><td><code>text.inverse</code></td><td><code>bg.inverse</code></td>
+<td><span class="pair" style="background:#16161D;color:#FFFFFF">Aa</span></td><td class="num">18.00:1</td><td><span class="pair" style="background:#F4F4FF;color:#0F0F15">Aa</span></td><td class="num">17.49:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>輸入框邊框</td><td><code>border.strong</code></td><td><code>bg.page</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#85858F">Aa</span></td><td class="num">3.65:1</td><td><span class="pair" style="background:#0F0F15;color:#85858F">Aa</span></td><td class="num">5.23:1</td><td class="num">3:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>輸入框邊框</td><td><code>border.strong</code></td><td><code>bg.surface</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#85858F">Aa</span></td><td class="num">3.65:1</td><td><span class="pair" style="background:#202027;color:#85858F">Aa</span></td><td class="num">4.43:1</td><td class="num">3:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>輸入框邊框</td><td><code>border.strong</code></td><td><code>bg.surface-client</code></td>
+<td><span class="pair" style="background:#F1ECE6;color:#85858F">Aa</span></td><td class="num">3.11:1</td><td><span class="pair" style="background:#362C1F;color:#85858F">Aa</span></td><td class="num">3.74:1</td><td class="num">3:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>選中邊框</td><td><code>border.selected</code></td><td><code>bg.surface</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#5345A9">Aa</span></td><td class="num">7.52:1</td><td><span class="pair" style="background:#202027;color:#BAB8FF">Aa</span></td><td class="num">8.78:1</td><td class="num">3:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>焦點外框</td><td><code>border.focus</code></td><td><code>bg.page</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#7E71E9">Aa</span></td><td class="num">3.87:1</td><td><span class="pair" style="background:#0F0F15;color:#9A93FE">Aa</span></td><td class="num">7.26:1</td><td class="num">3:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>焦點外框</td><td><code>border.focus</code></td><td><code>bg.surface</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#7E71E9">Aa</span></td><td class="num">3.87:1</td><td><span class="pair" style="background:#202027;color:#9A93FE">Aa</span></td><td class="num">6.15:1</td><td class="num">3:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>焦點外框（品牌面上）</td><td><code>border.focus-on-brand</code></td><td><code>brand.surface</code></td>
+<td><span class="pair" style="background:#3E3383;color:#FFFFFF">Aa</span></td><td class="num">10.47:1</td><td><span class="pair" style="background:#2B225D;color:#F6F6FE">Aa</span></td><td class="num">13.11:1</td><td class="num">3:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>品牌面上的圖示按鈕</td><td><code>brand.on-surface</code></td><td><code>brand.surface</code></td>
+<td><span class="pair" style="background:#3E3383;color:#FFFFFF">Aa</span></td><td class="num">10.47:1</td><td><span class="pair" style="background:#2B225D;color:#F6F6FE">Aa</span></td><td class="num">13.11:1</td><td class="num">3:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>標誌色（短線、指示線）</td><td><code>brand.signature</code></td><td><code>bg.page</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#C356AF">Aa</span></td><td class="num">3.98:1</td><td><span class="pair" style="background:#0F0F15;color:#DE7ACA">Aa</span></td><td class="num">7.04:1</td><td class="num">3:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>標誌色（短線、指示線）</td><td><code>brand.signature</code></td><td><code>bg.surface</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#C356AF">Aa</span></td><td class="num">3.98:1</td><td><span class="pair" style="background:#202027;color:#DE7ACA">Aa</span></td><td class="num">5.97:1</td><td class="num">3:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>標誌色（短線、指示線）</td><td><code>brand.signature</code></td><td><code>bg.surface-client</code></td>
+<td><span class="pair" style="background:#F1ECE6;color:#C356AF">Aa</span></td><td class="num">3.39:1</td><td><span class="pair" style="background:#362C1F;color:#DE7ACA">Aa</span></td><td class="num">5.04:1</td><td class="num">3:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>標誌色實心底上的文字</td><td><code>brand.on-signature</code></td><td><code>brand.signature</code></td>
+<td><span class="pair" style="background:#C356AF;color:#0F0F15">Aa</span></td><td class="num">4.79:1</td><td><span class="pair" style="background:#DE7ACA;color:#0F0F15">Aa</span></td><td class="num">7.04:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>標誌色文字</td><td><code>text.signature</code></td><td><code>brand.signature-subtle</code></td>
+<td><span class="pair" style="background:#FFF3FB;color:#691F5D">Aa</span></td><td class="num">9.96:1</td><td><span class="pair" style="background:#30092A;color:#F1A3DF">Aa</span></td><td class="num">9.22:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>品牌面文字</td><td><code>brand.on-surface</code></td><td><code>brand.surface</code></td>
+<td><span class="pair" style="background:#3E3383;color:#FFFFFF">Aa</span></td><td class="num">10.47:1</td><td><span class="pair" style="background:#2B225D;color:#F6F6FE">Aa</span></td><td class="num">13.11:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>品牌面上的標誌色</td><td><code>brand.signature-on-surface</code></td><td><code>brand.surface</code></td>
+<td><span class="pair" style="background:#3E3383;color:#F1A3DF">Aa</span></td><td class="num">5.51:1</td><td><span class="pair" style="background:#2B225D;color:#F1A3DF">Aa</span></td><td class="num">7.41:1</td><td class="num">3:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>成功文字</td><td><code>status.success.text</code></td><td><code>status.success.bg</code></td>
+<td><span class="pair" style="background:#EFFAF1;color:#056A34">Aa</span></td><td class="num">6.29:1</td><td><span class="pair" style="background:#00230D;color:#BFE7C8">Aa</span></td><td class="num">12.42:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>成功圖示／邊框</td><td><code>status.success.icon</code></td><td><code>status.success.bg</code></td>
+<td><span class="pair" style="background:#EFFAF1;color:#329D5A">Aa</span></td><td class="num">3.21:1</td><td><span class="pair" style="background:#00230D;color:#60B97B">Aa</span></td><td class="num">7.00:1</td><td class="num">3:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>成功文字</td><td><code>status.success.text</code></td><td><code>bg.surface</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#056A34">Aa</span></td><td class="num">6.74:1</td><td><span class="pair" style="background:#202027;color:#BFE7C8">Aa</span></td><td class="num">11.93:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>警告文字</td><td><code>status.warning.text</code></td><td><code>status.warning.bg</code></td>
+<td><span class="pair" style="background:#FEF5EC;color:#7C4B02">Aa</span></td><td class="num">6.80:1</td><td><span class="pair" style="background:#2B1600;color:#F7D4AF">Aa</span></td><td class="num">12.31:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>警告圖示／邊框</td><td><code>status.warning.icon</code></td><td><code>status.warning.bg</code></td>
+<td><span class="pair" style="background:#FEF5EC;color:#BB7400">Aa</span></td><td class="num">3.47:1</td><td><span class="pair" style="background:#2B1600;color:#DA9136">Aa</span></td><td class="num">6.64:1</td><td class="num">3:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>警告文字</td><td><code>status.warning.text</code></td><td><code>bg.surface</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#7C4B02">Aa</span></td><td class="num">7.33:1</td><td><span class="pair" style="background:#202027;color:#F7D4AF">Aa</span></td><td class="num">11.56:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>錯誤文字</td><td><code>status.error.text</code></td><td><code>status.error.bg</code></td>
+<td><span class="pair" style="background:#FEF4F3;color:#A11D1D">Aa</span></td><td class="num">7.18:1</td><td><span class="pair" style="background:#3B0304;color:#FECDC7">Aa</span></td><td class="num">12.30:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>錯誤圖示／邊框</td><td><code>status.error.icon</code></td><td><code>status.error.bg</code></td>
+<td><span class="pair" style="background:#FEF4F3;color:#E24942">Aa</span></td><td class="num">3.69:1</td><td><span class="pair" style="background:#3B0304;color:#FC7266">Aa</span></td><td class="num">6.44:1</td><td class="num">3:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>錯誤文字</td><td><code>status.error.text</code></td><td><code>bg.surface</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#A11D1D">Aa</span></td><td class="num">7.75:1</td><td><span class="pair" style="background:#202027;color:#FECDC7">Aa</span></td><td class="num">11.39:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>資訊文字</td><td><code>status.info.text</code></td><td><code>status.info.bg</code></td>
+<td><span class="pair" style="background:#F1F8FE;color:#0E5A99">Aa</span></td><td class="num">6.66:1</td><td><span class="pair" style="background:#001C38;color:#C0DEFE">Aa</span></td><td class="num">12.36:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>資訊圖示／邊框</td><td><code>status.info.icon</code></td><td><code>status.info.bg</code></td>
+<td><span class="pair" style="background:#F1F8FE;color:#398AD6">Aa</span></td><td class="num">3.39:1</td><td><span class="pair" style="background:#001C38;color:#61A8EF">Aa</span></td><td class="num">6.83:1</td><td class="num">3:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>資訊文字</td><td><code>status.info.text</code></td><td><code>bg.surface</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#0E5A99">Aa</span></td><td class="num">7.14:1</td><td><span class="pair" style="background:#202027;color:#C0DEFE">Aa</span></td><td class="num">11.66:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>被擋下文字</td><td><code>status.blocked.text</code></td><td><code>status.blocked.bg</code></td>
+<td><span class="pair" style="background:#F5F7FA;color:#394350">Aa</span></td><td class="num">9.35:1</td><td><span class="pair" style="background:#171C23;color:#D4DBE5">Aa</span></td><td class="num">12.28:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>被擋下圖示／邊框</td><td><code>status.blocked.icon</code></td><td><code>status.blocked.bg</code></td>
+<td><span class="pair" style="background:#F5F7FA;color:#78889B">Aa</span></td><td class="num">3.38:1</td><td><span class="pair" style="background:#171C23;color:#96A4B7">Aa</span></td><td class="num">6.76:1</td><td class="num">3:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>被擋下文字</td><td><code>status.blocked.text</code></td><td><code>bg.surface</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#394350">Aa</span></td><td class="num">10.04:1</td><td><span class="pair" style="background:#202027;color:#D4DBE5">Aa</span></td><td class="num">11.61:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>等級徽章文字</td><td><code>risk.badge.text</code></td><td><code>risk.badge.bg</code></td>
+<td><span class="pair" style="background:#EEF9FB;color:#024C52">Aa</span></td><td class="num">9.07:1</td><td><span class="pair" style="background:#012124;color:#BBE3E8">Aa</span></td><td class="num">12.27:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>等級徽章文字</td><td><code>risk.badge.text</code></td><td><code>bg.surface</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#024C52">Aa</span></td><td class="num">9.73:1</td><td><span class="pair" style="background:#202027;color:#BBE3E8">Aa</span></td><td class="num">11.77:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>等級格</td><td><code>risk.meter.filled</code></td><td><code>risk.badge.bg</code></td>
+<td><span class="pair" style="background:#EEF9FB;color:#1D97A3">Aa</span></td><td class="num">3.26:1</td><td><span class="pair" style="background:#012124;color:#55B3BE">Aa</span></td><td class="num">6.89:1</td><td class="num">3:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>等級格</td><td><code>risk.meter.filled</code></td><td><code>bg.surface</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#1D97A3">Aa</span></td><td class="num">3.50:1</td><td><span class="pair" style="background:#202027;color:#55B3BE">Aa</span></td><td class="num">6.61:1</td><td class="num">3:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>量尺目前等級文字</td><td><code>risk.scale.current-text</code></td><td><code>risk.scale.current-bg</code></td>
+<td><span class="pair" style="background:#02646D;color:#FFFFFF">Aa</span></td><td class="num">6.89:1</td><td><span class="pair" style="background:#8CCED6;color:#0F0F15">Aa</span></td><td class="num">10.84:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>量尺目前等級格</td><td><code>risk.scale.current-bg</code></td><td><code>bg.surface</code></td>
+<td><span class="pair" style="background:#FFFFFF;color:#02646D">Aa</span></td><td class="num">6.89:1</td><td><span class="pair" style="background:#202027;color:#8CCED6">Aa</span></td><td class="num">9.18:1</td><td class="num">3:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>錄製中文字</td><td><code>recording.text</code></td><td><code>recording.bg</code></td>
+<td><span class="pair" style="background:#16161D;color:#FFFFFF">Aa</span></td><td class="num">18.00:1</td><td><span class="pair" style="background:#3F3F47;color:#FFFFFF">Aa</span></td><td class="num">10.43:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>錄製中說明</td><td><code>recording.text-secondary</code></td><td><code>recording.bg</code></td>
+<td><span class="pair" style="background:#16161D;color:#C3C3CD">Aa</span></td><td class="num">10.29:1</td><td><span class="pair" style="background:#3F3F47;color:#DBDBE6">Aa</span></td><td class="num">7.59:1</td><td class="num">4.5:1</td><td><span class="tag pass">✓ 達標</span></td></tr>
+<tr><td>錄製中紅點</td><td><code>recording.indicator</code></td><td><code>recording.bg</code></td>
+<td><span class="pair" style="background:#16161D;color:#FFA69B">Aa</span></td><td class="num">9.58:1</td><td><span class="pair" style="background:#3F3F47;color:#FFA69B">Aa</span></td><td class="num">5.55:1</td><td class="num">3:1</td><td><span class="tag pass">✓ 達標</span></td></tr></tbody></table></div></section>
+<section id="type" aria-labelledby="type-title"><h2 id="type-title">字級</h2>
+<p class="source">以下數值由 <code>tokens/device.tablet.json</code>、<code>device.phone.json</code> 產生。字樣用平板的值。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>角色</th><th>字樣（平板）</th><th>平板 字級／行高</th><th>手機 字級／行高</th><th>字體與字重</th></tr></thead>
+<tbody><tr><th scope="row"><code>display</code></th>
+<td><div class="type-sample" style="font-family:'Noto Sans TC',system-ui,sans-serif;font-weight:700;font-size:40px;line-height:52px;letter-spacing:0px">嶼諾信託 理專工作台 1,234,567</div></td>
+<td class="num">40／52</td><td class="num">32／44</td><td>Noto Sans TC 700</td></tr>
+<tr><th scope="row"><code>title-lg</code></th>
+<td><div class="type-sample" style="font-family:'Noto Sans TC',system-ui,sans-serif;font-weight:700;font-size:32px;line-height:44px;letter-spacing:0px">嶼諾信託 理專工作台 1,234,567</div></td>
+<td class="num">32／44</td><td class="num">26／36</td><td>Noto Sans TC 700</td></tr>
+<tr><th scope="row"><code>title-md</code></th>
+<td><div class="type-sample" style="font-family:'Noto Sans TC',system-ui,sans-serif;font-weight:700;font-size:26px;line-height:36px;letter-spacing:0px">嶼諾信託 理專工作台 1,234,567</div></td>
+<td class="num">26／36</td><td class="num">22／32</td><td>Noto Sans TC 700</td></tr>
+<tr><th scope="row"><code>title-sm</code></th>
+<td><div class="type-sample" style="font-family:'Noto Sans TC',system-ui,sans-serif;font-weight:500;font-size:22px;line-height:32px;letter-spacing:0px">嶼諾信託 理專工作台 1,234,567</div></td>
+<td class="num">22／32</td><td class="num">20／28</td><td>Noto Sans TC 500</td></tr>
+<tr><th scope="row"><code>body-lg</code></th>
+<td><div class="type-sample" style="font-family:'Noto Sans TC',system-ui,sans-serif;font-weight:400;font-size:20px;line-height:32px;letter-spacing:0px">嶼諾信託 理專工作台 1,234,567</div></td>
+<td class="num">20／32</td><td class="num">18／28</td><td>Noto Sans TC 400</td></tr>
+<tr><th scope="row"><code>body-md</code></th>
+<td><div class="type-sample" style="font-family:'Noto Sans TC',system-ui,sans-serif;font-weight:400;font-size:18px;line-height:28px;letter-spacing:0px">嶼諾信託 理專工作台 1,234,567</div></td>
+<td class="num">18／28</td><td class="num">16／24</td><td>Noto Sans TC 400</td></tr>
+<tr><th scope="row"><code>body-sm</code></th>
+<td><div class="type-sample" style="font-family:'Noto Sans TC',system-ui,sans-serif;font-weight:400;font-size:16px;line-height:24px;letter-spacing:0px">嶼諾信託 理專工作台 1,234,567</div></td>
+<td class="num">16／24</td><td class="num">14／22</td><td>Noto Sans TC 400</td></tr>
+<tr><th scope="row"><code>label</code></th>
+<td><div class="type-sample" style="font-family:'Noto Sans TC',system-ui,sans-serif;font-weight:500;font-size:18px;line-height:24px;letter-spacing:0px">嶼諾信託 理專工作台 1,234,567</div></td>
+<td class="num">18／24</td><td class="num">16／24</td><td>Noto Sans TC 500</td></tr>
+<tr><th scope="row"><code>caption</code></th>
+<td><div class="type-sample" style="font-family:'Noto Sans TC',system-ui,sans-serif;font-weight:400;font-size:14px;line-height:20px;letter-spacing:0px">嶼諾信託 理專工作台 1,234,567</div></td>
+<td class="num">14／20</td><td class="num">13／18</td><td>Noto Sans TC 400</td></tr>
+<tr><th scope="row"><code>amount</code></th>
+<td><div class="type-sample" style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:40px;line-height:52px;letter-spacing:0px">嶼諾信託 理專工作台 1,234,567</div></td>
+<td class="num">40／52</td><td class="num">32／44</td><td>Inter 600</td></tr>
+<tr><th scope="row"><code>amount-inline</code></th>
+<td><div class="type-sample" style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:18px;line-height:28px;letter-spacing:0px">嶼諾信託 理專工作台 1,234,567</div></td>
+<td class="num">18／28</td><td class="num">16／24</td><td>Inter 600</td></tr>
+<tr><th scope="row"><code>body-sm-strong</code></th>
+<td><div class="type-sample" style="font-family:'Noto Sans TC',system-ui,sans-serif;font-weight:500;font-size:16px;line-height:24px;letter-spacing:0px">嶼諾信託 理專工作台 1,234,567</div></td>
+<td class="num">16／24</td><td class="num">14／22</td><td>Noto Sans TC 500</td></tr>
+<tr><th scope="row"><code>wordmark</code></th>
+<td><div class="type-sample" style="font-family:'Noto Sans TC',system-ui,sans-serif;font-weight:500;font-size:20px;line-height:28px;letter-spacing:2px">嶼諾信託 理專工作台 1,234,567</div></td>
+<td class="num">20／28</td><td class="num">18／24</td><td>Noto Sans TC 500，字距 2</td></tr></tbody></table></div></section>
+<section id="spacing" aria-labelledby="spacing-title"><h2 id="spacing-title">間距</h2>
+<p class="source">以下數值由 <code>tokens/primitive.json</code>（space）、<code>semantic.light.json</code>、<code>device.*.json</code> 產生，單位 px。</p>
+<h3>space（primitive）</h3>
+<div class="table-wrap"><table><thead><tr><th>Token</th><th>值</th><th>長度</th></tr></thead><tbody><tr><th scope="row"><code>space.0</code></th><td class="num">0</td><td><span class="bar" style="width:0px"></span></td></tr><tr><th scope="row"><code>space.4</code></th><td class="num">4</td><td><span class="bar" style="width:4px"></span></td></tr><tr><th scope="row"><code>space.8</code></th><td class="num">8</td><td><span class="bar" style="width:8px"></span></td></tr><tr><th scope="row"><code>space.12</code></th><td class="num">12</td><td><span class="bar" style="width:12px"></span></td></tr><tr><th scope="row"><code>space.16</code></th><td class="num">16</td><td><span class="bar" style="width:16px"></span></td></tr><tr><th scope="row"><code>space.20</code></th><td class="num">20</td><td><span class="bar" style="width:20px"></span></td></tr><tr><th scope="row"><code>space.24</code></th><td class="num">24</td><td><span class="bar" style="width:24px"></span></td></tr><tr><th scope="row"><code>space.32</code></th><td class="num">32</td><td><span class="bar" style="width:32px"></span></td></tr><tr><th scope="row"><code>space.40</code></th><td class="num">40</td><td><span class="bar" style="width:40px"></span></td></tr><tr><th scope="row"><code>space.48</code></th><td class="num">48</td><td><span class="bar" style="width:48px"></span></td></tr><tr><th scope="row"><code>space.56</code></th><td class="num">56</td><td><span class="bar" style="width:56px"></span></td></tr><tr><th scope="row"><code>space.64</code></th><td class="num">64</td><td><span class="bar" style="width:64px"></span></td></tr></tbody></table></div>
+<h3>semantic 與 device 的間距</h3>
+<div class="table-wrap"><table><thead><tr><th>Token</th><th>用途</th><th>平板</th><th>手機</th></tr></thead><tbody><tr><th scope="row"><code>spacing.stack.xs</code></th><td></td><td class="num">4</td><td class="num">4</td></tr><tr><th scope="row"><code>spacing.stack.sm</code></th><td></td><td class="num">8</td><td class="num">8</td></tr><tr><th scope="row"><code>spacing.stack.md</code></th><td></td><td class="num">16</td><td class="num">16</td></tr><tr><th scope="row"><code>spacing.stack.lg</code></th><td></td><td class="num">24</td><td class="num">24</td></tr><tr><th scope="row"><code>spacing.stack.xl</code></th><td></td><td class="num">32</td><td class="num">32</td></tr><tr><th scope="row"><code>spacing.inline.xs</code></th><td></td><td class="num">4</td><td class="num">4</td></tr><tr><th scope="row"><code>spacing.inline.sm</code></th><td></td><td class="num">8</td><td class="num">8</td></tr><tr><th scope="row"><code>spacing.inline.md</code></th><td></td><td class="num">12</td><td class="num">12</td></tr><tr><th scope="row"><code>spacing.inline.lg</code></th><td></td><td class="num">16</td><td class="num">16</td></tr><tr><th scope="row"><code>spacing.control.padding-x</code></th><td></td><td class="num">16</td><td class="num">16</td></tr><tr><th scope="row"><code>spacing.control.padding-y</code></th><td></td><td class="num">12</td><td class="num">12</td></tr><tr><th scope="row"><code>spacing.control.gap</code></th><td>兩個可點元件之間最小間距</td><td class="num">8</td><td class="num">8</td></tr><tr><th scope="row"><code>spacing.screen.padding</code></th><td></td><td class="num">32</td><td class="num">16</td></tr><tr><th scope="row"><code>spacing.screen.padding-client</code></th><td></td><td class="num">48</td><td class="num">20</td></tr><tr><th scope="row"><code>spacing.section.gap</code></th><td></td><td class="num">32</td><td class="num">24</td></tr><tr><th scope="row"><code>spacing.card.padding</code></th><td></td><td class="num">24</td><td class="num">16</td></tr></tbody></table></div></section>
+<section id="radius-shadow" aria-labelledby="radius-shadow-title"><h2 id="radius-shadow-title">圓角與陰影</h2>
+<p class="source">以下數值由 <code>tokens/semantic.light.json</code> 產生。</p>
+<h3>圓角</h3><div class="shapes"><figure class="shape"><div style="border-radius:8px"></div><figcaption><code>control</code> 8</figcaption></figure><figure class="shape"><div style="border-radius:12px"></div><figcaption><code>card</code> 12</figcaption></figure><figure class="shape"><div style="border-radius:16px"></div><figcaption><code>sheet</code> 16</figcaption></figure><figure class="shape"><div style="border-radius:4px"></div><figcaption><code>tag</code> 4</figcaption></figure><figure class="shape"><div style="border-radius:32px"></div><figcaption><code>pill</code> 9999</figcaption></figure></div>
+<h3>陰影</h3><div class="shapes"><figure class="shape shadow"><div style="box-shadow:0px 1px 3px rgba(27, 31, 39, 0.12)"></div><figcaption><code>card</code><br><code class="small">0px 1px 3px rgba(27, 31, 39, 0.12)</code></figcaption></figure><figure class="shape shadow"><div style="box-shadow:0px 4px 12px rgba(27, 31, 39, 0.12)"></div><figcaption><code>raised</code><br><code class="small">0px 4px 12px rgba(27, 31, 39, 0.12)</code></figcaption></figure><figure class="shape shadow"><div style="box-shadow:0px 8px 24px rgba(27, 31, 39, 0.16)"></div><figcaption><code>overlay</code><br><code class="small">0px 8px 24px rgba(27, 31, 39, 0.16)</code></figcaption></figure></div>
+<p class="small muted">深色模式靠底色層次分層（越上層越亮），不靠陰影，所以陰影在深色下看不太出來（CIS 第 4 節「深色模式」）。</p></section>
+<section id="components" aria-labelledby="components-title"><h2 id="components-title">元件與狀態</h2>
+<p class="source">嵌入 App 的元件展示頁 <a href="/islepromise-workbench/app/gallery" target="_blank" rel="noopener">/app/gallery<span class="sr-only">（新分頁）</span></a>：元件規範第 2～12 節的 14 個元件，所有 variants 與狀態。跟著網站的淺色／深色切換；pressed、focus 可以直接在下面按、用 Tab 看。</p>
+<ul class="component-list"><li><a href="/islepromise-workbench/app/gallery#Button" data-gallery-target="Button">Button 按鈕</a> <a class="small" href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/04-Guideline/%E5%85%83%E4%BB%B6%E8%A6%8F%E7%AF%84.md">規格：元件規範第 2 節</a></li><li><a href="/islepromise-workbench/app/gallery#TabBar" data-gallery-target="TabBar">TabBar 底部分頁</a> <a class="small" href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/04-Guideline/%E5%85%83%E4%BB%B6%E8%A6%8F%E7%AF%84.md">規格：元件規範第 3 節</a></li><li><a href="/islepromise-workbench/app/gallery#AppBar" data-gallery-target="AppBar">AppBar 頁首</a> <a class="small" href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/04-Guideline/%E5%85%83%E4%BB%B6%E8%A6%8F%E7%AF%84.md">規格：元件規範第 4-1 節</a></li><li><a href="/islepromise-workbench/app/gallery#ClientBar" data-gallery-target="ClientBar">ClientBar 客戶資訊列</a> <a class="small" href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/04-Guideline/%E5%85%83%E4%BB%B6%E8%A6%8F%E7%AF%84.md">規格：元件規範第 4-2 節</a></li><li><a href="/islepromise-workbench/app/gallery#RecordingBar" data-gallery-target="RecordingBar">RecordingBar 錄製中狀態列</a> <a class="small" href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/04-Guideline/%E5%85%83%E4%BB%B6%E8%A6%8F%E7%AF%84.md">規格：元件規範第 4-3 節</a></li><li><a href="/islepromise-workbench/app/gallery#ClientCard" data-gallery-target="ClientCard">ClientCard 客戶卡</a> <a class="small" href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/04-Guideline/%E5%85%83%E4%BB%B6%E8%A6%8F%E7%AF%84.md">規格：元件規範第 5 節</a></li><li><a href="/islepromise-workbench/app/gallery#ProductCard" data-gallery-target="ProductCard">ProductCard 商品卡</a> <a class="small" href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/04-Guideline/%E5%85%83%E4%BB%B6%E8%A6%8F%E7%AF%84.md">規格：元件規範第 6 節</a></li><li><a href="/islepromise-workbench/app/gallery#RiskBadge" data-gallery-target="RiskBadge">RiskBadge 等級徽章</a> <a class="small" href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/04-Guideline/%E5%85%83%E4%BB%B6%E8%A6%8F%E7%AF%84.md">規格：元件規範第 7-1 節</a></li><li><a href="/islepromise-workbench/app/gallery#RiskScale" data-gallery-target="RiskScale">RiskScale 等級量尺</a> <a class="small" href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/04-Guideline/%E5%85%83%E4%BB%B6%E8%A6%8F%E7%AF%84.md">規格：元件規範第 7-2 節</a></li><li><a href="/islepromise-workbench/app/gallery#QuestionOption" data-gallery-target="QuestionOption">QuestionOption 問卷選項</a> <a class="small" href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/04-Guideline/%E5%85%83%E4%BB%B6%E8%A6%8F%E7%AF%84.md">規格：元件規範第 8 節</a></li><li><a href="/islepromise-workbench/app/gallery#BlockedPanel" data-gallery-target="BlockedPanel">BlockedPanel 被擋下區塊</a> <a class="small" href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/04-Guideline/%E5%85%83%E4%BB%B6%E8%A6%8F%E7%AF%84.md">規格：元件規範第 9 節</a></li><li><a href="/islepromise-workbench/app/gallery#Banner" data-gallery-target="Banner">Banner 提示條</a> <a class="small" href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/04-Guideline/%E5%85%83%E4%BB%B6%E8%A6%8F%E7%AF%84.md">規格：元件規範第 10 節</a></li><li><a href="/islepromise-workbench/app/gallery#ActionBar" data-gallery-target="ActionBar">ActionBar 底部操作列</a> <a class="small" href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/04-Guideline/%E5%85%83%E4%BB%B6%E8%A6%8F%E7%AF%84.md">規格：元件規範第 11 節</a></li><li><a href="/islepromise-workbench/app/gallery#Tag" data-gallery-target="Tag">Tag 標籤</a> <a class="small" href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/04-Guideline/%E5%85%83%E4%BB%B6%E8%A6%8F%E7%AF%84.md">規格：元件規範第 12 節</a></li></ul>
+<div class="gallery-wrap">
+  <iframe id="gallery" title="元件展示（App 的 /gallery）" src="/islepromise-workbench/app/gallery?scheme=light" loading="lazy"></iframe>
+  <div class="gallery-fallback" hidden>
+    <p>元件展示需要從網站伺服器開啟（<code>npm run build</code> 後 <code>npm run serve</code>）。</p>
+    <p><a href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/04-Guideline/%E5%85%83%E4%BB%B6%E8%A6%8F%E7%AF%84.md">看元件規範（GitHub）</a></p>
+  </div>
+</div></section>
+<section id="a11y" aria-labelledby="a11y-title"><h2 id="a11y-title">無障礙</h2>
+<div class="table-wrap"><table><thead><tr><th>規則</th><th>出處</th></tr></thead><tbody><tr><td>文字 4.5:1、UI 元件 3:1，淺色、深色都算過</td><td><a href="#contrast">本頁對比表</a>（CIS 對比表）</td></tr><tr><td>觸控範圍最小 44×44，客戶畫面按鈕 56</td><td><a href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/04-Guideline/%E5%85%83%E4%BB%B6%E8%A6%8F%E7%AF%84.md">元件規範第 0 節</a></td></tr><tr><td>狀態一律「圖示＋文字＋顏色」，不只靠顏色</td><td><a href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/04-Guideline/%E5%85%83%E4%BB%B6%E8%A6%8F%E7%AF%84.md">元件規範第 0 節</a></td></tr><tr><td>字級放大到 200% 不截斷</td><td><a href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/04-Guideline/%E5%85%83%E4%BB%B6%E8%A6%8F%E7%AF%84.md">元件規範第 0 節</a></td></tr><tr><td>錄製中紅點不閃爍；切換外觀不加動畫</td><td><a href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/04-Guideline/%E5%85%83%E4%BB%B6%E8%A6%8F%E7%AF%84.md">元件規範 4-3、第 13 節</a></td></tr><tr><td>螢幕閱讀器的可讀名稱，例如「客戶，第 2 個分頁，共 4 個」「外觀，目前是跟隨系統」</td><td><a href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/04-Guideline/%E5%85%83%E4%BB%B6%E8%A6%8F%E7%AF%84.md">元件規範各節的「無障礙」</a></td></tr><tr><td>品牌面上的焦點外框用 border.focus-on-brand（淺色 10.47:1、深色 13.11:1）</td><td><a href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/04-Guideline/%E5%85%83%E4%BB%B6%E8%A6%8F%E7%AF%84.md">元件規範第 0 節、4-1</a></td></tr></tbody></table></div></section>
+  </div>
+</div>
+<script>
+(function () {
+  // 色彩一節的淺／深切換：只改這一節（data-theme 掛在 .scoped 上）
+  var scope = document.querySelector('[data-scope]');
+  var buttons = document.querySelectorAll('[data-scope-theme]');
+  function setScope(t) {
+    scope.setAttribute('data-theme', t);
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.scopeTheme === t)); });
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { setScope(b.dataset.scopeTheme); }); });
+  setScope(window.siteTheme.get());
+
+  // 元件區：iframe 跟著整站外觀換 scheme，高度依內容；目錄點了捲到 iframe 內的區塊
+  var frame = document.getElementById('gallery');
+  var fallback = document.querySelector('.gallery-fallback');
+  function failed() { frame.hidden = true; fallback.hidden = false; }
+  if (location.protocol === 'file:') failed();
+  function syncScheme() {
+    var want = document.documentElement.dataset.base + '/app/gallery?scheme=' + window.siteTheme.get();
+    if (frame.getAttribute('src') !== want) frame.setAttribute('src', want);
+  }
+  function doc() { try { return frame.contentDocument; } catch (e) { return null; } }
+  function fit() {
+    var d = doc();
+    if (!d) return;
+    var scrollers = Array.prototype.filter.call(d.querySelectorAll('*'), function (el) { return el.scrollHeight > el.clientHeight + 4 && getComputedStyle(el).overflowY !== 'visible'; });
+    var extra = scrollers.reduce(function (m, el) { return Math.max(m, el.scrollHeight - el.clientHeight); }, 0);
+    if (extra > 0) frame.style.height = (frame.clientHeight + extra) + 'px';
+  }
+  frame.addEventListener('load', function () {
+    var d = doc();
+    // App 還沒載完時一直等元件出現；等不到就顯示替代說明
+    var tries = 0;
+    (function wait() {
+      var d2 = doc();
+      if (d2 && d2.getElementById('Button')) { fit(); setTimeout(fit, 800); return; }
+      if (++tries > 40) return failed();
+      setTimeout(wait, 250);
+    })();
+  });
+  document.addEventListener('themechange', syncScheme);
+  syncScheme();
+  document.querySelectorAll('[data-gallery-target]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var d = doc();
+      var el = d && d.getElementById(a.dataset.galleryTarget);
+      if (!el) return; // 退回連結本身：在新頁開 /app/gallery
+      e.preventDefault();
+      var y = frame.getBoundingClientRect().top + window.scrollY + el.getBoundingClientRect().top - document.querySelector('.site-header').offsetHeight - 16;
+      window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+
+  // 目錄標出目前那一節
+  var links = document.querySelectorAll('.toc a');
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      links.forEach(function (l) { l.setAttribute('aria-current', String(l.getAttribute('href') === '#' + en.target.id)); });
+    });
+  }, { rootMargin: '-80px 0px -70% 0px' });
+  document.querySelectorAll('section[id]').forEach(function (s) { observer.observe(s); });
+})();
+</script>
+</main>
+<footer class="site-footer">
+  <p>嶼諾信託是虛構品牌，與任何真實金融機構無關。</p>
+  <p><a href="https://github.com/m1991allen/uiux-advisor-workbench">GitHub</a></p>
+</footer>
+</body>
+</html>

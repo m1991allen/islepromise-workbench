@@ -1,0 +1,16 @@
+{
+  "name": "嶼諾信託理專工作台",
+  "short_name": "嶼諾理專",
+  "start_url": "/islepromise-workbench/app/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#3E3383",
+  "theme_color": "#3E3383",
+  "icons": [
+    {
+      "src": "/islepromise-workbench/app/apple-touch-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
+}

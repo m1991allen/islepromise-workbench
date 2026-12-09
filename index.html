@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-base="/islepromise-workbench">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>首頁｜嶼諾信託 理專工作台</title>
+<meta name="description" content="虛構銀行的理專平板工作台：從 KYC、商品適合度到申購錄影。">
+<link rel="icon" href="/islepromise-workbench/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/islepromise-workbench/assets/tokens.css">
+<link rel="stylesheet" href="/islepromise-workbench/assets/site.css">
+<script src="/islepromise-workbench/assets/site.js"></script>
+<style>
+.hero { background: var(--color-brand-surface); color: var(--color-brand-on-surface); padding: var(--space-64) var(--space-32); }
+.hero-inner { max-width: 1200px; margin: 0 auto; display: grid; gap: var(--space-16); justify-items: start; }
+.hero img { height: 120px; width: auto; }
+.hero h1 { font: var(--type-display); letter-spacing: var(--type-display-ls); margin: 0; }
+.hero .sub { font: var(--type-title-sm); margin: 0; }
+.hero p { margin: 0; }
+.home { max-width: 1200px; margin: 0 auto; padding: var(--space-48) var(--space-32); }
+.entries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-24); }
+.entry { position: relative; min-height: 120px; padding-right: var(--space-64); }
+.entry h2 { font: var(--type-title-sm); margin: 0 0 var(--space-8); }
+.entry p { color: var(--color-text-secondary); margin: 0; }
+.entry-arrow { position: absolute; right: var(--space-24); bottom: var(--space-24); color: var(--color-text-brand); }
+.entry:focus-visible { outline-color: var(--color-border-focus); }
+.facts { display: flex; flex-wrap: wrap; gap: var(--space-48); margin: var(--space-48) 0 0; padding: 0; list-style: none; }
+.facts b { display: block; font: var(--type-amount); letter-spacing: var(--type-amount-ls); color: var(--color-text-brand); }
+@media (max-width: 599px) { .entries { grid-template-columns: 1fr; } .hero { padding: var(--space-48) var(--space-16); } .home { padding: var(--space-32) var(--space-16); } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="wordmark" href="/islepromise-workbench/"><span>嶼諾信託</span><span class="sr-only">，回到首頁</span></a>
+    <nav aria-label="主要導覽"><a href="/islepromise-workbench/design-system/">設計系統</a><a href="/islepromise-workbench/screens/">畫面總覽</a><a href="/islepromise-workbench/case-study/">Case Study</a><a href="/islepromise-workbench/app/" target="_blank" rel="noopener">App<span class="sr-only">（新分頁）</span></a></nav>
+    <div class="theme">
+      <button type="button" class="icon-button" aria-expanded="false" aria-controls="theme-menu" data-theme-button>
+        <svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v2"/><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/><path d="M16 12a4 4 0 0 0-4-4"/><path d="m19 5-1.256 1.256"/><path d="M20 12h2"/></svg><span class="sr-only" data-theme-label>外觀</span>
+      </button>
+      <div class="theme-menu" id="theme-menu" hidden>
+        <fieldset>
+          <legend>外觀</legend>
+          <label><input type="radio" name="theme" value="system"> 跟隨系統</label>
+          <label><input type="radio" name="theme" value="light"> 淺色</label>
+          <label><input type="radio" name="theme" value="dark"> 深色</label>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1" class="full">
+<div class="hero">
+  <div class="hero-inner">
+    <img src="/islepromise-workbench/assets/brand/wordmark-stacked-reverse.svg" alt="嶼諾信託 IslePromise">
+    <h1>嶼諾信託 理專工作台</h1>
+    <p class="sub">讓合規檢查由系統擋下，理專專心跟客戶談</p>
+    <p>虛構銀行的理專平板工作台：從 KYC、商品適合度到申購錄影。</p>
+  </div>
+</div>
+<div class="home">
+  <div class="entries">
+<a class="card entry" href="/islepromise-workbench/case-study/">
+  <h2>Case Study</h2>
+  <p>從問題到測試，15 節</p>
+  <svg class="icon entry-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</a>
+<a class="card entry" href="/islepromise-workbench/screens/">
+  <h2>畫面總覽</h2>
+  <p>12 張關鍵畫面，淺色與深色</p>
+  <svg class="icon entry-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</a>
+<a class="card entry" href="/islepromise-workbench/design-system/">
+  <h2>設計系統</h2>
+  <p>Token、元件、對比，全部從同一份數值產生</p>
+  <svg class="icon entry-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</a>
+<a class="card entry" href="/islepromise-workbench/app/" target="_blank" rel="noopener">
+  <h2>App<span class="sr-only">（新分頁）</span></h2>
+  <p>在瀏覽器裡直接操作。建議用平板橫向；用手機也能操作，但這是平板優先的設計。資料是虛構的，重新整理會回到初始狀態。</p>
+  <svg class="icon entry-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+</a>
+  </div>
+  <ul class="facts"><li><b>132</b>組顏色對比全部達 AA</li><li><b>13</b>張畫面規格</li></ul>
+</div>
+</main>
+<footer class="site-footer">
+  <p>嶼諾信託是虛構品牌，與任何真實金融機構無關。</p>
+  <p><a href="https://github.com/m1991allen/uiux-advisor-workbench">GitHub</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820">
+<title>一個 token 的旅程：被擋下的文字色</title>
+<!-- 由 assets/09-CaseStudy/generate.py 產生，顏色取自正式 tokens（淺色）。不要手改。 -->
+<rect width="1600" height="820" fill="#FFFFFF"/>
+<text x="60" y="70" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="34" font-weight="700" fill="#16161D" text-anchor="start">一個 token 的旅程：被擋下的文字色</text>
+<text x="60" y="108" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="start">color.status.blocked.text，從 JSON 一路到畫面</text>
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#85858F"/></marker></defs>
+<text x="60" y="190" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="24" font-weight="700" fill="#16161D" text-anchor="start">1  JSON（唯一來源）</text>
+<text x="60" y="220" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="400" fill="#54545D" text-anchor="start">semantic.light／dark.json</text>
+<text x="440" y="190" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="24" font-weight="700" fill="#16161D" text-anchor="start">2  App</text>
+<text x="440" y="220" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="400" fill="#54545D" text-anchor="start">npm run tokens → tokens.ts</text>
+<line x1="390" y1="420" x2="426" y2="420" stroke="#85858F" stroke-width="2.5" marker-end="url(#a0)"/>
+<text x="820" y="190" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="24" font-weight="700" fill="#16161D" text-anchor="start">3  網站</text>
+<text x="820" y="220" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="400" fill="#54545D" text-anchor="start">CSS 變數與色票</text>
+<line x1="770" y1="420" x2="806" y2="420" stroke="#85858F" stroke-width="2.5" marker-end="url(#a0)"/>
+<text x="1200" y="190" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="24" font-weight="700" fill="#16161D" text-anchor="start">4  畫面</text>
+<text x="1200" y="220" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="400" fill="#54545D" text-anchor="start">App 的被擋下區塊</text>
+<line x1="1150" y1="420" x2="1186" y2="420" stroke="#85858F" stroke-width="2.5" marker-end="url(#a0)"/>
+<text x="60" y="252" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="700" fill="#54545D" text-anchor="start">淺色</text>
+<rect x="60" y="260" width="330" height="154" rx="10" fill="#F4F4FF" stroke="#DBDBE6" stroke-width="1"/>
+<text x="78" y="300" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="400" fill="#54545D" text-anchor="start" xml:space="preserve">&quot;blocked&quot;: {</text>
+<text x="78" y="330" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="400" fill="#54545D" text-anchor="start" xml:space="preserve">  &quot;text&quot;: {</text>
+<text x="78" y="360" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="400" fill="#54545D" text-anchor="start" xml:space="preserve">    &quot;$value&quot;:</text>
+<text x="78" y="390" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="400" fill="#5345A9" text-anchor="start" xml:space="preserve">    &quot;{…slate.800}&quot;</text>
+<text x="440" y="252" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="700" fill="#54545D" text-anchor="start">淺色</text>
+<rect x="440" y="260" width="330" height="124" rx="10" fill="#F4F4FF" stroke="#DBDBE6" stroke-width="1"/>
+<text x="458" y="300" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="400" fill="#54545D" text-anchor="start" xml:space="preserve">blocked: {</text>
+<text x="458" y="330" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="400" fill="#5345A9" text-anchor="start" xml:space="preserve">  text: &quot;#394350&quot;,</text>
+<text x="458" y="360" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="400" fill="#54545D" text-anchor="start" xml:space="preserve">},</text>
+<text x="60" y="452" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="700" fill="#54545D" text-anchor="start">深色</text>
+<rect x="60" y="460" width="330" height="154" rx="10" fill="#F4F4FF" stroke="#DBDBE6" stroke-width="1"/>
+<text x="78" y="500" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="400" fill="#54545D" text-anchor="start" xml:space="preserve">&quot;blocked&quot;: {</text>
+<text x="78" y="530" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="400" fill="#54545D" text-anchor="start" xml:space="preserve">  &quot;text&quot;: {</text>
+<text x="78" y="560" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="400" fill="#54545D" text-anchor="start" xml:space="preserve">    &quot;$value&quot;:</text>
+<text x="78" y="590" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="400" fill="#5345A9" text-anchor="start" xml:space="preserve">    &quot;{…slate.200}&quot;</text>
+<text x="440" y="452" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="700" fill="#54545D" text-anchor="start">深色</text>
+<rect x="440" y="460" width="330" height="124" rx="10" fill="#F4F4FF" stroke="#DBDBE6" stroke-width="1"/>
+<text x="458" y="500" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="400" fill="#54545D" text-anchor="start" xml:space="preserve">blocked: {</text>
+<text x="458" y="530" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="400" fill="#5345A9" text-anchor="start" xml:space="preserve">  text: &quot;#D4DBE5&quot;,</text>
+<text x="458" y="560" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="400" fill="#54545D" text-anchor="start" xml:space="preserve">},</text>
+<text x="820" y="252" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="700" fill="#54545D" text-anchor="start">淺色</text>
+<rect x="820" y="260" width="330" height="150" rx="10" fill="#FFFFFF" stroke="#DBDBE6" stroke-width="1"/>
+<rect x="840" y="280" width="64" height="64" rx="8" fill="#394350" stroke="#DBDBE6" stroke-width="1"/>
+<text x="920" y="306" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="700" fill="#16161D" text-anchor="start" xml:space="preserve">status.blocked.text</text>
+<text x="920" y="334" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="400" fill="#54545D" text-anchor="start" xml:space="preserve">#394350</text>
+<text x="840" y="384" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#54545D" text-anchor="start" xml:space="preserve">--color-status-blocked-text</text>
+<text x="820" y="452" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="700" fill="#54545D" text-anchor="start">深色</text>
+<rect x="820" y="460" width="330" height="150" rx="10" fill="#202027" stroke="#DBDBE6" stroke-width="1"/>
+<rect x="840" y="480" width="64" height="64" rx="8" fill="#D4DBE5" stroke="none" stroke-width="1"/>
+<text x="920" y="506" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="700" fill="#F4F4FF" text-anchor="start" xml:space="preserve">status.blocked.text</text>
+<text x="920" y="534" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="400" fill="#C3C3CD" text-anchor="start" xml:space="preserve">#D4DBE5</text>
+<text x="840" y="584" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#C3C3CD" text-anchor="start" xml:space="preserve">--color-status-blocked-text</text>
+<text x="1200" y="252" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="700" fill="#54545D" text-anchor="start">淺色</text>
+<rect x="1200" y="260" width="340" height="150" rx="10" fill="#FFFFFF" stroke="#DBDBE6" stroke-width="1"/>
+<rect x="1216" y="276" width="308" height="118" rx="10" fill="#F5F7FA" stroke="#78889B" stroke-width="2"/>
+<circle cx="1244" cy="308" r="11" fill="none" stroke="#78889B" stroke-width="2.5"/>
+<line x1="1238" y1="308" x2="1250" y2="308" stroke="#78889B" stroke-width="2.5"/>
+<text x="1266" y="315" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="19" font-weight="700" fill="#394350" text-anchor="start">這檔基金的風險，</text>
+<text x="1266" y="342" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="19" font-weight="700" fill="#394350" text-anchor="start">比您目前的等級高</text>
+<text x="1266" y="372" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="16" font-weight="400" fill="#394350" text-anchor="start">跟它類型相近的基金 ›</text>
+<text x="1200" y="452" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="700" fill="#54545D" text-anchor="start">深色</text>
+<rect x="1200" y="460" width="340" height="150" rx="10" fill="#202027" stroke="#DBDBE6" stroke-width="1"/>
+<rect x="1216" y="476" width="308" height="118" rx="10" fill="#171C23" stroke="#96A4B7" stroke-width="2"/>
+<circle cx="1244" cy="508" r="11" fill="none" stroke="#96A4B7" stroke-width="2.5"/>
+<line x1="1238" y1="508" x2="1250" y2="508" stroke="#96A4B7" stroke-width="2.5"/>
+<text x="1266" y="515" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="19" font-weight="700" fill="#D4DBE5" text-anchor="start">這檔基金的風險，</text>
+<text x="1266" y="542" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="19" font-weight="700" fill="#D4DBE5" text-anchor="start">比您目前的等級高</text>
+<text x="1266" y="572" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="16" font-weight="400" fill="#D4DBE5" text-anchor="start">跟它類型相近的基金 ›</text>
+<text x="60" y="720" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="400" fill="#16161D" text-anchor="start">改 JSON 的一行，App 和網站都跟著變；換成深色時，畫面程式不用改，只是讀到另一個 mode 的值。</text>
+<text x="60" y="760" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="start">verify-tokens.js 另外檢查：引用都要存在、淺色和深色的 token 名稱要一致。</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<title>商品不適合時：銀行 A 與本案的流程比較（簡化示意）</title>
+<!-- 灰階示意圖，不使用任何真實銀行的配色、Logo、版面。文字用系統字型（Noto Sans TC 或微軟正黑體）。 -->
+<rect width="1600" height="1000" fill="#FFFFFF"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5A6273"/></marker></defs>
+<text x="60" y="70" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="34" font-weight="700" fill="#1B1F27" text-anchor="start">商品不適合時：銀行 A 與本案的流程比較</text>
+<text x="60" y="108" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#5A6273" text-anchor="start">簡化示意圖，只畫流程結構，不是實際畫面。銀行 A 依客戶端的申購流程整理。</text>
+<text x="60" y="178" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="24" font-weight="700" fill="#1B1F27" text-anchor="start">銀行 A</text>
+<text x="60" y="206" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#5A6273" text-anchor="start">進了申購表單才擋</text>
+<rect x="60" y="240" width="300" height="140" rx="12" fill="#F4F5F7" stroke="#8A90A0" stroke-width="2"/>
+<text x="210.0" y="318.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="22" font-weight="500" fill="#1B1F27" text-anchor="middle">選基金公司</text>
+<rect x="410" y="240" width="300" height="140" rx="12" fill="#F4F5F7" stroke="#8A90A0" stroke-width="2"/>
+<text x="560.0" y="318.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="22" font-weight="500" fill="#1B1F27" text-anchor="middle">選基金</text>
+<line x1="360" y1="310.0" x2="404" y2="310.0" stroke="#5A6273" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="760" y="240" width="300" height="140" rx="12" fill="#F4F5F7" stroke="#8A90A0" stroke-width="2"/>
+<text x="910.0" y="318.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="22" font-weight="500" fill="#1B1F27" text-anchor="middle">填申購表單</text>
+<line x1="710" y1="310.0" x2="754" y2="310.0" stroke="#5A6273" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="1060" y1="310.0" x2="1104" y2="310.0" stroke="#5A6273" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1110" y="240" width="390" height="140" rx="12" fill="#E4E7EC" stroke="#1B1F27" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="1305.0" y="303.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="22" font-weight="500" fill="#1B1F27" text-anchor="middle">被擋下</text>
+<text x="1305.0" y="333.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#5A6273" text-anchor="middle">只告知不能買，沒說原因</text>
+<line x1="1500" y1="310.0" x2="1540" y2="310.0" stroke="#1B1F27" stroke-width="3"/>
+<line x1="1540" y1="286.0" x2="1540" y2="334.0" stroke="#1B1F27" stroke-width="5"/>
+<path d="M60 410 V422 H1060 V410" fill="none" stroke="#5A6273" stroke-width="2"/>
+<circle cx="80" cy="452" r="16" fill="#1B1F27"/>
+<text x="80" y="458" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="108" y="459" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="400" fill="#1B1F27" text-anchor="start">太晚：走了三步才知道不能買</text>
+<circle cx="80" cy="496" r="16" fill="#1B1F27"/>
+<text x="80" y="502" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="108" y="503" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="400" fill="#1B1F27" text-anchor="start">表單一半反灰、「下一步」仍像能按</text>
+<circle cx="1130" cy="452" r="16" fill="#1B1F27"/>
+<text x="1130" y="458" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="1158" y="459" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="400" fill="#1B1F27" text-anchor="start">死路：沒有替代商品、沒有重新評估</text>
+<circle cx="1130" cy="496" r="16" fill="#1B1F27"/>
+<text x="1130" y="502" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="1158" y="503" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="400" fill="#1B1F27" text-anchor="start">像公文：讀起來像客戶做錯事</text>
+<line x1="60" y1="560" x2="1540" y2="560" stroke="#E4E7EC" stroke-width="2"/>
+<text x="60" y="618" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="24" font-weight="700" fill="#1B1F27" text-anchor="start">本案</text>
+<text x="60" y="646" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#5A6273" text-anchor="start">在列表就標示，被擋下後有三條路</text>
+<rect x="60" y="690" width="360" height="180" rx="12" fill="#F4F5F7" stroke="#8A90A0" stroke-width="2"/>
+<text x="240.0" y="758.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="22" font-weight="500" fill="#1B1F27" text-anchor="middle">商品列表</text>
+<text x="240.0" y="788.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#5A6273" text-anchor="middle">每檔直接標「適合／不適合」</text>
+<text x="240.0" y="818.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#5A6273" text-anchor="middle">不適合的寫出原因</text>
+<line x1="420" y1="780" x2="524" y2="780" stroke="#5A6273" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="530" y="690" width="380" height="180" rx="12" fill="#F4F5F7" stroke="#8A90A0" stroke-width="2"/>
+<text x="720.0" y="758.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="22" font-weight="500" fill="#1B1F27" text-anchor="middle">被擋下</text>
+<text x="720.0" y="788.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#5A6273" text-anchor="middle">說明原因（中性語氣）</text>
+<text x="720.0" y="818.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#5A6273" text-anchor="middle">理專可展開一句說法</text>
+<rect x="1060" y="660" width="330" height="70" rx="12" fill="#F4F5F7" stroke="#8A90A0" stroke-width="2"/>
+<text x="1225.0" y="703.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="22" font-weight="500" fill="#1B1F27" text-anchor="middle">替代商品</text>
+<text x="1400" y="703" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#5A6273" text-anchor="start">等級內、類型相近</text>
+<line x1="910" y1="780" x2="1054" y2="695" stroke="#5A6273" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1060" y="745" width="330" height="70" rx="12" fill="#F4F5F7" stroke="#8A90A0" stroke-width="2"/>
+<text x="1225.0" y="788.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="22" font-weight="500" fill="#1B1F27" text-anchor="middle">重新評估</text>
+<text x="1400" y="788" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#5A6273" text-anchor="start">狀況改變時</text>
+<line x1="910" y1="780" x2="1054" y2="780" stroke="#5A6273" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1060" y="830" width="330" height="70" rx="12" fill="#F4F5F7" stroke="#8A90A0" stroke-width="2"/>
+<text x="1225.0" y="873.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="22" font-weight="500" fill="#1B1F27" text-anchor="middle">不買了</text>
+<text x="1400" y="873" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#5A6273" text-anchor="start">回商品列表</text>
+<line x1="910" y1="780" x2="1054" y2="865" stroke="#5A6273" stroke-width="2.5" marker-end="url(#a)"/>
+<circle cx="80" cy="905" r="16" fill="#1B1F27"/>
+<text x="80" y="911" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="108" y="912" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="400" fill="#1B1F27" text-anchor="start">第一步就知道（D10）</text>
+<circle cx="560" cy="905" r="16" fill="#1B1F27"/>
+<text x="560" y="911" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="588" y="912" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="400" fill="#1B1F27" text-anchor="start">不是死路（D11），擋就整個擋（D12）</text>
+</svg>

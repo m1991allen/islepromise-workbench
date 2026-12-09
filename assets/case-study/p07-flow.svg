@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<title>User Flow：被擋下的三條路</title>
+<!-- 由 assets/09-CaseStudy/generate.py 產生，顏色取自正式 tokens（淺色）。不要手改。 -->
+<rect width="1600" height="900" fill="#FFFFFF"/>
+<text x="60" y="70" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="34" font-weight="700" fill="#16161D" text-anchor="start">User Flow：被擋下的三條路</text>
+<text x="60" y="108" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="start">被擋下是流程中的一個分岔，不是終點</text>
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#85858F"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5345A9"/></marker></defs>
+<rect x="60" y="420" width="220" height="96" rx="12" fill="#FFFFFF" stroke="#DBDBE6" stroke-width="2"/>
+<text x="170.0" y="462.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="21" font-weight="700" fill="#16161D" text-anchor="middle">S20 商品列表</text>
+<text x="170.0" y="490.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="400" fill="#54545D" text-anchor="middle">每檔標示適不適合</text>
+<rect x="340" y="420" width="220" height="96" rx="12" fill="#FFFFFF" stroke="#DBDBE6" stroke-width="2"/>
+<text x="450.0" y="475.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="21" font-weight="700" fill="#16161D" text-anchor="middle">S21 商品詳情</text>
+<path d="M280 468 L334 468" fill="none" stroke="#85858F" stroke-width="2.5" marker-end="url(#a0)"/>
+<path d="M620 420 L680 468 L620 516 L560 468 Z" fill="#FFFFFF" stroke="#85858F" stroke-width="2"/>
+<path d="M560 468 L556 468" fill="none" stroke="#85858F" stroke-width="0" marker-end="url(#a0)"/>
+<text x="620" y="474" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="700" fill="#16161D" text-anchor="middle">等級？</text>
+<text x="620" y="560" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="16" font-weight="400" fill="#54545D" text-anchor="middle">商品等級 ≤ 客戶等級</text>
+<path d="M620 420 L620 230 L700 230" fill="none" stroke="#85858F" stroke-width="2.5" marker-end="url(#a0)"/>
+<text x="632" y="330" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="400" fill="#54545D" text-anchor="start">是</text>
+<rect x="706" y="190" width="240" height="80" rx="12" fill="#F4F4FF" stroke="#DBDBE6" stroke-width="2"/>
+<text x="826.0" y="237.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="21" font-weight="700" fill="#16161D" text-anchor="middle">輸入金額 → 申購</text>
+<path d="M680 468 L744 468" fill="none" stroke="#85858F" stroke-width="2.5" marker-end="url(#a0)"/>
+<text x="694" y="456" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="400" fill="#54545D" text-anchor="start">否</text>
+<rect x="750" y="400" width="300" height="136" rx="12" fill="#F5F7FA" stroke="#78889B" stroke-width="3"/>
+<text x="900.0" y="462.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="21" font-weight="700" fill="#394350" text-anchor="middle">S22 被擋下</text>
+<text x="900.0" y="490.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="400" fill="#54545D" text-anchor="middle">原因、可說的話、替代商品</text>
+<path d="M1050 468 C1100 468 1100 218 1144 218" fill="none" stroke="#5345A9" stroke-width="3" marker-end="url(#a1)"/>
+<text x="1160" y="160" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="19" font-weight="700" fill="#5345A9" text-anchor="start">選替代商品</text>
+<rect x="1150" y="170" width="200" height="96" rx="12" fill="#FFFFFF" stroke="#DBDBE6" stroke-width="2"/>
+<text x="1250.0" y="212.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="21" font-weight="700" fill="#16161D" text-anchor="middle">S21 商品詳情</text>
+<text x="1250.0" y="240.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="400" fill="#54545D" text-anchor="middle">等級內、類型相近</text>
+<path d="M1350 218 L1390 218" fill="none" stroke="#85858F" stroke-width="2.5" marker-end="url(#a0)"/>
+<rect x="1396" y="170" width="150" height="96" rx="12" fill="#FFFFFF" stroke="#DBDBE6" stroke-width="2"/>
+<text x="1471.0" y="225.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="21" font-weight="700" fill="#16161D" text-anchor="middle">申購</text>
+<path d="M1050 468 C1100 468 1100 468 1144 468" fill="none" stroke="#5345A9" stroke-width="3" marker-end="url(#a1)"/>
+<text x="1160" y="410" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="19" font-weight="700" fill="#5345A9" text-anchor="start">狀況變了，重新評估</text>
+<rect x="1150" y="420" width="200" height="96" rx="12" fill="#FFFFFF" stroke="#DBDBE6" stroke-width="2"/>
+<text x="1250.0" y="462.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="21" font-weight="700" fill="#16161D" text-anchor="middle">S12 問卷</text>
+<text x="1250.0" y="490.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="400" fill="#54545D" text-anchor="middle">交給客戶自己填</text>
+<path d="M1350 468 L1390 468" fill="none" stroke="#85858F" stroke-width="2.5" marker-end="url(#a0)"/>
+<rect x="1396" y="420" width="150" height="96" rx="12" fill="#FFFFFF" stroke="#DBDBE6" stroke-width="2"/>
+<text x="1471.0" y="475.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="21" font-weight="700" fill="#16161D" text-anchor="middle">S13 評估結果</text>
+<path d="M1050 468 C1100 468 1100 718 1144 718" fill="none" stroke="#5345A9" stroke-width="3" marker-end="url(#a1)"/>
+<text x="1160" y="660" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="19" font-weight="700" fill="#5345A9" text-anchor="start">不買了</text>
+<rect x="1150" y="670" width="200" height="96" rx="12" fill="#FFFFFF" stroke="#DBDBE6" stroke-width="2"/>
+<text x="1250.0" y="725.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="21" font-weight="700" fill="#16161D" text-anchor="middle">S20 商品列表</text>
+<text x="60" y="860" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="start">紫色箭頭是被擋下之後的三個出口，在畫面上的份量相同；灰色是主線。</text>
+</svg>

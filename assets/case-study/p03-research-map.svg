@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980">
+<title>規則 → 痛點 → 假設</title>
+<!-- 由 assets/09-CaseStudy/generate.py 產生，顏色取自正式 tokens（淺色）。不要手改。 -->
+<rect width="1600" height="980" fill="#FFFFFF"/>
+<text x="60" y="70" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="34" font-weight="700" fill="#16161D" text-anchor="start">規則 → 痛點 → 假設</text>
+<text x="60" y="108" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="start">每個痛點都寫成可以測的假設，不在研究階段就當成結論</text>
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#85858F"/></marker></defs>
+<text x="60" y="180" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="24" font-weight="700" fill="#16161D" text-anchor="start">桌面研究的 7 條規則</text>
+<text x="60" y="208" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="400" fill="#54545D" text-anchor="start">法規、主管機關公告、自律規範</text>
+<text x="580" y="180" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="24" font-weight="700" fill="#16161D" text-anchor="start">推論出的 5 個痛點</text>
+<text x="580" y="208" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="400" fill="#54545D" text-anchor="start">沒有訪談，強弱沒有人證實</text>
+<text x="1100" y="180" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="24" font-weight="700" fill="#16161D" text-anchor="start">要在測試驗證的 5 個假設</text>
+<text x="1100" y="208" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="17" font-weight="400" fill="#54545D" text-anchor="start">第 12 頁的易用性測試</text>
+<path d="M500 284 C540 284 540 302 576 302" fill="none" stroke="#85858F" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M500 376 C540 376 540 558 576 558" fill="none" stroke="#85858F" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M500 468 C540 468 540 430 576 430" fill="none" stroke="#85858F" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M500 560 C540 560 540 686 576 686" fill="none" stroke="#85858F" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M500 652 C540 652 540 686 576 686" fill="none" stroke="#85858F" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M500 652 C540 652 540 814 576 814" fill="none" stroke="#85858F" stroke-width="2" marker-end="url(#a0)"/>
+<path d="M500 744 C540 744 540 814 576 814" fill="none" stroke="#85858F" stroke-width="2" marker-end="url(#a0)"/>
+<line x1="1020" y1="302" x2="1096" y2="302" stroke="#85858F" stroke-width="2" marker-end="url(#a0)"/>
+<line x1="1020" y1="430" x2="1096" y2="430" stroke="#85858F" stroke-width="2" marker-end="url(#a0)"/>
+<line x1="1020" y1="558" x2="1096" y2="558" stroke="#85858F" stroke-width="2" marker-end="url(#a0)"/>
+<line x1="1020" y1="686" x2="1096" y2="686" stroke="#85858F" stroke-width="2" marker-end="url(#a0)"/>
+<line x1="1020" y1="814" x2="1096" y2="814" stroke="#85858F" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="60" y="250" width="440" height="68" rx="10" fill="#FFFFFF" stroke="#DBDBE6" stroke-width="2"/>
+<text x="84" y="292" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="400" fill="#16161D" text-anchor="start">問卷不得由行員代填</text>
+<rect x="60" y="342" width="440" height="68" rx="10" fill="#FFFFFF" stroke="#DBDBE6" stroke-width="2"/>
+<text x="84" y="384" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="400" fill="#16161D" text-anchor="start">評估結果一年效期</text>
+<rect x="60" y="434" width="440" height="68" rx="10" fill="#FFFFFF" stroke="#DBDBE6" stroke-width="2"/>
+<text x="84" y="476" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="400" fill="#16161D" text-anchor="start">等級不夠應予婉拒</text>
+<rect x="60" y="526" width="440" height="68" rx="10" fill="#FFFFFF" stroke="#DBDBE6" stroke-width="2"/>
+<text x="84" y="568" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="400" fill="#16161D" text-anchor="start">複雜性高風險商品要錄製</text>
+<rect x="60" y="618" width="440" height="68" rx="10" fill="#FFFFFF" stroke="#DBDBE6" stroke-width="2"/>
+<text x="84" y="660" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="400" fill="#16161D" text-anchor="start">高齡客戶申購高風險商品要錄製</text>
+<rect x="60" y="710" width="440" height="68" rx="10" fill="#FFFFFF" stroke="#DBDBE6" stroke-width="2"/>
+<text x="84" y="752" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="400" fill="#16161D" text-anchor="start">要揭露最大可能損失</text>
+<rect x="60" y="802" width="440" height="68" rx="10" fill="#F4F4FF" stroke="#DBDBE6" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="84" y="844" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="400" fill="#54545D" text-anchor="start">錄製紀錄至少保存 5 年</text>
+<rect x="580" y="268" width="440" height="68" rx="12" fill="#FFFFFF" stroke="#DBDBE6" stroke-width="2"/>
+<text x="604" y="310" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="700" fill="#54545D" text-anchor="start">P1</text>
+<text x="652" y="310" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="400" fill="#16161D" text-anchor="start">客戶看不懂題目，理專又不能代答</text>
+<rect x="580" y="396" width="440" height="68" rx="12" fill="#FFFFFF" stroke="#DBDBE6" stroke-width="2"/>
+<text x="604" y="438" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="700" fill="#54545D" text-anchor="start">P2</text>
+<text x="652" y="438" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="400" fill="#16161D" text-anchor="start">商品被擋下，場面尷尬</text>
+<rect x="580" y="524" width="440" height="68" rx="12" fill="#FFFFFF" stroke="#DBDBE6" stroke-width="2"/>
+<text x="604" y="566" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="700" fill="#54545D" text-anchor="start">P3</text>
+<text x="652" y="566" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="400" fill="#16161D" text-anchor="start">見面才發現 KYC 過期</text>
+<rect x="580" y="652" width="440" height="68" rx="12" fill="#FFFFFF" stroke="#DBDBE6" stroke-width="2"/>
+<text x="604" y="694" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="700" fill="#54545D" text-anchor="start">P4</text>
+<text x="652" y="694" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="400" fill="#16161D" text-anchor="start">錄製情境多，靠理專判斷容易漏</text>
+<rect x="580" y="780" width="440" height="68" rx="12" fill="#FFFFFF" stroke="#DBDBE6" stroke-width="2"/>
+<text x="604" y="822" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="700" fill="#54545D" text-anchor="start">P5</text>
+<text x="652" y="822" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="400" fill="#16161D" text-anchor="start">高齡客戶看不清小字和風險說明</text>
+<rect x="1100" y="268" width="440" height="68" rx="12" fill="#F6F6FE" stroke="#5345A9" stroke-width="2"/>
+<text x="1124" y="310" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="700" fill="#5345A9" text-anchor="start">H1</text>
+<text x="1172" y="310" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="400" fill="#16161D" text-anchor="start">客戶填問卷會卡在專業用語</text>
+<rect x="1100" y="396" width="440" height="68" rx="12" fill="#F6F6FE" stroke="#5345A9" stroke-width="2"/>
+<text x="1124" y="438" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="700" fill="#5345A9" text-anchor="start">H2</text>
+<text x="1172" y="438" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="400" fill="#16161D" text-anchor="start">給替代商品比只說不適合更能接受</text>
+<rect x="1100" y="524" width="440" height="68" rx="12" fill="#F6F6FE" stroke="#5345A9" stroke-width="2"/>
+<text x="1124" y="566" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="700" fill="#5345A9" text-anchor="start">H4</text>
+<text x="1172" y="566" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="400" fill="#16161D" text-anchor="start">首頁提醒能讓理專見面前處理 KYC</text>
+<rect x="1100" y="652" width="440" height="68" rx="12" fill="#F6F6FE" stroke="#5345A9" stroke-width="2"/>
+<text x="1124" y="694" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="700" fill="#5345A9" text-anchor="start">H3</text>
+<text x="1172" y="694" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="400" fill="#16161D" text-anchor="start">系統判斷錄製時機能減少漏錄</text>
+<rect x="1100" y="780" width="440" height="68" rx="12" fill="#F6F6FE" stroke="#5345A9" stroke-width="2"/>
+<text x="1124" y="822" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="700" fill="#5345A9" text-anchor="start">H5</text>
+<text x="1172" y="822" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="400" fill="#16161D" text-anchor="start">大字級和高對比能讓高齡客戶看懂風險</text>
+<text x="60" y="940" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="start">虛線框：保存期限直接做成交易紀錄的功能，不需要另外驗證。</text>
+</svg>

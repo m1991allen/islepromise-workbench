@@ -1,0 +1,107 @@
+/* 網站共用樣式。顏色、字級、尺寸一律用 tokens.css 的變數（由 tokens 產生），這裡不寫色碼。
+   斷點：≥1024 桌機、600～1023 平板、<600 手機（docs/10-網站/README.md） */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  font: var(--type-body-md);
+  letter-spacing: var(--type-body-md-ls);
+  color: var(--color-text-primary);
+  background: var(--color-bg-page);
+}
+a { color: var(--color-text-brand); }
+a:active { color: var(--color-text-link-pressed); }
+:focus-visible { outline: var(--size-focus-ring) solid var(--color-border-focus); outline-offset: 2px; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: 0.875em; }
+img { max-width: 100%; height: auto; }
+h1 { font: var(--type-title-lg); letter-spacing: var(--type-title-lg-ls); margin: 0 0 var(--space-8); }
+h2 { font: var(--type-title-md); letter-spacing: var(--type-title-md-ls); margin: var(--space-48) 0 var(--space-16); }
+h3 { font: var(--type-title-sm); letter-spacing: var(--type-title-sm-ls); margin: var(--space-32) 0 var(--space-12); }
+p { margin: 0 0 var(--space-12); }
+.lead { color: var(--color-text-secondary); }
+.muted { color: var(--color-text-secondary); }
+.small { font: var(--type-body-sm); letter-spacing: var(--type-body-sm-ls); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- SkipLink ---- */
+.skip-link { position: absolute; left: var(--space-16); top: -100px; z-index: 10; padding: var(--space-8) var(--space-16); background: var(--color-bg-surface); border-radius: var(--radius-control); }
+.skip-link:focus { top: var(--space-8); }
+main:focus { outline: none; }
+
+/* ---- SiteHeader ---- */
+.site-header { position: sticky; top: 0; z-index: 5; background: var(--color-bg-surface); border-bottom: 1px solid var(--color-border-divider); }
+.site-header-inner { display: flex; align-items: center; gap: var(--space-24); max-width: 1200px; height: 64px; margin: 0 auto; padding: 0 var(--space-32); }
+.wordmark { text-decoration: none; color: var(--color-text-brand); font: var(--type-wordmark); letter-spacing: var(--type-wordmark-ls); }
+/* 文字標誌下的標誌色短線：寬 1 個字、高 3、離字 6（CIS 第 4 節） */
+.wordmark span:first-child { display: inline-block; }
+.wordmark span:first-child::after { content: ''; display: block; width: 1em; height: 3px; margin-top: 2px; border-radius: 2px; background: var(--color-brand-signature); }
+.site-header nav { display: flex; gap: var(--space-24); flex: 1; min-width: 0; }
+.site-header nav a { display: flex; align-items: center; justify-content: center; white-space: nowrap; min-width: var(--size-touch-target-min); min-height: 64px; text-decoration: none; color: var(--color-text-secondary); font: var(--type-label); border-bottom: 3px solid transparent; border-top: 3px solid transparent; }
+.site-header nav a:hover { color: var(--color-text-primary); }
+.site-header nav a[aria-current="page"] { color: var(--color-text-selected); border-bottom-color: var(--color-brand-signature); }
+.icon-button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--color-text-primary); cursor: pointer; }
+.icon-button:hover { background: var(--color-bg-subtle); }
+.theme { position: relative; }
+.theme-menu { position: absolute; right: 0; top: 52px; min-width: 180px; padding: var(--space-16); background: var(--color-bg-surface); border: 1px solid var(--color-border-divider); border-radius: var(--radius-card); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16); }
+.theme-menu fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+.theme-menu legend { font: var(--type-label); margin-bottom: var(--space-8); }
+.theme-menu label { display: flex; align-items: center; gap: var(--space-8); min-height: 44px; cursor: pointer; }
+.theme-menu input { width: 20px; height: 20px; accent-color: var(--color-action-primary-default); }
+
+/* ---- Main ---- */
+main { max-width: 1200px; margin: 0 auto; padding: var(--space-32); }
+main.full { max-width: none; padding: 0; }
+
+/* ---- SiteFooter ---- */
+.site-footer { background: var(--color-bg-subtle); color: var(--color-text-secondary); padding: var(--space-32); text-align: center; font: var(--type-body-sm); }
+.site-footer p { margin: var(--space-4) 0; }
+
+/* ---- 共用元件 ---- */
+.card { display: block; background: var(--color-bg-surface); border: 1px solid var(--color-border-divider); border-radius: var(--radius-card); padding: var(--space-24); }
+a.card { color: inherit; text-decoration: none; }
+a.card:hover { border-color: var(--color-border-strong); }
+table { width: 100%; border-collapse: collapse; background: var(--color-bg-surface); font: var(--type-body-sm); letter-spacing: var(--type-body-sm-ls); }
+th, td { text-align: left; vertical-align: top; padding: var(--space-8) var(--space-12); border-bottom: 1px solid var(--color-border-divider); }
+th { color: var(--color-text-secondary); font-weight: 500; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--color-border-divider); border-radius: var(--radius-card); }
+.table-wrap table { border: 0; }
+.tag { display: inline-flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-8); border-radius: var(--radius-tag); font: var(--type-body-sm-strong); }
+.tag.pass { background: var(--color-status-success-bg); color: var(--color-status-success-text); }
+.tag.fail { background: var(--color-status-error-bg); color: var(--color-status-error-text); }
+.tag.info { background: var(--color-status-info-bg); color: var(--color-status-info-text); }
+
+/* ---- 有左側目錄的頁（設計系統、Case Study） ---- */
+.with-toc { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--space-48); align-items: start; }
+/* 節數多時目錄自己捲（目前那一節由 site.js 捲進畫面） */
+.toc { position: sticky; top: 88px; max-height: calc(100vh - 88px - var(--space-24)); overflow-y: auto; }
+.toc ol { list-style: none; margin: 0; padding: var(--space-4); display: grid; gap: var(--space-4); }
+.toc a { display: block; padding: var(--space-4) var(--space-12); border-left: 3px solid transparent; color: var(--color-text-secondary); text-decoration: none; }
+.toc a[aria-current="true"] { color: var(--color-text-selected); border-left-color: var(--color-brand-signature); }
+.toc-mobile { display: none; }
+
+@media (max-width: 1023px) {
+  .with-toc { display: block; }
+  .toc { display: none; }
+  .toc-mobile { display: block; margin-bottom: var(--space-24); }
+  .toc-mobile summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); padding: 0 var(--space-16); border: 1px solid var(--color-border-strong); border-radius: var(--radius-control); list-style: none; cursor: pointer; font: var(--type-label); }
+  .toc-mobile summary::-webkit-details-marker { display: none; }
+  .toc-mobile summary svg { flex-shrink: 0; color: var(--color-text-secondary); }
+  .toc-mobile[open] summary svg { transform: rotate(180deg); }
+  .toc-mobile ol { margin: 0; padding-left: var(--space-24); }
+  .toc-mobile a { display: block; padding: var(--space-8) 0; }
+}
+@media (max-width: 599px) {
+  main { padding: var(--space-16); }
+  /* 手機頁首兩列：文字標誌＋外觀（56）、導覽四項平均分寬（44），總高 100 */
+  html { scroll-padding-top: 116px; }
+  .site-header-inner { flex-wrap: wrap; justify-content: space-between; gap: 0; height: auto; padding: 0 var(--space-16); }
+  .wordmark, .theme { display: flex; align-items: center; height: 56px; }
+  .site-header nav { order: 1; flex: 0 0 100%; gap: 0; }
+  .site-header nav a { flex: 1 1 0; justify-content: center; min-width: 0; min-height: 44px; }
+  .site-footer { padding: var(--space-24) var(--space-16); }
+}
+
+@media print {
+  .site-header, .site-footer, .skip-link, .toc, .toc-mobile { display: none; }
+}

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960">
+<title>User Journey：兩個最低點</title>
+<!-- 由 assets/09-CaseStudy/generate.py 產生，顏色取自正式 tokens（淺色）。不要手改。 -->
+<rect width="1600" height="960" fill="#FFFFFF"/>
+<text x="60" y="70" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="34" font-weight="700" fill="#16161D" text-anchor="start">User Journey：兩個最低點</text>
+<text x="60" y="108" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="start">最低的兩點都是 1 分，這兩點決定設計的優先順序</text>
+<rect x="140.0" y="150" width="248.0" height="610" rx="10" fill="#F4F4FF" stroke="none" stroke-width="0"/>
+<text x="264.0" y="184" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="700" fill="#54545D" text-anchor="middle">會前</text>
+<rect x="396.0" y="150" width="376.0" height="610" rx="10" fill="#F4F4FF" stroke="none" stroke-width="0"/>
+<text x="584.0" y="184" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="700" fill="#54545D" text-anchor="middle">認識客戶</text>
+<rect x="780.0" y="150" width="376.0" height="610" rx="10" fill="#F4F4FF" stroke="none" stroke-width="0"/>
+<text x="968.0" y="184" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="700" fill="#54545D" text-anchor="middle">挑選商品</text>
+<rect x="1164.0" y="150" width="376.0" height="610" rx="10" fill="#F4F4FF" stroke="none" stroke-width="0"/>
+<text x="1352.0" y="184" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="20" font-weight="700" fill="#54545D" text-anchor="middle">完成申購</text>
+<line x1="136.0" y1="660.0" x2="1544.0" y2="660.0" stroke="#DBDBE6" stroke-width="1"/>
+<text x="120.0" y="667.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="end">1</text>
+<line x1="136.0" y1="550.0" x2="1544.0" y2="550.0" stroke="#DBDBE6" stroke-width="1"/>
+<text x="120.0" y="557.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="end">2</text>
+<line x1="136.0" y1="440.0" x2="1544.0" y2="440.0" stroke="#DBDBE6" stroke-width="1"/>
+<text x="120.0" y="447.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="end">3</text>
+<line x1="136.0" y1="330.0" x2="1544.0" y2="330.0" stroke="#DBDBE6" stroke-width="1"/>
+<text x="120.0" y="337.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="end">4</text>
+<line x1="136.0" y1="220.0" x2="1544.0" y2="220.0" stroke="#DBDBE6" stroke-width="1"/>
+<text x="120.0" y="227.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="end">5</text>
+<text x="120.0" y="184" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="16" font-weight="400" fill="#54545D" text-anchor="end">分數</text>
+<polyline points="200,330.0 328,440.0 456,660.0 584,550.0 712,440.0 840,330.0 968,660.0 1096,550.0 1224,550.0 1352,550.0 1480,440.0" fill="none" stroke="#16161D" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="200" cy="330.0" r="8" fill="#16161D"/>
+<text x="200" y="772" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="middle">看今天的預約</text>
+<circle cx="328" cy="440.0" r="8" fill="#16161D"/>
+<text x="328" y="772" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="middle">查客戶資料</text>
+<circle cx="456" cy="660.0" r="26" fill="none" stroke="#5345A9" stroke-width="4"/>
+<circle cx="456" cy="660.0" r="8" fill="#16161D"/>
+<text x="456" y="772" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="700" fill="#16161D" text-anchor="middle">發現 KYC 過</text>
+<text x="456" y="798" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="700" fill="#16161D" text-anchor="middle">期</text>
+<circle cx="584" cy="550.0" r="8" fill="#16161D"/>
+<text x="584" y="772" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="middle">客戶自己填問</text>
+<text x="584" y="798" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="middle">卷</text>
+<circle cx="712" cy="440.0" r="8" fill="#16161D"/>
+<text x="712" y="772" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="middle">看評估結果</text>
+<circle cx="840" cy="330.0" r="8" fill="#16161D"/>
+<text x="840" y="772" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="middle">客戶指定朋友</text>
+<text x="840" y="798" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="middle">推薦的基金</text>
+<circle cx="968" cy="660.0" r="26" fill="none" stroke="#5345A9" stroke-width="4"/>
+<circle cx="968" cy="660.0" r="8" fill="#16161D"/>
+<text x="968" y="772" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="700" fill="#16161D" text-anchor="middle">系統擋下</text>
+<circle cx="1096" cy="550.0" r="8" fill="#16161D"/>
+<text x="1096" y="772" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="middle">改找其他商品</text>
+<circle cx="1224" cy="550.0" r="8" fill="#16161D"/>
+<text x="1224" y="772" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="middle">判斷要不要錄</text>
+<text x="1224" y="798" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="middle">音錄影</text>
+<circle cx="1352" cy="550.0" r="8" fill="#16161D"/>
+<text x="1352" y="772" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="middle">說明風險</text>
+<circle cx="1480" cy="440.0" r="8" fill="#16161D"/>
+<text x="1480" y="772" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="middle">確認申購</text>
+<text x="456" y="722.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="700" fill="#5345A9" text-anchor="middle">設計優先 2：首頁到期提醒</text>
+<text x="968" y="722.0" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="700" fill="#5345A9" text-anchor="middle">設計優先 1：被擋下的處理</text>
+<text x="60" y="920" font-family="Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif" font-size="18" font-weight="400" fill="#54545D" text-anchor="start">分數 1～5，越高越順利。畫的是「現在沒有工作台時」理專林怡君與客戶陳國華的一場會談。</text>
+</svg>

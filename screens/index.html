@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-base="/islepromise-workbench">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>畫面總覽｜嶼諾信託 理專工作台</title>
+<meta name="description" content="虛構銀行的理專平板工作台：從 KYC、商品適合度到申購錄影。">
+<link rel="icon" href="/islepromise-workbench/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/islepromise-workbench/assets/tokens.css">
+<link rel="stylesheet" href="/islepromise-workbench/assets/site.css">
+<script src="/islepromise-workbench/assets/site.js"></script>
+<style>
+.shot { display: block; width: 100%; background: var(--color-bg-subtle); border: 1px solid var(--color-border-divider); border-radius: var(--radius-card); overflow: hidden; }
+.shot img { display: block; width: 100%; height: auto; }
+
+.filters { display: flex; flex-wrap: wrap; gap: var(--space-8); margin: var(--space-24) 0; }
+.filters button { min-height: var(--size-touch-target-min); padding: 0 var(--space-16); border: 1px solid var(--color-border-strong); border-radius: var(--radius-pill); background: var(--color-bg-surface); color: var(--color-text-primary); font: var(--type-label); cursor: pointer; }
+.filters button[aria-pressed="true"] { border-color: var(--color-border-selected); background: var(--color-bg-selected); color: var(--color-text-selected); }
+.filters button[aria-pressed="false"] .check { display: none; }
+.screen-list { display: grid; gap: var(--space-48); }
+.screen-item h2 { display: flex; gap: var(--space-12); align-items: baseline; margin: 0 0 var(--space-16); }
+.screen-item .no { color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.screen-item[hidden] { display: none; }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); align-items: start; margin: 0 0 var(--space-16); }
+.shots figure, .demo figure { margin: 0; }
+.shots figcaption, .demo figcaption { margin-bottom: var(--space-8); color: var(--color-text-secondary); font: var(--type-body-sm); }
+.decision { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; }
+.decision p { margin: 0; }
+.screen-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-24); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
+.screen-links a { display: inline-flex; align-items: center; min-height: var(--size-touch-target-min); }
+.phones { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-16); align-items: start; }
+.grays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); align-items: start; }
+@media (max-width: 599px) {
+  .shots, .grays { grid-template-columns: minmax(0, 1fr); }
+  .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="wordmark" href="/islepromise-workbench/"><span>嶼諾信託</span><span class="sr-only">，回到首頁</span></a>
+    <nav aria-label="主要導覽"><a href="/islepromise-workbench/design-system/">設計系統</a><a href="/islepromise-workbench/screens/" aria-current="page">畫面總覽</a><a href="/islepromise-workbench/case-study/">Case Study</a><a href="/islepromise-workbench/app/" target="_blank" rel="noopener">App<span class="sr-only">（新分頁）</span></a></nav>
+    <div class="theme">
+      <button type="button" class="icon-button" aria-expanded="false" aria-controls="theme-menu" data-theme-button>
+        <svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v2"/><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/><path d="M16 12a4 4 0 0 0-4-4"/><path d="m19 5-1.256 1.256"/><path d="M20 12h2"/></svg><span class="sr-only" data-theme-label>外觀</span>
+      </button>
+      <div class="theme-menu" id="theme-menu" hidden>
+        <fieldset>
+          <legend>外觀</legend>
+          <label><input type="radio" name="theme" value="system"> 跟隨系統</label>
+          <label><input type="radio" name="theme" value="light"> 淺色</label>
+          <label><input type="radio" name="theme" value="dark"> 深色</label>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1" class="">
+<h1>畫面總覽</h1>
+<p class="lead">以下是 App 實際畫面的截圖，平板橫向 1194×834；長畫面是整頁長圖。每張並排放淺色與深色，右上角的外觀按鈕只切換這個網站。</p>
+<div class="filters" role="group" aria-label="依模式篩選"><button type="button" data-filter="all" aria-pressed="true"><span class="check" aria-hidden="true">✓ </span>全部</button><button type="button" data-filter="advisor" aria-pressed="false"><span class="check" aria-hidden="true">✓ </span>理專模式</button><button type="button" data-filter="client" aria-pressed="false"><span class="check" aria-hidden="true">✓ </span>客戶模式</button></div>
+<p class="sr-only" id="filter-status" role="status"></p>
+<div class="screen-list">
+<section class="screen-item" id="S01-01" data-mode="advisor" aria-labelledby="S01-01-title">
+  <h2 id="S01-01-title"><span class="no">01</span><span>S01 首頁（早上）</span></h2>
+  <div class="shots">
+    <figure><figcaption>淺色</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S01-01-light.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 970; max-width: min(100%, 1108px)"><img src="/islepromise-workbench/assets/screens/S01-01-light.png" alt="S01 首頁（早上），淺色" width="1194" height="970" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure>
+    <figure><figcaption>深色</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S01-01-dark.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 970; max-width: min(100%, 1108px)"><img src="/islepromise-workbench/assets/screens/S01-01-dark.png" alt="S01 首頁（早上），深色" width="1194" height="970" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure>
+  </div>
+  <div class="decision"><p>到期提醒放首頁，一進來就知道今天要先處理誰（H4）</p></div>
+  <ul class="screen-links"><li><a href="/islepromise-workbench/case-study/#p05">Case Study 第 5 頁</a></li><li><a href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/06-Mockup/S01-%E9%A6%96%E9%A0%81.md">畫面規格</a></li><li><a href="/islepromise-workbench/app/?shot=S01-01" target="_blank" rel="noopener">在 App 裡打開<span class="sr-only">（新分頁）</span></a></li></ul>
+</section>
+<section class="screen-item" id="S11-01" data-mode="advisor" aria-labelledby="S11-01-title">
+  <h2 id="S11-01-title"><span class="no">02</span><span>S11 客戶總覽（KYC 已過期）</span></h2>
+  <div class="shots">
+    <figure><figcaption>淺色</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S11-01-light.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 920; max-width: min(100%, 1168px)"><img src="/islepromise-workbench/assets/screens/S11-01-light.png" alt="S11 客戶總覽（KYC 已過期），淺色" width="1194" height="920" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure>
+    <figure><figcaption>深色</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S11-01-dark.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 920; max-width: min(100%, 1168px)"><img src="/islepromise-workbench/assets/screens/S11-01-dark.png" alt="S11 客戶總覽（KYC 已過期），深色" width="1194" height="920" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure>
+  </div>
+  <div class="decision"><p>過期狀態在客戶資訊列和卡片上一致；不讓理專直接往下走</p></div>
+  <ul class="screen-links"><li><a href="/islepromise-workbench/case-study/#p06">Case Study 第 6 頁</a></li><li><a href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/06-Mockup/S11-%E5%AE%A2%E6%88%B6%E7%B8%BD%E8%A6%BD.md">畫面規格</a></li><li><a href="/islepromise-workbench/app/?shot=S11-01" target="_blank" rel="noopener">在 App 裡打開<span class="sr-only">（新分頁）</span></a></li></ul>
+</section>
+<section class="screen-item" id="S12-01" data-mode="client" aria-labelledby="S12-01-title">
+  <h2 id="S12-01-title"><span class="no">03</span><span>S12 KYC 問卷（預設）</span></h2>
+  <div class="shots">
+    <figure><figcaption>淺色</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S12-01-light.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 834; max-width: min(100%, 1288px)"><img src="/islepromise-workbench/assets/screens/S12-01-light.png" alt="S12 KYC 問卷（預設），淺色" width="1194" height="834" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure>
+    <figure><figcaption>深色</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S12-01-dark.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 834; max-width: min(100%, 1288px)"><img src="/islepromise-workbench/assets/screens/S12-01-dark.png" alt="S12 KYC 問卷（預設），深色" width="1194" height="834" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure>
+  </div>
+  <div class="decision"><p>客戶模式：大字、一題一件事、選項由低到高、差異字加粗</p><span class="tag info">D1</span><span class="tag info">D2</span></div>
+  <ul class="screen-links"><li><a href="/islepromise-workbench/case-study/#p06">Case Study 第 6 頁</a></li><li><a href="/islepromise-workbench/case-study/#p09">Case Study 第 9 頁</a></li><li><a href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/06-Mockup/S12-KYC%E5%95%8F%E5%8D%B7.md">畫面規格</a></li><li><a href="/islepromise-workbench/app/?shot=S12-01" target="_blank" rel="noopener">在 App 裡打開<span class="sr-only">（新分頁）</span></a></li></ul>
+</section>
+<section class="screen-item" id="S12-03" data-mode="client" aria-labelledby="S12-03-title">
+  <h2 id="S12-03-title"><span class="no">04</span><span>S12 作答矛盾</span></h2>
+  <div class="shots">
+    <figure><figcaption>淺色</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S12-03-light.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 945; max-width: min(100%, 1137px)"><img src="/islepromise-workbench/assets/screens/S12-03-light.png" alt="S12 作答矛盾，淺色" width="1194" height="945" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure>
+    <figure><figcaption>深色</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S12-03-dark.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 945; max-width: min(100%, 1137px)"><img src="/islepromise-workbench/assets/screens/S12-03-dark.png" alt="S12 作答矛盾，深色" width="1194" height="945" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure>
+  </div>
+  <div class="decision"><p>當場提醒前後答案對不上，而不是事後退件</p><span class="tag info">D3</span></div>
+  <ul class="screen-links"><li><a href="/islepromise-workbench/case-study/#p06">Case Study 第 6 頁</a></li><li><a href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/06-Mockup/S12-KYC%E5%95%8F%E5%8D%B7.md">畫面規格</a></li><li><a href="/islepromise-workbench/app/?shot=S12-03" target="_blank" rel="noopener">在 App 裡打開<span class="sr-only">（新分頁）</span></a></li></ul>
+</section>
+<section class="screen-item" id="S13-01" data-mode="client" aria-labelledby="S13-01-title">
+  <h2 id="S13-01-title"><span class="no">05</span><span>S13 評估結果</span></h2>
+  <div class="shots">
+    <figure><figcaption>淺色</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S13-01-light.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 834; max-width: min(100%, 1288px)"><img src="/islepromise-workbench/assets/screens/S13-01-light.png" alt="S13 評估結果，淺色" width="1194" height="834" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure>
+    <figure><figcaption>深色</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S13-01-dark.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 834; max-width: min(100%, 1288px)"><img src="/islepromise-workbench/assets/screens/S13-01-dark.png" alt="S13 評估結果，深色" width="1194" height="834" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure>
+  </div>
+  <div class="decision"><p>五個等級都標在量尺上，等級只用一個色相</p></div>
+  <ul class="screen-links"><li><a href="/islepromise-workbench/case-study/#p01">Case Study 第 1 頁</a></li><li><a href="/islepromise-workbench/case-study/#p09">Case Study 第 9 頁</a></li><li><a href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/06-Mockup/S13-%E8%A9%95%E4%BC%B0%E7%B5%90%E6%9E%9C.md">畫面規格</a></li><li><a href="/islepromise-workbench/app/?shot=S13-01" target="_blank" rel="noopener">在 App 裡打開<span class="sr-only">（新分頁）</span></a></li></ul>
+</section>
+<section class="screen-item" id="S20-01" data-mode="advisor" aria-labelledby="S20-01-title">
+  <h2 id="S20-01-title"><span class="no">06</span><span>S20 商品列表</span></h2>
+  <div class="shots">
+    <figure><figcaption>淺色</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S20-01-light.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 1019; max-width: min(100%, 1055px)"><img src="/islepromise-workbench/assets/screens/S20-01-light.png" alt="S20 商品列表，淺色" width="1194" height="1019" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure>
+    <figure><figcaption>深色</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S20-01-dark.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 1019; max-width: min(100%, 1055px)"><img src="/islepromise-workbench/assets/screens/S20-01-dark.png" alt="S20 商品列表，深色" width="1194" height="1019" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure>
+  </div>
+  <div class="decision"><p>在列表就標「適合／不適合」，不要等進了申購才擋</p><span class="tag info">D10</span></div>
+  <ul class="screen-links"><li><a href="/islepromise-workbench/case-study/#p06">Case Study 第 6 頁</a></li><li><a href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/06-Mockup/S20-%E5%95%86%E5%93%81%E5%88%97%E8%A1%A8.md">畫面規格</a></li><li><a href="/islepromise-workbench/app/?shot=S20-01" target="_blank" rel="noopener">在 App 裡打開<span class="sr-only">（新分頁）</span></a></li></ul>
+</section>
+<section class="screen-item" id="S22-01" data-mode="advisor" aria-labelledby="S22-01-title">
+  <h2 id="S22-01-title"><span class="no">07</span><span>S22 被擋下（等級不夠）</span></h2>
+  <div class="shots">
+    <figure><figcaption>淺色</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S22-01-light.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 1117; max-width: min(100%, 962px)"><img src="/islepromise-workbench/assets/screens/S22-01-light.png" alt="S22 被擋下（等級不夠），淺色" width="1194" height="1117" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure>
+    <figure><figcaption>深色</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S22-01-dark.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 1117; max-width: min(100%, 962px)"><img src="/islepromise-workbench/assets/screens/S22-01-dark.png" alt="S22 被擋下（等級不夠），深色" width="1194" height="1117" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure>
+  </div>
+  <div class="decision"><p>核心畫面：中性語氣、三條出路、擋就整個擋</p><span class="tag info">D11</span><span class="tag info">D12</span></div>
+  <ul class="screen-links"><li><a href="/islepromise-workbench/case-study/#p01">Case Study 第 1 頁</a></li><li><a href="/islepromise-workbench/case-study/#p06">Case Study 第 6 頁</a></li><li><a href="/islepromise-workbench/case-study/#p09">Case Study 第 9 頁</a></li><li><a href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/06-Mockup/S22-%E8%A2%AB%E6%93%8B%E4%B8%8B.md">畫面規格</a></li><li><a href="/islepromise-workbench/app/?shot=S22-01" target="_blank" rel="noopener">在 App 裡打開<span class="sr-only">（新分頁）</span></a></li></ul>
+</section>
+<section class="screen-item" id="S22-03" data-mode="advisor" aria-labelledby="S22-03-title">
+  <h2 id="S22-03-title"><span class="no">08</span><span>S22 被擋下（KYC 已過期）</span></h2>
+  <div class="shots">
+    <figure><figcaption>淺色</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S22-03-light.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 834; max-width: min(100%, 1288px)"><img src="/islepromise-workbench/assets/screens/S22-03-light.png" alt="S22 被擋下（KYC 已過期），淺色" width="1194" height="834" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure>
+    <figure><figcaption>深色</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S22-03-dark.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 834; max-width: min(100%, 1288px)"><img src="/islepromise-workbench/assets/screens/S22-03-dark.png" alt="S22 被擋下（KYC 已過期），深色" width="1194" height="834" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure>
+  </div>
+  <div class="decision"><p>同一個元件換一種原因，出路跟著換成「現在重新評估」</p></div>
+  <ul class="screen-links"><li><a href="/islepromise-workbench/case-study/#p07">Case Study 第 7 頁</a></li><li><a href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/06-Mockup/S22-%E8%A2%AB%E6%93%8B%E4%B8%8B.md">畫面規格</a></li><li><a href="/islepromise-workbench/app/?shot=S22-03" target="_blank" rel="noopener">在 App 裡打開<span class="sr-only">（新分頁）</span></a></li></ul>
+</section>
+<section class="screen-item" id="S21-04" data-mode="advisor" aria-labelledby="S21-04-title">
+  <h2 id="S21-04-title"><span class="no">09</span><span>S21 商品詳情（需要錄製）</span></h2>
+  <div class="shots">
+    <figure><figcaption>淺色</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S21-04-light.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 923; max-width: min(100%, 1164px)"><img src="/islepromise-workbench/assets/screens/S21-04-light.png" alt="S21 商品詳情（需要錄製），淺色" width="1194" height="923" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure>
+    <figure><figcaption>深色</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S21-04-dark.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 923; max-width: min(100%, 1164px)"><img src="/islepromise-workbench/assets/screens/S21-04-dark.png" alt="S21 商品詳情（需要錄製），深色" width="1194" height="923" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure>
+  </div>
+  <div class="decision"><p>系統判斷要不要錄影，先講清楚再開始</p></div>
+  <ul class="screen-links"><li><a href="/islepromise-workbench/case-study/#p11">Case Study 第 11 頁</a></li><li><a href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/06-Mockup/S21-%E5%95%86%E5%93%81%E8%A9%B3%E6%83%85.md">畫面規格</a></li><li><a href="/islepromise-workbench/app/?shot=S21-04" target="_blank" rel="noopener">在 App 裡打開<span class="sr-only">（新分頁）</span></a></li></ul>
+</section>
+<section class="screen-item" id="S30-01" data-mode="client" aria-labelledby="S30-01-title">
+  <h2 id="S30-01-title"><span class="no">10</span><span>S30 開始錄製</span></h2>
+  <div class="shots">
+    <figure><figcaption>淺色</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S30-01-light.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 980; max-width: min(100%, 1097px)"><img src="/islepromise-workbench/assets/screens/S30-01-light.png" alt="S30 開始錄製，淺色" width="1194" height="980" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure>
+    <figure><figcaption>深色</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S30-01-dark.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 980; max-width: min(100%, 1097px)"><img src="/islepromise-workbench/assets/screens/S30-01-dark.png" alt="S30 開始錄製，深色" width="1194" height="980" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure>
+  </div>
+  <div class="decision"><p>錄影的範圍、時長寫清楚，客戶同意才開始</p></div>
+  <ul class="screen-links"><li><a href="/islepromise-workbench/case-study/#p11">Case Study 第 11 頁</a></li><li><a href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/06-Mockup/S30-S31-%E9%8C%84%E8%A3%BD%E8%88%87%E7%94%B3%E8%B3%BC%E7%A2%BA%E8%AA%8D.md">畫面規格</a></li><li><a href="/islepromise-workbench/app/?shot=S30-01" target="_blank" rel="noopener">在 App 裡打開<span class="sr-only">（新分頁）</span></a></li></ul>
+</section>
+<section class="screen-item" id="S31-02" data-mode="client" aria-labelledby="S31-02-title">
+  <h2 id="S31-02-title"><span class="no">11</span><span>S31 申購確認（錄製中，已勾選）</span></h2>
+  <div class="shots">
+    <figure><figcaption>淺色</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S31-02-light.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 1400; max-width: min(100%, 768px)"><img src="/islepromise-workbench/assets/screens/S31-02-light.png" alt="S31 申購確認（錄製中，已勾選），淺色" width="1194" height="1400" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure>
+    <figure><figcaption>深色</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S31-02-dark.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 1400; max-width: min(100%, 768px)"><img src="/islepromise-workbench/assets/screens/S31-02-dark.png" alt="S31 申購確認（錄製中，已勾選），深色" width="1194" height="1400" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure>
+  </div>
+  <div class="decision"><p>確認頁重述扣多少、含手續費；錄影涵蓋到確認扣款</p><span class="tag info">D9</span></div>
+  <ul class="screen-links"><li><a href="/islepromise-workbench/case-study/#p06">Case Study 第 6 頁</a></li><li><a href="/islepromise-workbench/case-study/#p11">Case Study 第 11 頁</a></li><li><a href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/06-Mockup/S30-S31-%E9%8C%84%E8%A3%BD%E8%88%87%E7%94%B3%E8%B3%BC%E7%A2%BA%E8%AA%8D.md">畫面規格</a></li><li><a href="/islepromise-workbench/app/?shot=S31-02" target="_blank" rel="noopener">在 App 裡打開<span class="sr-only">（新分頁）</span></a></li></ul>
+</section>
+<section class="screen-item" id="S32-01" data-mode="advisor" aria-labelledby="S32-01-title">
+  <h2 id="S32-01-title"><span class="no">12</span><span>S32 申購完成（張淑芬）</span></h2>
+  <div class="shots">
+    <figure><figcaption>淺色</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S32-01-light.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 981; max-width: min(100%, 1095px)"><img src="/islepromise-workbench/assets/screens/S32-01-light.png" alt="S32 申購完成（張淑芬），淺色" width="1194" height="981" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure>
+    <figure><figcaption>深色</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S32-01-dark.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 981; max-width: min(100%, 1095px)"><img src="/islepromise-workbench/assets/screens/S32-01-dark.png" alt="S32 申購完成（張淑芬），深色" width="1194" height="981" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure>
+  </div>
+  <div class="decision"><p>完成不用整片綠底；錄影紀錄和下一次扣款日寫清楚</p></div>
+  <ul class="screen-links"><li><a href="/islepromise-workbench/case-study/#p11">Case Study 第 11 頁</a></li><li><a href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/06-Mockup/S32-%E7%94%B3%E8%B3%BC%E5%AE%8C%E6%88%90.md">畫面規格</a></li><li><a href="/islepromise-workbench/app/?shot=S32-01" target="_blank" rel="noopener">在 App 裡打開<span class="sr-only">（新分頁）</span></a></li></ul>
+</section>
+</div>
+<h2 id="phone">手機示範</h2>
+<p class="muted">同一套 Token 換成手機的 device 值就是手機版：字級、間距、欄數跟著變。</p>
+<div class="phones"><div class="demo"><figure><figcaption>S12 KYC 問卷</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S12-01-phone.png" target="_blank" rel="noopener" style="aspect-ratio: 390 / 844; max-width: min(100%, 416px)"><img src="/islepromise-workbench/assets/screens/S12-01-phone.png" alt="S12 KYC 問卷，手機" width="390" height="844" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure></div><div class="demo"><figure><figcaption>S13 評估結果</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S13-01-phone.png" target="_blank" rel="noopener" style="aspect-ratio: 390 / 1285; max-width: min(100%, 273px)"><img src="/islepromise-workbench/assets/screens/S13-01-phone.png" alt="S13 評估結果，手機" width="390" height="1285" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure></div><div class="demo"><figure><figcaption>S20 商品列表</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S20-01-phone.png" target="_blank" rel="noopener" style="aspect-ratio: 390 / 1859; max-width: min(100%, 189px)"><img src="/islepromise-workbench/assets/screens/S20-01-phone.png" alt="S20 商品列表，手機" width="390" height="1859" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure></div><div class="demo"><figure><figcaption>S22 被擋下</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S22-01-phone.png" target="_blank" rel="noopener" style="aspect-ratio: 390 / 1791; max-width: min(100%, 196px)"><img src="/islepromise-workbench/assets/screens/S22-01-phone.png" alt="S22 被擋下，手機" width="390" height="1791" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure></div><div class="demo"><figure><figcaption>S31 申購確認</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S31-01-phone.png" target="_blank" rel="noopener" style="aspect-ratio: 390 / 1540; max-width: min(100%, 228px)"><img src="/islepromise-workbench/assets/screens/S31-01-phone.png" alt="S31 申購確認，手機" width="390" height="1540" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure></div></div>
+<h2 id="structure">結構示意（Wireframe 階段的替代）</h2>
+<p class="muted">主線 4 張的灰階版，只看版面結構與層次。</p>
+<div class="grays"><div class="demo"><figure><figcaption>S12 KYC 問卷</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S12-01-gray.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 834; max-width: min(100%, 1288px)"><img src="/islepromise-workbench/assets/screens/S12-01-gray.png" alt="S12 KYC 問卷，灰階" width="1194" height="834" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure></div><div class="demo"><figure><figcaption>S13 評估結果</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S13-01-gray.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 834; max-width: min(100%, 1288px)"><img src="/islepromise-workbench/assets/screens/S13-01-gray.png" alt="S13 評估結果，灰階" width="1194" height="834" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure></div><div class="demo"><figure><figcaption>S20 商品列表</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S20-01-gray.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 1019; max-width: min(100%, 1055px)"><img src="/islepromise-workbench/assets/screens/S20-01-gray.png" alt="S20 商品列表，灰階" width="1194" height="1019" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure></div><div class="demo"><figure><figcaption>S22 被擋下</figcaption><a class="shot" href="/islepromise-workbench/assets/screens/S22-01-gray.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 1117; max-width: min(100%, 962px)"><img src="/islepromise-workbench/assets/screens/S22-01-gray.png" alt="S22 被擋下，灰階" width="1194" height="1117" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a></figure></div></div>
+<script>
+(function () {
+  var buttons = document.querySelectorAll('[data-filter]');
+  var items = document.querySelectorAll('.screen-item');
+  var status = document.getElementById('filter-status');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.dataset.filter;
+      var n = 0;
+      items.forEach(function (it) {
+        it.hidden = f !== 'all' && it.dataset.mode !== f;
+        if (!it.hidden) n++;
+      });
+      buttons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      status.textContent = '顯示 ' + n + ' 張畫面';
+    });
+  });
+  // 從別頁連到某一張（/screens/#S22-01）時，圖片的框已經佔好位置，不用另外處理
+})();
+</script>
+</main>
+<footer class="site-footer">
+  <p>嶼諾信託是虛構品牌，與任何真實金融機構無關。</p>
+  <p><a href="https://github.com/m1991allen/uiux-advisor-workbench">GitHub</a></p>
+</footer>
+</body>
+</html>

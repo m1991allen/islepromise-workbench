@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-base="/islepromise-workbench">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Study｜嶼諾信託 理專工作台</title>
+<meta name="description" content="虛構銀行的理專平板工作台：從 KYC、商品適合度到申購錄影。">
+<link rel="icon" href="/islepromise-workbench/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/islepromise-workbench/assets/tokens.css">
+<link rel="stylesheet" href="/islepromise-workbench/assets/site.css">
+<script src="/islepromise-workbench/assets/site.js"></script>
+<style>
+.shot { display: block; width: 100%; background: var(--color-bg-subtle); border: 1px solid var(--color-border-divider); border-radius: var(--radius-card); overflow: hidden; }
+.shot img { display: block; width: 100%; height: auto; }
+
+.cs { max-width: 760px; }
+/* 目錄項目本身已經有頁碼，收合版不再加清單編號 */
+.toc-mobile ol { list-style: none; padding-left: var(--space-16); }
+.cs section { margin-bottom: var(--space-64); }
+.cs h2 { font: var(--type-title-lg); letter-spacing: var(--type-title-lg-ls); margin: 0 0 var(--space-16); }
+.cs .eyebrow { margin: 0 0 var(--space-4); color: var(--color-text-secondary); font: var(--type-body-sm-strong); }
+.cs .table-wrap { margin: 0 0 var(--space-16); }
+.cs pre { overflow-x: auto; padding: var(--space-16); background: var(--color-bg-subtle); border-radius: var(--radius-card); }
+.cs li { margin-bottom: var(--space-8); }
+.cover { margin-bottom: var(--space-24); padding: var(--space-32); background: var(--color-brand-surface); color: var(--color-brand-on-surface); border-radius: var(--radius-card); }
+.cover h1 { font: var(--type-display); letter-spacing: var(--type-display-ls); }
+.cover .subtitle { font: var(--type-title-sm); }
+.cover table { background: transparent; margin-top: var(--space-24); }
+.cover th, .cover td { color: inherit; border-bottom-color: color-mix(in srgb, var(--color-brand-on-surface) 30%, transparent); }
+.cover th { white-space: nowrap; }
+.cs figure { margin: var(--space-24) 0; }
+.cs figcaption { margin-top: var(--space-8); color: var(--color-text-secondary); font: var(--type-body-sm); }
+.gallery { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--space-12); align-items: start; }
+.gallery figure { margin: 0; }
+.figure-image { display: block; width: 100%; height: auto; border: 1px solid var(--color-border-divider); border-radius: var(--radius-card); }
+.figure-missing { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; background: var(--color-bg-subtle); border-radius: var(--radius-card); color: var(--color-text-secondary); }
+/* 左側 3px border.selected：網站規格第 4 節「所以呢」；token 沒有強調線寬 */
+.so-what { margin: var(--space-24) 0 0; padding: var(--space-16); background: var(--color-bg-selected); border-left: 3px solid var(--color-border-selected); }
+.so-what strong { display: block; font: var(--type-label); }
+.so-what p { margin: var(--space-4) 0 0; }
+.pending { padding: var(--space-24); background: var(--color-bg-subtle); border-radius: var(--radius-card); color: var(--color-text-secondary); text-align: center; }
+.more { display: flex; flex-wrap: wrap; gap: 0 var(--space-24); margin-top: var(--space-12); }
+.more a { display: inline-flex; align-items: center; min-height: var(--size-touch-target-min); }
+.next { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-16); }
+.next .card { font: var(--type-label); }
+@media (max-width: 599px) {
+  .cover { padding: var(--space-24) var(--space-16); }
+  .gallery, .next { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  .with-toc { display: block; }
+  .cs { max-width: none; zoom: 0.62; }
+  .cs section { break-before: page; margin: 0; }
+  .cs section:first-of-type { break-before: auto; }
+  .cs figure, .cs tr, .so-what { break-inside: avoid; }
+  .next, .more { display: none; }
+  .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cs .figure-missing { aspect-ratio: auto; height: 40mm; }
+  /* 左右分欄：文字在左、圖在右（頁碼、標題、封面跨兩欄）。!important 是為了蓋過元素上的 style 屬性 */
+  .cs section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; align-content: start; }
+  .cs section > * { grid-column: 1; }
+  .cs section > .eyebrow, .cs section > h2, .cs section > .cover { grid-column: 1 / -1; }
+  .cs section > figure, .cs section > .gallery { grid-column: 2; grid-row: 3 / span 40; margin: 0; align-self: start; }
+  .cs section#p01 > .gallery { grid-row: 2 / span 40; }
+  .cs section > .gallery { --cols: 2 !important; }
+  .cs section#p06 > .gallery, .cs section#p11 > .gallery { --cols: 3 !important; }
+  .cs figure img { max-height: 620px; width: auto !important; max-width: 100%; }
+  .cs .gallery img { max-height: 440px; }
+  .cs .shot { max-width: 100% !important; }
+  /* 紙上不能左右捲，長行折行 */
+  .cs pre { white-space: pre-wrap; overflow: visible; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="wordmark" href="/islepromise-workbench/"><span>嶼諾信託</span><span class="sr-only">，回到首頁</span></a>
+    <nav aria-label="主要導覽"><a href="/islepromise-workbench/design-system/">設計系統</a><a href="/islepromise-workbench/screens/">畫面總覽</a><a href="/islepromise-workbench/case-study/" aria-current="page">Case Study</a><a href="/islepromise-workbench/app/" target="_blank" rel="noopener">App<span class="sr-only">（新分頁）</span></a></nav>
+    <div class="theme">
+      <button type="button" class="icon-button" aria-expanded="false" aria-controls="theme-menu" data-theme-button>
+        <svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v2"/><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/><path d="M16 12a4 4 0 0 0-4-4"/><path d="m19 5-1.256 1.256"/><path d="M20 12h2"/></svg><span class="sr-only" data-theme-label>外觀</span>
+      </button>
+      <div class="theme-menu" id="theme-menu" hidden>
+        <fieldset>
+          <legend>外觀</legend>
+          <label><input type="radio" name="theme" value="system"> 跟隨系統</label>
+          <label><input type="radio" name="theme" value="light"> 淺色</label>
+          <label><input type="radio" name="theme" value="dark"> 深色</label>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1" class="">
+<div class="with-toc">
+  <nav class="toc" aria-label="本頁目錄"><ol><li><a href="#p01">1. 封面</a></li><li><a href="#p02">2. 合規關卡發生在客戶面前</a></li><li><a href="#p03">3. 研究方法與限制：為什麼沒有做訪談</a></li><li><a href="#p04">4. 競品發現：被擋下的三個問題</a></li><li><a href="#p05">5. User Journey：兩個最低點決定優先順序</a></li><li><a href="#p06">6. 合規規則怎麼變成畫面規則</a></li><li><a href="#p07">7. 資訊架構與 User Flow：被擋下的三條路</a></li><li><a href="#p08">8. 品牌先決定怎麼說話</a></li><li><a href="#p09">9. 被擋下不用紅色，風險等級不分好壞</a></li><li><a href="#p10">10. Design System：一份數值產生 App 和網站</a></li><li><a href="#p11">11. 錄影要錄到客戶按下確認</a></li><li><a href="#p12">12. 易用性測試</a></li><li><a href="#p13">13. 改版前後</a></li><li><a href="#p14">14. 同一份 token 跑在 App 上，測試也用它</a></li><li><a href="#p15">15. 反思</a></li></ol></nav>
+  <div class="cs">
+    <details class="toc-mobile"><summary>本頁目錄（15 節）<svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li><a href="#p01">1. 封面</a></li><li><a href="#p02">2. 合規關卡發生在客戶面前</a></li><li><a href="#p03">3. 研究方法與限制：為什麼沒有做訪談</a></li><li><a href="#p04">4. 競品發現：被擋下的三個問題</a></li><li><a href="#p05">5. User Journey：兩個最低點決定優先順序</a></li><li><a href="#p06">6. 合規規則怎麼變成畫面規則</a></li><li><a href="#p07">7. 資訊架構與 User Flow：被擋下的三條路</a></li><li><a href="#p08">8. 品牌先決定怎麼說話</a></li><li><a href="#p09">9. 被擋下不用紅色，風險等級不分好壞</a></li><li><a href="#p10">10. Design System：一份數值產生 App 和網站</a></li><li><a href="#p11">11. 錄影要錄到客戶按下確認</a></li><li><a href="#p12">12. 易用性測試</a></li><li><a href="#p13">13. 改版前後</a></li><li><a href="#p14">14. 同一份 token 跑在 App 上，測試也用它</a></li><li><a href="#p15">15. 反思</a></li></ol></details>
+    <section id="p01" aria-labelledby="p01-title">
+<div class="cover">
+<h1 id="p01-title">嶼諾信託 理專工作台</h1>
+<p class="subtitle">讓合規檢查由系統擋下，理專專心跟客戶談</p>
+<table><tbody><tr><th scope="row">類型</th><td>概念設計案（虛構銀行「嶼諾信託」）</td></tr><tr><th scope="row">我的角色</th><td>產品負責人：問題定義、設計決策與取捨、驗收。研究整理、規格撰寫、程式實作與 AI 協作（見下）</td></tr><tr><th scope="row">期間</th><td>2026/12（一週）</td></tr><tr><th scope="row">平台</th><td>平板優先（理專在客戶面前用），手機可用</td></tr><tr><th scope="row">工具</th><td>Markdown、Mermaid、W3C DTCG Design Token、React Native（Expo）、HTML（設計系統與畫面總覽網站）</td></tr></tbody></table>
+</div>
+<h3>我的角色，以及 AI 怎麼參與</h3>
+<p>這個專案只有我一個人做，有用 AI 協作。我擔任產品負責人；PM、設計、開發、審查四個角色都是 AI，各自負責一部分：PM 角色排工作和整理選項，設計角色寫規格，開發角色寫程式，審查角色逐項挑錯。研究整理、規格撰寫、程式實作由 AI 完成；問題定義、設計決策與取捨、每一階段的驗收由我負責。AI 提出方案，最後由我決定採用哪一個、退回哪一個。下面提到的「PM」都是指這個 AI 角色。</p>
+<p>由我主導、改變了專案方向的決定：</p>
+<ul><li><strong>品牌名稱</strong>：AI 推薦「衡石銀行」（古代的秤，對應「秤適合度」）。我覺得不夠溫暖、也不夠在地，否決後自己取了「嶼諾信託」：嶼是台灣，諾是說到做到</li><li><strong>保留 App 實作</strong>：AI 的 PM 角色原本建議這週砍掉 App，以為要從零開始寫。我問為什麼要砍，回頭查才發現，我先前的 React Native 練習專案 react-native-tutorial-kyc 的 solution 分支已經有完整、可以跑的程式。所以改成保留，匯進這個 repo 的 <code>app/</code> 並全面改名，易用性測試也用它來做</li><li><strong>照完整的 UI/UX 流程走</strong>：PM 原本建議簡化 CIS、合併 Wireframe 和 Mockup，把時間集中在流程規劃。我判斷這個案子的價值在完整的 UI/UX 過程，決定 CIS、Mockup、Prototype 都做足。後來時程不夠，Figma 原型要畫 55 張平板畫面才串得起來，我又做了一次取捨：易用性測試改用已經能跑的 App，Figma 只負責設計系統和作品集要放的 12 張關鍵畫面。流程沒有縮減，只是原型這一步換成實作版。再後來，我決定連 Figma 也不畫：設計以程式優先交付，規格直接實作成 App，設計系統、畫面總覽做成網站，內容都從同一份 Design Token 產生。這樣設計稿和 App 不會有兩個版本；Token 是 W3C DTCG 標準格式，之後需要 Figma 時可以直接匯入</li></ul>
+<p>也有我是在 AI 給的選項裡做選擇的。例如溫暖感，AI 提了兩案並附上風險（加一個陶土橘點綴色，但它跟錯誤紅、警告琥珀太像；或擴大暖砂用量），我選了擴大暖砂、不加新色相。</p>
+<p>後來我覺得整體配色還是不夠有標誌性、太單調，也希望有深淺色切換，請 AI 重新提案。AI 提了三個方向（日出海岸、紫蝶、海青藺草），每個都有淺色、深色兩套，附上跟警告色、錯誤色撞色的風險和對比實算。我選了「紫蝶」（見第 9 頁）。暖砂保留，仍是客戶模式的底色。</p>
+<div class="gallery" style="--cols: 2"><figure><a class="shot" href="/islepromise-workbench/assets/screens/S13-01-light.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 834; max-width: min(100%, 1288px)"><img src="/islepromise-workbench/assets/screens/S13-01-light.png" alt="S13 評估結果，淺色" width="1194" height="834" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a><figcaption><a href="/islepromise-workbench/screens/#S13-01">S13 評估結果</a></figcaption></figure><figure><a class="shot" href="/islepromise-workbench/assets/screens/S22-01-light.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 1117; max-width: min(100%, 962px)"><img src="/islepromise-workbench/assets/screens/S22-01-light.png" alt="S22 被擋下（等級不夠），淺色" width="1194" height="1117" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a><figcaption><a href="/islepromise-workbench/screens/#S22-01">S22 被擋下（等級不夠）</a></figcaption></figure></div>
+</section>
+<section id="p02" aria-labelledby="p02-title">
+<p class="eyebrow">第 2 頁</p>
+<h2 id="p02-title">合規關卡發生在客戶面前</h2>
+<p>理專賣一檔基金給客戶，法規要求依序做完：認識客戶（KYC）、認識商品、兩者配對（適合度）、說明風險、留下證據。每一關都有規定，例如問卷要客戶本人填、KYC 超過一年要重做、等級不夠的商品要婉拒、高齡客戶申購高風險商品要錄音錄影。</p>
+<p>這些規則靠理專自己記，很容易漏；系統如果只跳一個警告讓人按「確定」，等於沒擋。更麻煩的是，這些關卡都發生在<strong>客戶面前</strong>。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">使用者</th><th scope="col">在哪裡用</th><th scope="col">在意什麼</th></tr></thead><tbody><tr><td>理專（主要）</td><td>分行或拜訪客戶，用平板</td><td>快、不出錯、不要在客戶面前卡住</td></tr><tr><td>客戶（次要）</td><td>在理專的平板上自己填問卷、確認申購</td><td>看得懂、不被推銷、知道風險</td></tr></tbody></table></div>
+<figure><a href="/islepromise-workbench/assets/case-study/p02-persona.svg" target="_blank" rel="noopener"><img class="figure-image" src="/islepromise-workbench/assets/case-study/p02-persona.svg" alt="兩位假設型 Persona 卡片（理專林怡君、客戶陳國華），各一句代表的話、目標與挫折。" width="1600" height="880" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a><figcaption>兩位假設型 Persona 卡片（理專林怡君、客戶陳國華），各一句代表的話、目標與挫折。</figcaption></figure>
+<div class="so-what"><strong>所以呢</strong><p>這不是「把表單做漂亮」的問題，而是合規關卡在客戶面前怎麼出現、怎麼被理解。</p></div>
+</section>
+<section id="p03" aria-labelledby="p03-title">
+<p class="eyebrow">第 3 頁</p>
+<h2 id="p03-title">研究方法與限制：為什麼沒有做訪談</h2>
+<p>約不到現職理專，而且理專也不能透露公司內部系統。所以改用兩個方法：</p>
+<ol><li><strong>桌面研究</strong>：從法規、主管機關公告和自律規範，整理出 7 條會影響畫面的規則，推出 5 個痛點（P1～P5）</li><li><strong>假設型 Persona（Proto-persona）</strong>：把推論整理成兩個人物，每一項都標「待驗證」，並寫好在易用性測試怎麼驗（H1～H5）</li></ol>
+<div class="table-wrap"><table><thead><tr><th scope="col">#</th><th scope="col">推論出的痛點</th><th scope="col">依據的規則</th></tr></thead><tbody><tr><td>P1</td><td>客戶看不懂問卷題目，理專又不能代答</td><td>問卷不得由行員代填</td></tr><tr><td>P2</td><td>想買的商品被擋下，場面尷尬，理專不知道怎麼解釋</td><td>等級不夠應予婉拒</td></tr><tr><td>P3</td><td>見面才發現 KYC 過期，打亂整場會談</td><td>評估結果一年效期</td></tr><tr><td>P4</td><td>要錄音錄影的情境有好幾種，靠理專判斷容易漏</td><td>複雜性高風險商品、高齡客戶的錄製規定</td></tr><tr><td>P5</td><td>高齡客戶看不清楚小字和風險說明</td><td>高齡客戶保護規定</td></tr></tbody></table></div>
+<p><strong>取捨</strong>：沒有訪談，代價是痛點的強弱沒有人證實。我的處理方式是把每一個痛點都寫成可以測的假設，交給第 12 頁的測試去驗，而不是在這裡就當成結論。</p>
+<figure><a href="/islepromise-workbench/assets/case-study/p03-research-map.svg" target="_blank" rel="noopener"><img class="figure-image" src="/islepromise-workbench/assets/case-study/p03-research-map.svg" alt="規則 → 痛點 → 假設的三欄對照圖。" width="1600" height="980" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a><figcaption>規則 → 痛點 → 假設的三欄對照圖。</figcaption></figure>
+<div class="so-what"><strong>所以呢</strong><p>以下的設計決策都建立在推論上；哪些推論站得住，看第 12 頁。</p></div>
+</section>
+<section id="p04" aria-labelledby="p04-title">
+<p class="eyebrow">第 4 頁</p>
+<h2 id="p04-title">競品發現：被擋下的三個問題</h2>
+<p>分析了兩家銀行（以下稱銀行 A、銀行 B）給客戶自己用的網路銀行和 App 流程。理專內部系統看不到，所以只看客戶端的 KYC、評估結果、申購確認。</p>
+<p>銀行 A 在客戶選了超出等級的基金時，確實擋下來了，這點做得對。但有三個問題：</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">問題</th><th scope="col">銀行 A 的做法</th><th scope="col">影響</th></tr></thead><tbody><tr><td>太晚</td><td>要先選基金公司、選基金，進了申購表單才擋</td><td>白走一段，挫折感最大</td></tr><tr><td>像公文</td><td>制式的拒絕文字，只告知不能買、沒說原因，紅橘色底</td><td>讀起來像客戶做錯事，正是理專在客戶面前最尷尬的那句話</td></tr><tr><td>死路</td><td>只請客戶自己另找商品，沒有替代商品、沒有重新評估的入口</td><td>客戶不知道下一步</td></tr></tbody></table></div>
+<p>另外還看到：被擋下後，表單有些欄位反灰、有些還能輸入，「下一步」也還是實心的，看起來好像還能繼續。</p>
+<p>兩家的比較整理成 12 條設計決策（D1～D12），後面的頁面用編號引用。</p>
+<figure><a href="/islepromise-workbench/assets/case-study/p04-competitor-schematic.svg" target="_blank" rel="noopener"><img class="figure-image" src="/islepromise-workbench/assets/case-study/p04-competitor-schematic.svg" alt="左邊是「選基金公司 → 選基金 → 申購表單 → 才被擋」的流程長度，右邊是本案「商品列表就標示」。" width="1600" height="1000" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a><figcaption>左邊是「選基金公司 → 選基金 → 申購表單 → 才被擋」的流程長度，右邊是本案「商品列表就標示」。</figcaption></figure>
+<div class="so-what"><strong>所以呢</strong><p>擋下本身沒錯，錯的是時機、語氣，以及擋下之後沒有路可走。</p></div>
+</section>
+<section id="p05" aria-labelledby="p05-title">
+<p class="eyebrow">第 5 頁</p>
+<h2 id="p05-title">User Journey：兩個最低點決定優先順序</h2>
+<p>陳國華（68 歲，KYC 已過期）來分行想買基金，從見面到完成申購的情緒曲線。</p>
+<p>最低的兩點都是 1 分：<strong>發現 KYC 過期</strong>、<strong>系統擋下</strong>。這兩點就是設計的優先順序：</p>
+<ol><li>被擋下的處理是作品的核心</li><li>KYC 到期提醒放在首頁最顯眼的位置</li></ol>
+<figure><a href="/islepromise-workbench/assets/case-study/p05-journey.svg" target="_blank" rel="noopener"><img class="figure-image" src="/islepromise-workbench/assets/case-study/p05-journey.svg" alt="情緒曲線，兩個最低點圈起來，標出各自對應的設計優先順序。" width="1600" height="960" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a><figcaption>情緒曲線，兩個最低點圈起來，標出各自對應的設計優先順序。</figcaption></figure>
+<div class="so-what"><strong>所以呢</strong><p>與其平均分配力氣，不如先把兩個最低點拉起來。</p></div>
+</section>
+<section id="p06" aria-labelledby="p06-title">
+<p class="eyebrow">第 6 頁</p>
+<h2 id="p06-title">合規規則怎麼變成畫面規則</h2>
+<p>這一頁講五條最能說明「規則不是貼一段警語，而是改變畫面結構」的決策。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">決策</th><th scope="col">規則或發現</th><th scope="col">畫面上怎麼做</th></tr></thead><tbody><tr><td>D10 在列表就標示</td><td>等級不夠應予婉拒；銀行 A 太晚才擋</td><td>商品列表（<a href="/islepromise-workbench/screens/#S20-01">S20</a>）每張卡直接寫「適合：在客戶的穩健型以內」或「不適合：積極型，高於客戶的穩健型」，不用點進去才知道</td></tr><tr><td>D11 被擋下不是死路</td><td>銀行 A 是死路</td><td>被擋下頁（<a href="/islepromise-workbench/screens/#S22-01">S22</a>）有三個出口：等級內的替代商品、「狀況變了，重新評估」、不買了。理專另外有一句可以直接對客戶說的話，預設收合</td></tr><tr><td>D12 擋就整個擋</td><td>銀行 A 的表單一半反灰、一半能按</td><td>被擋下時，金額、扣款方式、「下一步」整個不出現，換成替代方案。不留任何看起來還能按的東西</td></tr><tr><td>D7 風險用金額講</td><td>高齡客戶自律規範要揭露最大可能損失</td><td>不寫「高波動」「RR4」，寫「過去 10 年一年內最多跌過 35%。如果一年投入 120,000 元，最多可能少大約 42,000 元」</td></tr><tr><td>D9 確認頁重述「扣多少」</td><td>銀行 A 的最後確認彈窗蓋住了要確認的內容</td><td>確認頁底部直接重述，按鈕寫實際扣款金額，而且含手續費：「確認每月扣款 10,150 元」（申購 10,000 元＋手續費 150 元）</td></tr></tbody></table></div>
+<p>D9 的手續費是審查時抓到的：原本按鈕寫「確認每月扣款 10,000 元」，但手續費外加，帳戶實際扣 10,150 元。說到做到的前提是數字對，所以全部畫面、擬真資料、交易紀錄都改成實扣金額，並拆成「申購金額＋手續費＝扣款合計」。</p>
+<div class="gallery" style="--cols: 3"><figure><a class="shot" href="/islepromise-workbench/assets/screens/S20-01-light.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 1019; max-width: min(100%, 1055px)"><img src="/islepromise-workbench/assets/screens/S20-01-light.png" alt="S20 商品列表，淺色" width="1194" height="1019" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a><figcaption><a href="/islepromise-workbench/screens/#S20-01">S20 商品列表</a></figcaption></figure><figure><a class="shot" href="/islepromise-workbench/assets/screens/S22-01-light.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 1117; max-width: min(100%, 962px)"><img src="/islepromise-workbench/assets/screens/S22-01-light.png" alt="S22 被擋下（等級不夠），淺色" width="1194" height="1117" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a><figcaption><a href="/islepromise-workbench/screens/#S22-01">S22 被擋下（等級不夠）</a></figcaption></figure><figure><a class="shot" href="/islepromise-workbench/assets/screens/S31-02-light.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 1400; max-width: min(100%, 768px)"><img src="/islepromise-workbench/assets/screens/S31-02-light.png" alt="S31 申購確認（錄製中，已勾選），淺色" width="1194" height="1400" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a><figcaption><a href="/islepromise-workbench/screens/#S31-02">S31 申購確認（錄製中，已勾選）</a></figcaption></figure></div>
+<div class="so-what"><strong>所以呢</strong><p>合規的重點不是讓客戶看更多警語，而是讓他在對的時間、用看得懂的方式知道結果。</p></div>
+</section>
+<section id="p07" aria-labelledby="p07-title">
+<p class="eyebrow">第 7 頁</p>
+<h2 id="p07-title">資訊架構與 User Flow：被擋下的三條路</h2>
+<p>商品列表（<a href="/islepromise-workbench/screens/#S20-01">S20</a>）分兩種狀態：還沒選客戶時只看商品；選了客戶之後，每檔都標出適不適合。KYC 過期時，商品列表會鎖住，只能看、只能買最低風險的商品，並附「現在重新評估」的入口。</p>
+<p>被擋下之後的三條路：</p>
+<pre tabindex="0"><code>S22 被擋下
+ ├─ 替代商品（等級內、類型相近）→ S21 商品詳情 → 申購
+ ├─ 狀況變了，重新評估 → S12 問卷（交給客戶）→ S13 結果
+ └─ 不買了 → 回商品列表</code></pre>
+<figure><a href="/islepromise-workbench/assets/case-study/p07-flow.svg" target="_blank" rel="noopener"><img class="figure-image" src="/islepromise-workbench/assets/case-study/p07-flow.svg" alt="User Flow 的被擋下分支，三條出口用同一種顏色標出。" width="1600" height="900" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a><figcaption>User Flow 的被擋下分支，三條出口用同一種顏色標出。</figcaption></figure>
+<div class="so-what"><strong>所以呢</strong><p>被擋下是流程中的一個分岔，不是終點。</p></div>
+</section>
+<section id="p08" aria-labelledby="p08-title">
+<p class="eyebrow">第 8 頁</p>
+<h2 id="p08-title">品牌先決定怎麼說話</h2>
+<p>虛構銀行取名「嶼諾信託」：嶼是台灣這座島，諾是承諾；台灣的銀行多以特定金錢信託的方式銷售基金，所以用「信託」。英文 IslePromise，小尺寸標誌用 IPB。</p>
+<p>品牌個性三個詞，每一個都對回研究：</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">個性</th><th scope="col">意思</th><th scope="col">畫面上看得到的地方</th></tr></thead><tbody><tr><td>說得白</td><td>用金額講風險，不用條文和代碼</td><td>「最多可能少 42,000 元」；客戶畫面不顯示 C3、RR4</td></tr><tr><td>不催</td><td>不推銷，照客戶的節奏</td><td>客戶可以把等級往下調；沒有「熱銷」「限時」</td></tr><tr><td>說到做到</td><td>畫面上寫的就是會發生的事</td><td>按鈕寫實扣金額；錄影範圍寫清楚</td></tr></tbody></table></div>
+<p><strong>語氣的正反例</strong>（被擋下的訊息）：</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">不這樣寫</th><th scope="col">這樣寫</th></tr></thead><tbody><tr><td>您不符合申購條件，無法進行此交易。（本案自擬的反例）</td><td>這檔基金的風險，比您目前的等級高。</td></tr></tbody></table></div>
+<figure><a href="/islepromise-workbench/assets/case-study/p08-brand.png" target="_blank" rel="noopener"><img class="figure-image" src="/islepromise-workbench/assets/case-study/p08-brand.png" alt="文字標誌（橫式、反白、IPB）、標準色、被擋下訊息的正反例。" width="3200" height="1734" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a><figcaption>文字標誌（橫式、反白、IPB）、標準色、被擋下訊息的正反例。</figcaption></figure>
+<div class="so-what"><strong>所以呢</strong><p>品牌不是先選一個好看的名字，而是先決定這家銀行在客戶面前要怎麼說話。</p></div><p class="more"><a href="/islepromise-workbench/design-system/#brand">看品牌與文字標誌</a></p>
+</section>
+<section id="p09" aria-labelledby="p09-title">
+<p class="eyebrow">第 9 頁</p>
+<h2 id="p09-title">被擋下不用紅色，風險等級不分好壞</h2>
+<h3>被擋下為什麼不用紅色</h3>
+<p>紅色在這個系統裡只留給<strong>真正的錯誤</strong>，例如送出失敗。被擋下不是客戶做錯事，用紅色會變成銀行 A 那種「你違規了」的感覺。</p>
+<p>被擋下用中性的石板灰。但灰色常被當成「停用」，所以這裡另外訂一條規則：<strong>被擋下 ≠ 停用</strong>。停用是「現在還不能按」，對比刻意降低；被擋下是「要讀懂的重要訊息」，文字對比必須達標。實算淺色 9.35:1、深色 12.28:1（WCAG AA 一般文字要求 4.5:1）。</p>
+<h3>風險等級為什麼只用一個色相</h3>
+<p>五個等級只用海灣青一個色相，等級高低靠量尺上的位置、格數和名稱表達，不靠紅黃綠。</p>
+<ul><li>等級沒有好壞。用紅綠的話，積極型看起來像「錯」，保守型像「對」，會變相引導客戶選低的或高的</li><li>不用品牌色：品牌色用在按鈕和選中狀態，風險徽章用品牌色會看起來能點</li><li>不用石板灰：那是被擋下的顏色</li><li>銀行 B 用黃色標目前等級，容易被讀成警告</li></ul>
+<h3>配色改版：從單調到認得出來</h3>
+<p>第一版是深海藍＋灰＋一點暖砂。我覺得不夠有標誌性、畫面單調，也希望有深色模式。AI 提了三個方向，我選了「紫蝶」：</p>
+<ul><li><strong>意象</strong>：紫斑蝶每年冬天準時飛回南台灣同一片山谷，是島上最守時的約定，對應「嶼」和「諾」。主色取翅膀的深靛紫，標誌色取翅膀在光下閃出的亮紫</li><li><strong>認得出來</strong>：查過國內銀行、證券、投信，沒有找到以紫色為品牌主色的。另外兩個方向的藍、青是金融業常見色</li><li><strong>不跟狀態色撞</strong>：標誌色跟錯誤紅的色差最遠；另外兩個方向的標誌色（日出橘、藺草金）都跟警告、錯誤色太近</li><li><strong>代價</strong>：紫色變成品牌色後，原本用紫藤的風險等級要換色，改成海灣青</li></ul>
+<p>單調的原因不是顏色不好看，而是品牌色只出現在按鈕上。所以這次另外定了「品牌色出現在哪裡」：首頁頁首整塊品牌色、分頁列的選中指示線、文字標誌下的短線、啟動畫面；也定了不能用的地方（被擋下、錯誤、風險等級）。客戶模式整頁維持暖砂，跟理專模式一眼分得出來。</p>
+<p>深色模式不是把淺色反過來：底色越上層越亮、品牌色換成亮的那一端、錄製中狀態列改用比頁面亮的灰，不然會跟深色頁面融在一起。淺色、深色共 132 組顏色組合都實算過對比。</p>
+<div class="gallery" style="--cols: 2"><figure><a class="shot" href="/islepromise-workbench/assets/screens/S13-01-light.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 834; max-width: min(100%, 1288px)"><img src="/islepromise-workbench/assets/screens/S13-01-light.png" alt="S13 評估結果，淺色" width="1194" height="834" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a><figcaption><a href="/islepromise-workbench/screens/#S13-01">S13 評估結果</a></figcaption></figure><figure><a class="shot" href="/islepromise-workbench/assets/screens/S13-01-dark.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 834; max-width: min(100%, 1288px)"><img src="/islepromise-workbench/assets/screens/S13-01-dark.png" alt="S13 評估結果，深色" width="1194" height="834" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a><figcaption><a href="/islepromise-workbench/screens/#S13-01">S13 評估結果，深色</a></figcaption></figure><figure><a class="shot" href="/islepromise-workbench/assets/screens/S22-01-light.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 1117; max-width: min(100%, 962px)"><img src="/islepromise-workbench/assets/screens/S22-01-light.png" alt="S22 被擋下（等級不夠），淺色" width="1194" height="1117" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a><figcaption><a href="/islepromise-workbench/screens/#S22-01">S22 被擋下（等級不夠）</a></figcaption></figure><figure><a class="shot" href="/islepromise-workbench/assets/screens/S22-01-dark.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 1117; max-width: min(100%, 962px)"><img src="/islepromise-workbench/assets/screens/S22-01-dark.png" alt="S22 被擋下（等級不夠），深色" width="1194" height="1117" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a><figcaption><a href="/islepromise-workbench/screens/#S22-01">S22 被擋下（等級不夠），深色</a></figcaption></figure></div>
+<div class="so-what"><strong>所以呢</strong><p>顏色的意思要先定好，再上色；同一個顏色不能同時代表兩件事。</p></div><p class="more"><a href="/islepromise-workbench/design-system/#color">看色彩</a><a href="/islepromise-workbench/design-system/#contrast">看對比表</a></p>
+</section>
+<section id="p10" aria-labelledby="p10-title">
+<p class="eyebrow">第 10 頁</p>
+<h2 id="p10-title">Design System：一份數值產生 App 和網站</h2>
+<p>Token 分三層，用 W3C DTCG 格式寫成 JSON：</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">層</th><th scope="col">是什麼</th><th scope="col">例子</th></tr></thead><tbody><tr><td>primitive</td><td>所有可用的原始值</td><td><code>primitive.color.slate.800</code> = #394350</td></tr><tr><td>semantic</td><td>用途，值引用 primitive；分淺色、深色兩個 mode</td><td><code>color.status.blocked.text</code> → 淺色 slate.800、深色 slate.200</td></tr><tr><td>device</td><td>用途，但平板和手機不同值</td><td><code>device.spacing.screen.padding</code>：平板 32、手機 16</td></tr></tbody></table></div>
+<p>設計以程式優先交付，同一份 JSON 產生所有東西：</p>
+<pre tabindex="0"><code>tokens/*.json（唯一來源，W3C DTCG）
+ ├─ npm run tokens → app/src/theme/tokens.ts（產生檔，不手改）→ React Native 畫面（淺色／深色）
+ ├─ 設計系統網站：色彩、字級、間距、元件與狀態，全部從 tokens 產生
+ └─ 需要時可以匯入 Figma Variables（這個專案沒有用）</code></pre>
+<p>不另外畫設計稿，是因為兩份會跑掉：設計稿改了、App 沒跟上，或反過來。程式優先的話，App 就是視覺稿，畫面總覽頁直接放 App 的截圖。</p>
+<p>保證不跑掉的做法：</p>
+<ul><li>驗證腳本 <code>verify-tokens.js</code>：檢查 JSON 能 parse、引用都存在、semantic 沒有寫死的數值、淺色和深色的 token 名稱一致、平板和手機的 token 名稱一致。目前所有引用都通過</li><li>每一組前景／背景都實算對比：淺色、深色共 132 組，全部符合 WCAG 2.2 AA</li><li>App 的顏色、字級、間距、圓角都從 token 來。規格裡還沒有 token 的少數元件內部尺寸（例如風險量尺格子的間距），集中在一個檔案，刻意不收進 token，理由逐項寫在規格裡</li></ul>
+<p>元件規範 13 節（按鈕、頁首、客戶資訊列、錄製中狀態列、風險徽章、風險量尺、被擋下區塊、外觀切換……），每個都寫了構造、各種狀態、用哪些 token。App 的元件用同樣的名稱實作，設計和程式講的是同一個東西。</p>
+<figure><a href="/islepromise-workbench/assets/case-study/p10-token-pipeline.svg" target="_blank" rel="noopener"><img class="figure-image" src="/islepromise-workbench/assets/case-study/p10-token-pipeline.svg" alt="一個 token 的旅程：JSON 一行（淺色、深色兩個值）→ tokens.ts 一行 → 設計系統網站的色票 → App 畫面上的被擋下區塊（淺色、深色）。" width="1600" height="820" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a><figcaption>一個 token 的旅程：JSON 一行（淺色、深色兩個值）→ tokens.ts 一行 → 設計系統網站的色票 → App 畫面上的被擋下區塊（淺色、深色）。</figcaption></figure>
+<div class="so-what"><strong>所以呢</strong><p>改一個顏色只改一個地方，App 和網站一起變；換成深色模式也不用改任何畫面程式。</p></div><p class="more"><a href="/islepromise-workbench/design-system/">看設計系統</a></p>
+</section>
+<section id="p11" aria-labelledby="p11-title">
+<p class="eyebrow">第 11 頁</p>
+<h2 id="p11-title">錄影要錄到客戶按下確認</h2>
+<p>需要錄影時（65 歲以上客戶申購成長型以上的商品，或申購複雜性高風險商品），錄影從「開始錄製」一路持續到客戶按下「確認扣款」，中間的風險說明和確認都在裡面。客戶按「取消」也會結束錄製，紀錄保留，交易紀錄標「未成交」。</p>
+<p>為什麼要涵蓋到確認：錄影要證明的是「理專有說明風險、客戶有確認」。只錄說明、不錄確認，最關鍵的那一下就沒有留下來。</p>
+<p>錄製中的設計：</p>
+<ul><li>頁首一條深色的錄製中狀態列，有計時和紅點，客戶和理專都看得到</li><li>錄製中不能切換分頁，避免錄到一半跑去別的地方</li><li>規定是錄音、錄影或電子軌跡擇一；本案依<strong>銀行的規定</strong>統一用錄影，流程只有一種，理專不用判斷這筆該用哪一種。畫面上寫「依銀行的規定」，不寫「依法規」，以免客戶以為法律只允許錄影</li></ul>
+<div class="gallery" style="--cols: 3"><figure><a class="shot" href="/islepromise-workbench/assets/screens/S30-01-light.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 980; max-width: min(100%, 1097px)"><img src="/islepromise-workbench/assets/screens/S30-01-light.png" alt="S30 開始錄製，淺色" width="1194" height="980" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a><figcaption><a href="/islepromise-workbench/screens/#S30-01">S30 開始錄製</a></figcaption></figure><figure><a class="shot" href="/islepromise-workbench/assets/screens/S31-02-light.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 1400; max-width: min(100%, 768px)"><img src="/islepromise-workbench/assets/screens/S31-02-light.png" alt="S31 申購確認（錄製中，已勾選），淺色" width="1194" height="1400" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a><figcaption><a href="/islepromise-workbench/screens/#S31-02">S31 申購確認（錄製中，已勾選）</a></figcaption></figure><figure><a class="shot" href="/islepromise-workbench/assets/screens/S32-01-light.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 981; max-width: min(100%, 1095px)"><img src="/islepromise-workbench/assets/screens/S32-01-light.png" alt="S32 申購完成（張淑芬），淺色" width="1194" height="981" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a><figcaption><a href="/islepromise-workbench/screens/#S32-01">S32 申購完成（張淑芬）</a></figcaption></figure></div>
+<div class="so-what"><strong>所以呢</strong><p>錄影的範圍是從「要證明什麼」反推出來的，不是從技術方便推出來的。</p></div>
+</section>
+<section id="p12" aria-labelledby="p12-title">
+<p class="eyebrow">第 12 頁</p>
+<h2 id="p12-title">易用性測試</h2>
+<h3>方法</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">項目</th><th scope="col">內容</th></tr></thead><tbody><tr><td>形式</td><td>3 人先導測試，用實作版 App（web 版，在 iPad 橫向上跑），放聲思考</td></tr><tr><td>受測者</td><td>3 位：大學剛畢業（約 24～25 歲）、媒體業文字工作者（約 35 歲，另外請他看用詞與文案）、金融業內部人員（中高階）。都扮理專，客戶段換角色扮客戶。第 3 位是刻意納入的領域專家：能判斷流程合不合實務，但熟悉現行系統，使用性結果會有偏差，所以跟另外 2 位分開解讀，結束後另外問實務問題</td></tr><tr><td>任務</td><td>① 首頁找出今天要先處理的客戶 ② 陳國華重做 KYC 後申購 ③ 陳國華想買的商品被擋下 ④ 張淑芬的錄影申購</td></tr><tr><td>指標</td><td>設計簡報的四項：不需提示完成、說得出被擋原因、完成時間、SUS</td></tr><tr><td>為什麼用實作版</td><td>問卷 10 題都能真的作答、計分，金額要自己輸入，完成時間是真實操作的時間。Figma 原型只能點預先串好的路，問卷也只能做 3 題</td></tr><tr><td>限制</td><td>3 人不足以判斷是否達成「5 人中至少 4 人」，這次只看趨勢；第二輪 5 人排在交件後。App 部分版面還沒完全對齊 Mockup，測到的問題先分成「設計問題」和「實作跟規格不一致」，只有前者算設計的結論</td></tr></tbody></table></div>
+<p>詳細計畫見<a href="https://github.com/m1991allen/uiux-advisor-workbench/blob/main/docs/07-Prototype%E8%88%87%E6%B8%AC%E8%A9%A6/%E6%B8%AC%E8%A9%A6%E8%A8%88%E7%95%AB.md">測試計畫</a>。</p>
+<h3>結果</h3>
+<p class="pending">測試結果 12/11 後補上</p>
+</section>
+<section id="p13" aria-labelledby="p13-title">
+<p class="eyebrow">第 13 頁</p>
+<h2 id="p13-title">改版前後</h2>
+<p class="pending">測試結果 12/11 後補上</p>
+</section>
+<section id="p14" aria-labelledby="p14-title">
+<p class="eyebrow">第 14 頁</p>
+<h2 id="p14-title">同一份 token 跑在 App 上，測試也用它</h2>
+<ul><li>Token 產生器 <code>npm run tokens</code> 把 5 個 JSON（含淺色、深色兩個 mode）轉成 <code>tokens.ts</code>，App 裡所有寫死的顏色、字級、間距、圓角都換成 token</li><li>深淺色切換：首頁的「外觀」按鈕，可以選跟隨系統、淺色、深色；畫面程式只用 token 名稱，切換時不用改任何畫面</li><li>產生 token 時就檢查字體：token 的字重要對應到 App 有載入的字體，沒載入的組合直接報錯</li><li>適合度和錄影判斷寫在獨立的 domain 模組，有單元測試；回傳的不只是「可／不可」，還有原因，畫面依結果類型（等級不夠、KYC 過期）顯示對應的說明</li><li>易用性測試就在這個 App 上做，4 個任務各有自己的起始網址</li><li>畫面總覽頁：12 張關鍵畫面的淺色、深色並排，每張標出說明的設計決策，連回這份案例的對應頁</li></ul>
+<div class="gallery" style="--cols: 1"><figure><a class="shot" href="/islepromise-workbench/assets/screens/S22-01-light.png" target="_blank" rel="noopener" style="aspect-ratio: 1194 / 1117; max-width: min(100%, 962px)"><img src="/islepromise-workbench/assets/screens/S22-01-light.png" alt="S22 被擋下（等級不夠），淺色" width="1194" height="1117" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a><figcaption><a href="/islepromise-workbench/screens/#S22-01">S22 被擋下（等級不夠）</a></figcaption></figure></div>
+<div class="so-what"><strong>所以呢</strong><p>規格、App、網站用同一套數值，測試量到的就是會上線的東西。</p></div><p class="more"><a href="/islepromise-workbench/screens/">看畫面總覽</a></p>
+</section>
+<section id="p15" aria-labelledby="p15-title">
+<p class="eyebrow">第 15 頁</p>
+<h2 id="p15-title">反思</h2>
+<p><strong>學到的</strong>：</p>
+<ul><li>合規需求在畫面上的形狀，比法條本身重要。同一條「應予婉拒」，可以做成死路，也可以做成分岔</li><li>數字要經得起算。手續費外加、第一次扣款日避開假日、錄影長度前後一致，這些審查抓到的小錯，都會讓「說到做到」的品牌承諾破功</li><li>畫面之間的跳轉也有規則：每位客戶各走自己的路，不能點一下就變成別的客戶，不然受測者會以為系統壞了</li><li>不是每個步驟都要畫完整。Wireframe 只畫了主線 4 張結構草圖：結構已經由資訊架構、User Flow、元件規範定好，畫灰框再上色等於同一張圖畫兩次。代價是少了一張「從灰框到彩稿」的對照圖</li></ul>
+<p><strong>限制</strong>：</p>
+<ul><li>沒有理專訪談，痛點和 Persona 是推論</li><li>第一輪測試只有 3 人：2 位不是金融背景，1 位是金融業內部人員（結果分開看）；沒有 55 歲以上的受測者，H5 未在目標年齡驗證</li><li>測試用的是實作版 App 的 web 版，部分版面還沒完全對齊 Mockup；在 iPad 的瀏覽器跑，跟原生 App 的手感有差</li><li>合規規則是教學簡化版；銀行名稱、商品、客戶資料都是虛構的</li><li>只分析客戶端的競品流程，看不到真實的理專系統</li></ul>
+<p><strong>如果重來</strong>：</p>
+<ul><li>先找到至少 1 位理專做非正式訪談，哪怕只有 20 分鐘</li><li>更早建立「AI 提案、審查挑錯、我拍板」的節奏。前期有幾份規格是寫完才審，改的範圍比較大</li><li>更早讓 Token 命名跟工程對齊（這次改過一次結構）</li></ul>
+<p><strong>下一步</strong>：第二輪 5 人測試；補完元件規範的輸入框、清單列；App 畫面對齊 Mockup。</p>
+
+</section>
+    <nav class="next" aria-label="接著看">
+      <a class="card" href="/islepromise-workbench/screens/">看畫面總覽</a>
+      <a class="card" href="/islepromise-workbench/design-system/">看設計系統</a>
+      <a class="card" href="/islepromise-workbench/app/" target="_blank" rel="noopener">打開 App<span class="sr-only">（新分頁）</span></a>
+    </nav>
+  </div>
+</div>
+<script>
+(function () {
+  var links = document.querySelectorAll('.toc a');
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      links.forEach(function (l) { l.setAttribute('aria-current', String(l.getAttribute('href') === '#' + en.target.id)); });
+    });
+  }, { rootMargin: '-80px 0px -70% 0px' });
+  document.querySelectorAll('.cs section[id]').forEach(function (s) { observer.observe(s); });
+
+  // 列印一律淺色，圖片不延後載入
+  var theme;
+  window.addEventListener('beforeprint', function () {
+    theme = document.documentElement.getAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme', 'light');
+    document.querySelectorAll('img[loading=lazy]').forEach(function (i) { i.loading = 'eager'; });
+  });
+  window.addEventListener('afterprint', function () { document.documentElement.setAttribute('data-theme', theme); });
+})();
+</script>
+</main>
+<footer class="site-footer">
+  <p>嶼諾信託是虛構品牌，與任何真實金融機構無關。</p>
+  <p><a href="https://github.com/m1991allen/uiux-advisor-workbench">GitHub</a></p>
+</footer>
+</body>
+</html>
