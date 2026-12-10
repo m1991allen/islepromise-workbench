@@ -1,5 +1,5 @@
 /* 網站共用樣式。顏色、字級、尺寸一律用 tokens.css 的變數（由 tokens 產生），這裡不寫色碼。
-   斷點：≥1024 桌機、600～1023 平板、<600 手機（docs/10-網站/README.md） */
+   斷點：≥1100 桌機（有左側目錄）、600～1099 平板、<600 手機（docs/10-網站/README.md） */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -80,7 +80,7 @@ th { color: var(--color-text-secondary); font-weight: 500; }
 .toc a[aria-current="true"] { color: var(--color-text-selected); border-left-color: var(--color-brand-signature); }
 .toc-mobile { display: none; }
 
-@media (max-width: 1023px) {
+@media (max-width: 1099px) {
   .with-toc { display: block; }
   .toc { display: none; }
   .toc-mobile { display: block; margin-bottom: var(--space-24); }

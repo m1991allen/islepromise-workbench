@@ -24,6 +24,8 @@
 .cs h2 { font: var(--type-title-lg); letter-spacing: var(--type-title-lg-ls); margin: 0 0 var(--space-16); }
 .cs .eyebrow { margin: 0 0 var(--space-4); color: var(--color-text-secondary); font: var(--type-body-sm-strong); }
 .cs .table-wrap { margin: 0 0 var(--space-16); }
+/* 兩欄的「標題｜內容」表：標題欄給最小寬度，不被右邊的長句擠成一行兩三個字（第 12 頁「為什麼用實作版」） */
+.cs .kv td:first-child { min-width: 9em; }
 .cs pre { overflow-x: auto; padding: var(--space-16); background: var(--color-bg-subtle); border-radius: var(--radius-card); }
 .cs li { margin-bottom: var(--space-8); }
 .cover { margin-bottom: var(--space-24); padding: var(--space-32); background: var(--color-brand-surface); color: var(--color-brand-on-surface); border-radius: var(--radius-card); }
@@ -184,7 +186,7 @@
 <p>品牌個性三個詞，每一個都對回研究：</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">個性</th><th scope="col">意思</th><th scope="col">畫面上看得到的地方</th></tr></thead><tbody><tr><td>說得白</td><td>用金額講風險，不用條文和代碼</td><td>「最多可能少 42,000 元」；客戶畫面不顯示 C3、RR4</td></tr><tr><td>不催</td><td>不推銷，照客戶的節奏</td><td>客戶可以把等級往下調；沒有「熱銷」「限時」</td></tr><tr><td>說到做到</td><td>畫面上寫的就是會發生的事</td><td>按鈕寫實扣金額；錄影範圍寫清楚</td></tr></tbody></table></div>
 <p><strong>語氣的正反例</strong>（被擋下的訊息）：</p>
-<div class="table-wrap"><table><thead><tr><th scope="col">不這樣寫</th><th scope="col">這樣寫</th></tr></thead><tbody><tr><td>您不符合申購條件，無法進行此交易。（本案自擬的反例）</td><td>這檔基金的風險，比您目前的等級高。</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="kv"><thead><tr><th scope="col">不這樣寫</th><th scope="col">這樣寫</th></tr></thead><tbody><tr><td>您不符合申購條件，無法進行此交易。（本案自擬的反例）</td><td>這檔基金的風險，比您目前的等級高。</td></tr></tbody></table></div>
 <figure><a href="/islepromise-workbench/assets/case-study/p08-brand.png" target="_blank" rel="noopener"><img class="figure-image" src="/islepromise-workbench/assets/case-study/p08-brand.png" alt="文字標誌（橫式、反白、IPB）、標準色、被擋下訊息的正反例。" width="3200" height="1734" loading="lazy"><span class="sr-only">（看原圖，新分頁）</span></a><figcaption>文字標誌（橫式、反白、IPB）、標準色、被擋下訊息的正反例。</figcaption></figure>
 <div class="so-what"><strong>所以呢</strong><p>品牌不是先選一個好看的名字，而是先決定這家銀行在客戶面前要怎麼說話。</p></div><p class="more"><a href="/islepromise-workbench/design-system/#brand">看品牌與文字標誌</a></p>
 </section>
@@ -212,7 +214,7 @@
 <div class="table-wrap"><table><thead><tr><th scope="col">層</th><th scope="col">是什麼</th><th scope="col">例子</th></tr></thead><tbody><tr><td>primitive</td><td>所有可用的原始值</td><td><code>primitive.color.slate.800</code> = #394350</td></tr><tr><td>semantic</td><td>用途，值引用 primitive；分淺色、深色兩個 mode</td><td><code>color.status.blocked.text</code> → 淺色 slate.800、深色 slate.200</td></tr><tr><td>device</td><td>用途，但平板和手機不同值</td><td><code>device.spacing.screen.padding</code>：平板 32、手機 16</td></tr></tbody></table></div>
 <p>設計以程式優先交付，同一份 JSON 產生所有東西：</p>
 <pre tabindex="0"><code>tokens/*.json（唯一來源，W3C DTCG）
- ├─ npm run tokens → app/src/theme/tokens.ts（產生檔，不手改）→ React Native 畫面（淺色／深色）
+ ├─ npm run tokens → tokens.ts（產生檔，不手改）→ React Native 畫面（淺色／深色）
  ├─ 設計系統網站：色彩、字級、間距、元件與狀態，全部從 tokens 產生
  └─ 需要時可以匯入 Figma Variables（這個專案沒有用）</code></pre>
 <p>不另外畫設計稿，是因為兩份會跑掉：設計稿改了、App 沒跟上，或反過來。程式優先的話，App 就是視覺稿，畫面總覽頁直接放 App 的截圖。</p>
@@ -236,7 +238,7 @@
 <p class="eyebrow">第 12 頁</p>
 <h2 id="p12-title">易用性測試</h2>
 <h3>方法</h3>
-<div class="table-wrap"><table><thead><tr><th scope="col">項目</th><th scope="col">內容</th></tr></thead><tbody><tr><td>形式</td><td>小規模先導測試，用實作版 App（web 版，在 iPad 橫向上跑），放聲思考</td></tr><tr><td>受測者</td><td>5 位。一般受測者 2 位：大學剛畢業（約 24～25 歲）、媒體業文字工作者（約 35 歲，另外請他看用詞與文案）。專家 2 位，刻意納入、結果分開解讀：金融業 IT 部門主管（中高階經理級），懂銀行系統的上線與審查，但不是每天用理專系統的人；軟體工程師（行動裝置，約 35 歲），能看出 web 版跟原生 App 的差距，另外用自己的 Android 裝置再做一次。這 4 位都扮理專，客戶段換角色扮客戶。另有 1 場年長者短場（55 歲以上，只扮客戶，約 25 分鐘），有找到人才做</td></tr><tr><td>任務</td><td>① 首頁找出今天要先處理的客戶 ② 陳國華重做 KYC 後申購 ③ 陳國華想買的商品被擋下 ④ 張淑芬的錄影申購</td></tr><tr><td>指標</td><td>設計簡報的四項：不需提示完成、說得出被擋原因、完成時間、SUS</td></tr><tr><td>為什麼用實作版</td><td>問卷 10 題都能真的作答、計分，金額要自己輸入，完成時間是真實操作的時間。Figma 原型只能點預先串好的路，問卷也只能做 3 題</td></tr><tr><td>限制</td><td>一般受測者只有 2 位，不足以判斷是否達成「5 人中至少 4 人」，這次只看趨勢；第二輪 5 人排在交件後。App 部分版面還沒完全對齊 Mockup，測到的問題先分成「設計問題」和「實作跟規格不一致」，只有前者算設計的結論</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="kv"><thead><tr><th scope="col">項目</th><th scope="col">內容</th></tr></thead><tbody><tr><td>形式</td><td>小規模先導測試，用實作版 App（web 版，在 iPad 橫向上跑），放聲思考</td></tr><tr><td>受測者</td><td>5 位。一般受測者 2 位：大學剛畢業（約 24～25 歲）、媒體業文字工作者（約 35 歲，另外請他看用詞與文案）。專家 2 位，刻意納入、結果分開解讀：金融業 IT 部門主管（中高階經理級），懂銀行系統的上線與審查，但不是每天用理專系統的人；軟體工程師（行動裝置，約 35 歲），能看出 web 版跟原生 App 的差距，另外用自己的 Android 裝置再做一次。這 4 位都扮理專，客戶段換角色扮客戶。另有 1 場年長者短場（55 歲以上，只扮客戶，約 25 分鐘），有找到人才做</td></tr><tr><td>任務</td><td>① 首頁找出今天要先處理的客戶 ② 陳國華重做 KYC 後申購 ③ 陳國華想買的商品被擋下 ④ 張淑芬的錄影申購</td></tr><tr><td>指標</td><td>設計簡報的四項：不需提示完成、說得出被擋原因、完成時間、SUS</td></tr><tr><td>為什麼用實作版</td><td>問卷 10 題都能真的作答、計分，金額要自己輸入，完成時間是真實操作的時間。Figma 原型只能點預先串好的路，問卷也只能做 3 題</td></tr><tr><td>限制</td><td>一般受測者只有 2 位，不足以判斷是否達成「5 人中至少 4 人」，這次只看趨勢；第二輪 5 人排在交件後。App 部分版面還沒完全對齊 Mockup，測到的問題先分成「設計問題」和「實作跟規格不一致」，只有前者算設計的結論</td></tr></tbody></table></div>
 <p>詳細計畫見<span>測試計畫</span>。</p>
 <h3>結果</h3>
 <p class="pending">測試結果 12/11 後補上</p>
