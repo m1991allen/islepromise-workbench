@@ -25,8 +25,9 @@ h4 { font: var(--type-label); margin: var(--space-16) 0 var(--space-8); }
 .cell-color .swatch { min-width: 40px; }
 tr.group th { background: var(--color-bg-subtle); color: var(--color-text-primary); font-weight: 700; }
 .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-/* 表格裡不能斷行的欄（token、示意、字樣）會把旁邊的中文欄擠成一行一兩個字：中文欄給最小寬度 */
-.where td:nth-child(2) { min-width: 7em; }
+/* 表格裡不能斷行的欄（token、示意、字樣）會把旁邊的中文欄擠成一行一兩個字：中文欄給最小寬度。
+   品牌表的示意放在「位置」那一格的文字上方，少一欄 */
+.where td:first-child .demo { margin-bottom: var(--space-8); }
 .contrast td:first-child { min-width: 8em; }
 .contrast .tag { white-space: nowrap; }
 .type-table th { white-space: nowrap; }
@@ -34,6 +35,8 @@ tr.group th { background: var(--color-bg-subtle); color: var(--color-text-primar
 .pair { display: inline-flex; width: 44px; height: 32px; align-items: center; justify-content: center; border-radius: var(--radius-tag); font: var(--type-label); border: 1px solid var(--color-border-divider); }
 .mode-switch { display: inline-flex; border: 1px solid var(--color-border-strong); border-radius: var(--radius-pill); overflow: hidden; }
 .mode-switch button { font: var(--type-label); min-height: 44px; padding: 0 var(--space-24); border: 0; background: var(--color-bg-surface); color: var(--color-text-primary); cursor: pointer; }
+/* 切換鈕跟下面的說明、色階區塊拉開（原本 p 上邊距 0，直接貼在按鈕下面） */
+.mode-switch + p { margin: var(--space-12) 0 var(--space-16); }
 .mode-switch button[aria-pressed="true"] { background: var(--color-bg-selected); color: var(--color-text-selected); box-shadow: inset 0 -3px 0 var(--color-border-selected); }
 .scoped { background: var(--color-bg-page); color: var(--color-text-primary); padding: var(--space-16); border-radius: var(--radius-card); border: 1px solid var(--color-border-divider); }
 .type-sample { word-break: keep-all; }
@@ -112,16 +115,16 @@ tr.group th { background: var(--color-bg-subtle); color: var(--color-text-primar
 <ul><li><strong>嶼</strong>：島嶼，指台灣。不是大海港、大集團的意象，是一座踏實、有人情味的小島：分行裡的理專認得每一位客戶，照客戶的節奏慢慢談</li><li><strong>諾</strong>：承諾。畫面上說的就是會發生的事：按鈕寫的金額就是實際扣款（含手續費），說要錄影就錄到確認為止，說「不適合」就真的不賣</li><li><strong>信託</strong>：台灣的銀行多半以「特定金錢信託」的方式替客戶申購基金，客戶的錢是交付信託、由銀行依指示投資。「信託」兩個字直接說出這個工作台處理的業務</li></ul><p>合起來是一句話：<strong>在這座島上，說好的事就做到。</strong></p><ul></ul>
 <h3>品牌色出現在哪裡</h3>
 <div class="table-wrap"><table class="where">
-<thead><tr><th>示意</th><th>位置</th><th>做法</th><th>淺色</th><th>深色</th></tr></thead>
-<tbody><tr><td><div class="demo demo-surface"><span class="demo-wm">嶼諾信託</span><b>早安，林怡君</b></div></td><td>首頁問候區（S01 頁首）</td><td>整塊品牌面：文字標誌＋標誌色短線＋問候語＋提醒膠囊。S01 的 AppBar 跟問候區合成一塊，不另外畫白色 AppBar</td><td>底 <code>brand.surface</code> #3E3383；文字 <code>brand.on-surface</code> #FFFFFF <strong>10.47:1</strong>；短線 <code>brand.signature-on-surface</code> #F1A3DF <strong>5.51:1</strong></td><td>底 #2B225D；文字 #F6F6FE <strong>13.11:1</strong>；短線 #F1A3DF <strong>7.41:1</strong></td></tr>
-<tr><td><div class="demo demo-surface"><span class="demo-pill">KYC 要處理 15 位</span></div></td><td>首頁提醒膠囊（「KYC 要處理 15 位（已過期 6）」，算法見 S01 規格）</td><td>圓角膠囊，底 <code>brand.signature-subtle</code>、字 <code>text.signature</code>、1px 邊框 <code>brand.signature-on-surface</code>。可以點，點了捲到首頁的 KYC 卡片（最小高 44）。右邊放 <code>chevron-down</code> 16 圖示，看起來才像可以點；按下時邊框加粗成 2px。膠囊是品牌面上的捷徑，不是狀態標示：「要處理」的狀態由下方 KycCard 的 warning Tag 表達，所以這裡用標誌色、不用警告琥珀</td><td>字 #691F5D／底 #FFF3FB <strong>9.96:1</strong>；邊框對品牌面 <strong>5.51:1</strong></td><td>字 #F1A3DF／底 #30092A <strong>9.22:1</strong>；邊框對品牌面 <strong>7.41:1</strong>（深色時膠囊底跟品牌面只差 1.24:1，所以一定要有邊框）</td></tr>
-<tr><td><div class="demo demo-appbar"><b>確認申購內容</b></div></td><td>其他理專頁的 AppBar</td><td>維持中性底 <code>bg.page</code>，標題 <code>text.primary</code>。不整條上色：每頁都是紫色太重，而且 AppBar 的 Actions（取消申購、交易編號）放在品牌面上要另一套顏色</td><td>—</td><td>—</td></tr>
-<tr><td><div class="demo demo-tabbar"><span class="on">首頁</span><span>客戶</span><span>商品</span></div></td><td>TabBar 選中</td><td>分頁上緣 3px 的標誌色指示線，圖示和文字用 <code>text.selected</code></td><td>指示線 #C356AF 對 <code>bg.surface</code> <strong>3.98:1</strong>；文字 #3E3383 <strong>10.47:1</strong></td><td>指示線 #DE7ACA <strong>5.97:1</strong>；文字 #D6D6FF <strong>11.50:1</strong></td></tr>
-<tr><td><div class="demo"><span class="demo-button">看適合的商品</span></div></td><td>主要按鈕</td><td><code>action.primary.default</code>，字 <code>text.on-primary</code>。品牌面上不放（見下方「不能用的地方」）</td><td>#5345A9＋白字 <strong>7.52:1</strong></td><td>#BAB8FF＋深字 #0F0F15 <strong>10.36:1</strong></td></tr>
-<tr><td><div class="demo"><span class="demo-wm brand">嶼諾信託</span></div></td><td>文字標誌（App 內）</td><td><code>text.brand</code>，下方標誌色短線（寬 1 個中文字、高 0.12H、離字 0.35H，靠左）</td><td>字 #5345A9 對白 <strong>7.52:1</strong>；短線 #C356AF <strong>3.98:1</strong></td><td>字 #BAB8FF <strong>10.36:1</strong>；短線 #DE7ACA <strong>7.04:1</strong></td></tr>
-<tr><td><div class="demo demo-client"><span class="demo-wm brand">嶼諾信託</span></div></td><td>客戶模式頁首</td><td><strong>整頁暖砂，不用品牌面</strong>。左邊文字標誌＋短線，其他都是中性。理專模式是「白底＋紫色品牌面」，客戶模式是「整頁暖砂」，兩種模式一眼分得出來；客戶畫面也不該像廣告</td><td>底 <code>bg.page-client</code> #F9F6F3；字標 <strong>6.99:1</strong>；短線 <strong>3.70:1</strong></td><td>底 #211A11；字標 <strong>9.33:1</strong>；短線 <strong>6.34:1</strong></td></tr>
-<tr><td><div class="demo demo-surface demo-square"><span class="demo-wm">IPB</span></div></td><td>啟動畫面</td><td>品牌面滿版＋白色直式文字標誌＋標誌色短線</td><td>底 #3E3383，字 <strong>10.47:1</strong>，短線 <strong>5.51:1</strong></td><td>底 #2B225D，字 <strong>14.10:1</strong>，短線 <strong>7.41:1</strong></td></tr>
-<tr><td><div class="demo demo-surface demo-square"><span class="demo-wm">IPB</span></div></td><td>App icon</td><td>品牌面 #3E3383 滿版＋白色 IPB＋標誌色短線（<code>sheen.300</code>）</td><td>白字 <strong>10.47:1</strong>；短線 <strong>5.51:1</strong></td><td>同淺色（系統圖示不跟著 App 的深淺色切換）</td></tr></tbody>
+<thead><tr><th>位置</th><th>做法</th><th>淺色</th><th>深色</th></tr></thead>
+<tbody><tr><td><div class="demo demo-surface"><span class="demo-wm">嶼諾信託</span><b>早安，林怡君</b></div>首頁問候區（S01 頁首）</td><td>整塊品牌面：文字標誌＋標誌色短線＋問候語＋提醒膠囊。S01 的 AppBar 跟問候區合成一塊，不另外畫白色 AppBar</td><td>底 <code>brand.surface</code> #3E3383；文字 <code>brand.on-surface</code> #FFFFFF <strong>10.47:1</strong>；短線 <code>brand.signature-on-surface</code> #F1A3DF <strong>5.51:1</strong></td><td>底 #2B225D；文字 #F6F6FE <strong>13.11:1</strong>；短線 #F1A3DF <strong>7.41:1</strong></td></tr>
+<tr><td><div class="demo demo-surface"><span class="demo-pill">KYC 要處理 15 位</span></div>首頁提醒膠囊（「KYC 要處理 15 位（已過期 6）」，算法見 S01 規格）</td><td>圓角膠囊，底 <code>brand.signature-subtle</code>、字 <code>text.signature</code>、1px 邊框 <code>brand.signature-on-surface</code>。可以點，點了捲到首頁的 KYC 卡片（最小高 44）。右邊放 <code>chevron-down</code> 16 圖示，看起來才像可以點；按下時邊框加粗成 2px。膠囊是品牌面上的捷徑，不是狀態標示：「要處理」的狀態由下方 KycCard 的 warning Tag 表達，所以這裡用標誌色、不用警告琥珀</td><td>字 #691F5D／底 #FFF3FB <strong>9.96:1</strong>；邊框對品牌面 <strong>5.51:1</strong></td><td>字 #F1A3DF／底 #30092A <strong>9.22:1</strong>；邊框對品牌面 <strong>7.41:1</strong>（深色時膠囊底跟品牌面只差 1.24:1，所以一定要有邊框）</td></tr>
+<tr><td><div class="demo demo-appbar"><b>確認申購內容</b></div>其他理專頁的 AppBar</td><td>維持中性底 <code>bg.page</code>，標題 <code>text.primary</code>。不整條上色：每頁都是紫色太重，而且 AppBar 的 Actions（取消申購、交易編號）放在品牌面上要另一套顏色</td><td>—</td><td>—</td></tr>
+<tr><td><div class="demo demo-tabbar"><span class="on">首頁</span><span>客戶</span><span>商品</span></div>TabBar 選中</td><td>分頁上緣 3px 的標誌色指示線，圖示和文字用 <code>text.selected</code></td><td>指示線 #C356AF 對 <code>bg.surface</code> <strong>3.98:1</strong>；文字 #3E3383 <strong>10.47:1</strong></td><td>指示線 #DE7ACA <strong>5.97:1</strong>；文字 #D6D6FF <strong>11.50:1</strong></td></tr>
+<tr><td><div class="demo"><span class="demo-button">看適合的商品</span></div>主要按鈕</td><td><code>action.primary.default</code>，字 <code>text.on-primary</code>。品牌面上不放（見下方「不能用的地方」）</td><td>#5345A9＋白字 <strong>7.52:1</strong></td><td>#BAB8FF＋深字 #0F0F15 <strong>10.36:1</strong></td></tr>
+<tr><td><div class="demo"><span class="demo-wm brand">嶼諾信託</span></div>文字標誌（App 內）</td><td><code>text.brand</code>，下方標誌色短線（寬 1 個中文字、高 0.12H、離字 0.35H，靠左）</td><td>字 #5345A9 對白 <strong>7.52:1</strong>；短線 #C356AF <strong>3.98:1</strong></td><td>字 #BAB8FF <strong>10.36:1</strong>；短線 #DE7ACA <strong>7.04:1</strong></td></tr>
+<tr><td><div class="demo demo-client"><span class="demo-wm brand">嶼諾信託</span></div>客戶模式頁首</td><td><strong>整頁暖砂，不用品牌面</strong>。左邊文字標誌＋短線，其他都是中性。理專模式是「白底＋紫色品牌面」，客戶模式是「整頁暖砂」，兩種模式一眼分得出來；客戶畫面也不該像廣告</td><td>底 <code>bg.page-client</code> #F9F6F3；字標 <strong>6.99:1</strong>；短線 <strong>3.70:1</strong></td><td>底 #211A11；字標 <strong>9.33:1</strong>；短線 <strong>6.34:1</strong></td></tr>
+<tr><td><div class="demo demo-surface demo-square"><span class="demo-wm">IPB</span></div>啟動畫面</td><td>品牌面滿版＋白色直式文字標誌＋標誌色短線</td><td>底 #3E3383，字 <strong>10.47:1</strong>，短線 <strong>5.51:1</strong></td><td>底 #2B225D，字 <strong>14.10:1</strong>，短線 <strong>7.41:1</strong></td></tr>
+<tr><td><div class="demo demo-surface demo-square"><span class="demo-wm">IPB</span></div>App icon</td><td>品牌面 #3E3383 滿版＋白色 IPB＋標誌色短線（<code>sheen.300</code>）</td><td>白字 <strong>10.47:1</strong>；短線 <strong>5.51:1</strong></td><td>同淺色（系統圖示不跟著 App 的深淺色切換）</td></tr></tbody>
 </table></div>
 <h3>不能用的地方</h3>
 <div class="table-wrap"><table>
